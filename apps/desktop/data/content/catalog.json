@@ -2,7 +2,12 @@
   "version": 1,
   "content_version": "v0.5-preview-1",
   "stage": "stage24",
-  "resources": ["food", "wood", "ore", "population"],
+  "resources": [
+    "food",
+    "wood",
+    "ore",
+    "population"
+  ],
   "effect_types": [
     "resource_delta",
     "building_built",
@@ -15,7 +20,9 @@
     "attack_modifier",
     "risk_modifier",
     "growth_modifier",
-    "housing_capacity"
+    "housing_capacity",
+    "training",
+    "healing"
   ],
   "buildings": [
     {
@@ -25,20 +32,43 @@
       "implemented": true,
       "preview_only": true,
       "wired_to_kingdom": false,
-      "unlock": { "require_months": 3, "require_buildings": [] },
-      "cost": { "wood": 30, "ore": 6 },
+      "unlock": {
+        "require_months": 3,
+        "require_buildings": []
+      },
+      "cost": {
+        "wood": 30,
+        "ore": 6
+      },
       "effects": [
         {
           "type": "trade_limit",
           "args": {
             "monthly_units": 6,
             "fee_percent": 20,
-            "buy": { "food": { "wood": 3 } },
-            "sell": { "wood": { "food": 1 } }
+            "buy": {
+              "food": {
+                "wood": 3
+              }
+            },
+            "sell": {
+              "wood": {
+                "food": 1
+              }
+            },
+            "reserve": {
+              "food_floor": 12,
+              "emergency_floor": 8,
+              "max_emergency_units": 4
+            }
           }
         }
       ],
-      "tags": ["trade", "emergency", "route"]
+      "tags": [
+        "trade",
+        "emergency",
+        "route"
+      ]
     },
     {
       "id": "outpost_camp",
@@ -47,19 +77,36 @@
       "implemented": true,
       "preview_only": true,
       "wired_to_kingdom": false,
-      "unlock": { "require_progress": { "ruins": 3 } },
-      "cost": { "wood": 24, "ore": 10 },
+      "unlock": {
+        "require_progress": {
+          "ruins": 3
+        }
+      },
+      "cost": {
+        "wood": 24,
+        "ore": 10
+      },
       "effects": [
         {
           "type": "monthly_yield",
-          "args": { "ore": 3, "requires_garrison": 2 }
+          "args": {
+            "ore": 3,
+            "requires_garrison": 2
+          }
         },
         {
           "type": "risk_modifier",
-          "args": { "loss_threshold_garrison": 2, "warning_months": 1 }
+          "args": {
+            "loss_threshold_garrison": 2,
+            "warning_months": 1
+          }
         }
       ],
-      "tags": ["expedition", "route", "risk"]
+      "tags": [
+        "expedition",
+        "route",
+        "risk"
+      ]
     },
     {
       "id": "granary",
@@ -68,12 +115,30 @@
       "implemented": false,
       "preview_only": false,
       "wired_to_kingdom": false,
-      "unlock": { "require_buildings": ["farm"] },
-      "cost": { "wood": 34 },
+      "unlock": {
+        "require_buildings": [
+          "farm"
+        ]
+      },
+      "cost": {
+        "wood": 34
+      },
       "effects": [
-        { "type": "growth_modifier", "args": { "drought_resist_points": 15 } }
+        {
+          "type": "growth_modifier",
+          "args": {
+            "drought_resist_points": 15
+          }
+        }
       ],
-      "tags": ["candidate", "harvest"]
+      "tags": [
+        "candidate",
+        "harvest"
+      ],
+      "production": {
+        "food_capacity_bonus": 20,
+        "drought_resist_points": 15
+      }
     },
     {
       "id": "market",
@@ -82,12 +147,32 @@
       "implemented": false,
       "preview_only": false,
       "wired_to_kingdom": false,
-      "unlock": { "require_buildings": ["trading_post"] },
-      "cost": { "wood": 40, "ore": 8 },
+      "unlock": {
+        "require_buildings": [
+          "trading_post"
+        ]
+      },
+      "cost": {
+        "wood": 40,
+        "ore": 8
+      },
       "effects": [
-        { "type": "trade_limit", "args": { "monthly_units": 10, "fee_percent": 12 } }
+        {
+          "type": "trade_limit",
+          "args": {
+            "monthly_units": 10,
+            "fee_percent": 12
+          }
+        }
       ],
-      "tags": ["candidate", "trade"]
+      "tags": [
+        "candidate",
+        "trade"
+      ],
+      "production": {
+        "trade_quota_delta": 4,
+        "trade_fee_delta": -8
+      }
     },
     {
       "id": "watchtower",
@@ -96,12 +181,31 @@
       "implemented": false,
       "preview_only": false,
       "wired_to_kingdom": false,
-      "unlock": { "require_progress": { "ruins": 1 } },
-      "cost": { "wood": 22, "ore": 4 },
+      "unlock": {
+        "require_progress": {
+          "ruins": 1
+        }
+      },
+      "cost": {
+        "wood": 22,
+        "ore": 4
+      },
       "effects": [
-        { "type": "attack_modifier", "args": { "defense_flat": 1 } }
+        {
+          "type": "attack_modifier",
+          "args": {
+            "defense_flat": 1
+          }
+        }
       ],
-      "tags": ["candidate", "expedition"]
+      "tags": [
+        "candidate",
+        "expedition"
+      ],
+      "production": {
+        "warning_months": 1,
+        "defense_flat": 1
+      }
     },
     {
       "id": "watermill",
@@ -110,12 +214,96 @@
       "implemented": false,
       "preview_only": false,
       "wired_to_kingdom": false,
-      "unlock": { "require_buildings": ["farm"] },
-      "cost": { "wood": 28 },
+      "unlock": {
+        "require_buildings": [
+          "farm"
+        ]
+      },
+      "cost": {
+        "wood": 28
+      },
       "effects": [
-        { "type": "growth_modifier", "args": { "natural_growth_percent": 8 } }
+        {
+          "type": "growth_modifier",
+          "args": {
+            "natural_growth_percent": 8
+          }
+        }
       ],
-      "tags": ["candidate", "harvest"]
+      "tags": [
+        "candidate",
+        "harvest"
+      ],
+      "production": {
+        "growth_percent": 8
+      }
+    },
+    {
+      "id": "barracks",
+      "name": "军营",
+      "slot": "candidate_e",
+      "implemented": false,
+      "preview_only": true,
+      "wired_to_kingdom": false,
+      "unlock": {
+        "require_months": 2,
+        "require_buildings": []
+      },
+      "cost": {
+        "wood": 26,
+        "ore": 8
+      },
+      "effects": [
+        {
+          "type": "training",
+          "args": {
+            "train_cost": {
+              "food": 4,
+              "wood": 2
+            },
+            "max_trained": 6,
+            "casualty_reduction_percent": 10
+          }
+        }
+      ],
+      "tags": [
+        "military",
+        "route"
+      ]
+    },
+    {
+      "id": "infirmary",
+      "name": "医馆",
+      "slot": "candidate_f",
+      "implemented": false,
+      "preview_only": true,
+      "wired_to_kingdom": false,
+      "unlock": {
+        "require_months": 3,
+        "require_buildings": []
+      },
+      "cost": {
+        "wood": 20,
+        "ore": 5
+      },
+      "effects": [
+        {
+          "type": "healing",
+          "args": {
+            "heal_cost_per_wounded": {
+              "food": 2,
+              "wood": 1
+            },
+            "heal_months": 2,
+            "capacity": 4,
+            "return_ratio": 1
+          }
+        }
+      ],
+      "tags": [
+        "support",
+        "route"
+      ]
     }
   ],
   "talents": [
@@ -124,109 +312,240 @@
       "name": "农务官",
       "profession": "steward",
       "implemented": true,
-      "cost": { "food": 6 },
+      "cost": {
+        "food": 6
+      },
       "lifetime_months": 60,
-      "assignments": ["farm_steward"],
+      "assignments": [
+        "farm_steward"
+      ],
       "effect": {
         "type": "growth_modifier",
-        "args": { "auto_harvest_batches": 1, "requires_assignment": true }
+        "args": {
+          "auto_harvest_batches": 1,
+          "requires_assignment": true
+        }
       },
       "personalities": {
-        "prudent": { "auto_harvest_batches": 1, "waste_reduction_percent": 5 },
-        "diligent": { "auto_harvest_batches": 2 },
-        "greedy": { "auto_harvest_batches": 1, "sells_at_market_fee_percent": 25 },
-        "brave": { "auto_harvest_batches": 1 }
+        "prudent": {
+          "auto_harvest_batches": 1,
+          "waste_reduction_percent": 5
+        },
+        "diligent": {
+          "auto_harvest_batches": 2
+        },
+        "greedy": {
+          "auto_harvest_batches": 1,
+          "sells_at_market_fee_percent": 25
+        },
+        "brave": {
+          "auto_harvest_batches": 1
+        }
       },
-      "recruit_sources": ["refugee_event", "expedition_reward"]
+      "recruit_sources": [
+        "refugee_event",
+        "expedition_reward"
+      ]
     },
     {
       "id": "general",
       "name": "将军",
       "profession": "general",
       "implemented": true,
-      "cost": { "food": 8, "wood": 4 },
+      "cost": {
+        "food": 8,
+        "wood": 4
+      },
       "lifetime_months": 60,
-      "assignments": ["expedition_general"],
+      "assignments": [
+        "expedition_general"
+      ],
       "effect": {
         "type": "attack_modifier",
-        "args": { "repeat_cleared_rooms": true, "requires_assignment": true, "first_clear_bonus": 0 }
+        "args": {
+          "repeat_cleared_rooms": true,
+          "requires_assignment": true,
+          "first_clear_bonus": 0
+        }
       },
       "personalities": {
-        "prudent": { "attack_flat": 0, "casualty_reduction_percent": 15 },
-        "brave": { "attack_flat": 2, "casualty_increase_percent": 10 },
-        "greedy": { "attack_flat": 1, "loot_percent": 20 },
-        "diligent": { "attack_flat": 1 }
+        "prudent": {
+          "attack_flat": 0,
+          "casualty_reduction_percent": 15
+        },
+        "brave": {
+          "attack_flat": 2,
+          "casualty_increase_percent": 10
+        },
+        "greedy": {
+          "attack_flat": 1,
+          "loot_percent": 20
+        },
+        "diligent": {
+          "attack_flat": 1
+        }
       },
-      "recruit_sources": ["refugee_event", "expedition_reward"]
+      "recruit_sources": [
+        "refugee_event",
+        "expedition_reward"
+      ]
     },
     {
       "id": "cook",
       "name": "厨师",
       "profession": "cook",
       "implemented": false,
-      "cost": { "food": 5 },
-      "lifetime_months": 48,
-      "assignments": ["kitchen"],
-      "effect": { "type": "resource_delta", "args": { "food_per_month": 1 } },
-      "personalities": {
-        "diligent": { "food_per_month": 2 },
-        "greedy": { "food_per_month": 1, "wood_cost_per_month": 1 }
+      "cost": {
+        "food": 5
       },
-      "recruit_sources": ["refugee_event"]
+      "lifetime_months": 48,
+      "assignments": [
+        "kitchen"
+      ],
+      "effect": {
+        "type": "resource_delta",
+        "args": {
+          "food_per_month": 1
+        }
+      },
+      "personalities": {
+        "diligent": {
+          "food_per_month": 2
+        },
+        "greedy": {
+          "food_per_month": 1,
+          "wood_cost_per_month": 1
+        }
+      },
+      "recruit_sources": [
+        "refugee_event"
+      ]
     },
     {
       "id": "smith",
       "name": "铁匠",
       "profession": "smith",
       "implemented": false,
-      "cost": { "wood": 6, "ore": 2 },
-      "lifetime_months": 54,
-      "assignments": ["forge"],
-      "effect": { "type": "attack_modifier", "args": { "equipment_discount_percent": 10 } },
-      "personalities": {
-        "diligent": { "equipment_discount_percent": 15 },
-        "greedy": { "equipment_discount_percent": 20, "wood_cost_per_month": 1 }
+      "cost": {
+        "wood": 6,
+        "ore": 2
       },
-      "recruit_sources": ["refugee_event", "trade_event"]
+      "lifetime_months": 54,
+      "assignments": [
+        "forge"
+      ],
+      "effect": {
+        "type": "attack_modifier",
+        "args": {
+          "equipment_discount_percent": 10
+        }
+      },
+      "personalities": {
+        "diligent": {
+          "equipment_discount_percent": 15
+        },
+        "greedy": {
+          "equipment_discount_percent": 20,
+          "wood_cost_per_month": 1
+        }
+      },
+      "recruit_sources": [
+        "refugee_event",
+        "trade_event"
+      ]
     },
     {
       "id": "scholar",
       "name": "学者",
       "profession": "scholar",
       "implemented": false,
-      "cost": { "food": 6, "wood": 3 },
-      "lifetime_months": 66,
-      "assignments": ["library"],
-      "effect": { "type": "skill_unlock", "args": { "free_skill_points_per_10_months": 1 } },
-      "personalities": {
-        "prudent": { "free_skill_points_per_10_months": 1 },
-        "diligent": { "free_skill_points_per_10_months": 1, "event_choice_hint": true }
+      "cost": {
+        "food": 6,
+        "wood": 3
       },
-      "recruit_sources": ["refugee_event", "trade_event"]
+      "lifetime_months": 66,
+      "assignments": [
+        "library"
+      ],
+      "effect": {
+        "type": "skill_unlock",
+        "args": {
+          "free_skill_points_per_10_months": 1
+        }
+      },
+      "personalities": {
+        "prudent": {
+          "free_skill_points_per_10_months": 1
+        },
+        "diligent": {
+          "free_skill_points_per_10_months": 1,
+          "event_choice_hint": true
+        }
+      },
+      "recruit_sources": [
+        "refugee_event",
+        "trade_event"
+      ]
     },
     {
       "id": "scout",
       "name": "斥候",
       "profession": "scout",
       "implemented": false,
-      "cost": { "food": 4, "wood": 2 },
-      "lifetime_months": 42,
-      "assignments": ["patrol"],
-      "effect": { "type": "risk_modifier", "args": { "warning_months": 2, "ambush_reduction_percent": 20 } },
-      "personalities": {
-        "brave": { "ambush_reduction_percent": 25 },
-        "prudent": { "warning_months": 3 }
+      "cost": {
+        "food": 4,
+        "wood": 2
       },
-      "recruit_sources": ["expedition_reward", "refugee_event"]
+      "lifetime_months": 42,
+      "assignments": [
+        "patrol"
+      ],
+      "effect": {
+        "type": "risk_modifier",
+        "args": {
+          "warning_months": 2,
+          "ambush_reduction_percent": 20
+        }
+      },
+      "personalities": {
+        "brave": {
+          "ambush_reduction_percent": 25
+        },
+        "prudent": {
+          "warning_months": 3
+        }
+      },
+      "recruit_sources": [
+        "expedition_reward",
+        "refugee_event"
+      ]
     }
   ],
   "policies": {
     "attitudes": [
-      { "id": "open", "name": "开放", "trade_fee_delta": -5, "recruit_chance_delta": 10 },
-      { "id": "standard", "name": "标准", "trade_fee_delta": 0, "recruit_chance_delta": 0 },
-      { "id": "conservative", "name": "保守", "trade_fee_delta": 5, "recruit_chance_delta": -10 }
+      {
+        "id": "open",
+        "name": "开放",
+        "trade_fee_delta": -5,
+        "recruit_chance_delta": 10
+      },
+      {
+        "id": "standard",
+        "name": "标准",
+        "trade_fee_delta": 0,
+        "recruit_chance_delta": 0
+      },
+      {
+        "id": "conservative",
+        "name": "保守",
+        "trade_fee_delta": 5,
+        "recruit_chance_delta": -10
+      }
     ],
-    "defaults": { "trade": "standard", "recruitment": "standard" }
+    "defaults": {
+      "trade": "standard",
+      "recruitment": "standard"
+    }
   },
   "skills": {
     "version": 2,
@@ -234,66 +553,1109 @@
       "farm": {
         "name": "农田",
         "nodes": [
-          { "id": "farm_tools", "name": "精细采收", "legacy": true, "requires": [], "cost": { "points": 1 }, "effect": { "type": "farm_yield_flat", "amount": 2 } },
-          { "id": "farm_irrigation", "name": "灌溉水渠", "legacy": true, "requires": ["farm_tools"], "cost": { "points": 1 }, "effect": { "type": "drought_percentage_points", "amount": 20 } },
-          { "id": "farm_rotation", "name": "轮作耕种", "legacy": true, "requires": ["farm_tools"], "cost": { "points": 1 }, "effect": { "type": "natural_growth_percent", "amount": 10 } },
-          { "id": "farm_granary_plan", "name": "谷仓规划", "legacy": false, "requires": ["farm_rotation"], "cost": { "points": 2, "ore": 3 }, "effect": { "type": "housing_capacity", "amount": 0, "conditional": { "if_drought": "reduce_loss_percent", "amount": 15 } } },
-          { "id": "farm_water_reserve", "name": "蓄水池", "legacy": false, "requires": ["farm_irrigation"], "cost": { "points": 2, "wood": 12 }, "effect": { "type": "drought_percentage_points", "amount": 10, "tradeoff": { "wood_percent": -5 } } },
-          { "id": "farm_harvest_helper", "name": "收割助手", "legacy": false, "requires": ["farm_granary_plan"], "cost": { "points": 3, "ore": 5 }, "effect": { "type": "growth_modifier", "amount": 0, "conditional": { "if_steward_assigned": "auto_harvest_batches", "amount": 1 } } }
+          {
+            "id": "farm_tools",
+            "name": "精细采收",
+            "legacy": true,
+            "requires": [],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "farm_yield_flat",
+              "amount": 2
+            }
+          },
+          {
+            "id": "farm_irrigation",
+            "name": "灌溉水渠",
+            "legacy": true,
+            "requires": [
+              "farm_tools"
+            ],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "drought_percentage_points",
+              "amount": 20
+            }
+          },
+          {
+            "id": "farm_rotation",
+            "name": "轮作耕种",
+            "legacy": true,
+            "requires": [
+              "farm_tools"
+            ],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "natural_growth_percent",
+              "amount": 10
+            }
+          },
+          {
+            "id": "farm_granary_plan",
+            "name": "谷仓规划",
+            "legacy": false,
+            "requires": [
+              "farm_rotation"
+            ],
+            "cost": {
+              "points": 2,
+              "ore": 3
+            },
+            "effect": {
+              "type": "housing_capacity",
+              "amount": 0,
+              "conditional": {
+                "if_drought": "reduce_loss_percent",
+                "amount": 15
+              }
+            }
+          },
+          {
+            "id": "farm_water_reserve",
+            "name": "蓄水池",
+            "legacy": false,
+            "requires": [
+              "farm_irrigation"
+            ],
+            "cost": {
+              "points": 2,
+              "wood": 12
+            },
+            "effect": {
+              "type": "drought_percentage_points",
+              "amount": 10,
+              "tradeoff": {
+                "wood_percent": -5
+              }
+            }
+          },
+          {
+            "id": "farm_harvest_helper",
+            "name": "收割助手",
+            "legacy": false,
+            "requires": [
+              "farm_granary_plan"
+            ],
+            "cost": {
+              "points": 3,
+              "ore": 5
+            },
+            "effect": {
+              "type": "growth_modifier",
+              "amount": 0,
+              "conditional": {
+                "if_steward_assigned": "auto_harvest_batches",
+                "amount": 1
+              }
+            }
+          }
         ]
       },
       "housing": {
         "name": "民居",
         "nodes": [
-          { "id": "housing_beams", "name": "加固屋梁", "legacy": true, "requires": [], "cost": { "points": 1 }, "effect": { "type": "housing_flat", "amount": 2 } },
-          { "id": "housing_lofts", "name": "加建阁楼", "legacy": true, "requires": ["housing_beams"], "cost": { "points": 1 }, "effect": { "type": "housing_flat", "amount": 4 } },
-          { "id": "housing_cooperation", "name": "邻里互助", "legacy": true, "requires": ["housing_beams"], "cost": { "points": 1 }, "effect": { "type": "wood_percent", "amount": 10 } },
-          { "id": "housing_insulation", "name": "保温层", "legacy": false, "requires": ["housing_lofts"], "cost": { "points": 2, "wood": 10 }, "effect": { "type": "housing_capacity", "amount": 3, "tradeoff": { "wood_percent": -4 } } },
-          { "id": "housing_workshop", "name": "家庭作坊", "legacy": false, "requires": ["housing_cooperation"], "cost": { "points": 2, "ore": 4 }, "effect": { "type": "wood_percent", "amount": 8, "conditional": { "if_population_at_least": 20 } } },
-          { "id": "housing_quarters", "name": "驻军营房", "legacy": false, "requires": ["housing_insulation"], "cost": { "points": 3, "wood": 16, "ore": 6 }, "effect": { "type": "attack_modifier", "amount": 1, "conditional": { "if_garrison_at_least": 2 } } }
+          {
+            "id": "housing_beams",
+            "name": "加固屋梁",
+            "legacy": true,
+            "requires": [],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "housing_flat",
+              "amount": 2
+            }
+          },
+          {
+            "id": "housing_lofts",
+            "name": "加建阁楼",
+            "legacy": true,
+            "requires": [
+              "housing_beams"
+            ],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "housing_flat",
+              "amount": 4
+            }
+          },
+          {
+            "id": "housing_cooperation",
+            "name": "邻里互助",
+            "legacy": true,
+            "requires": [
+              "housing_beams"
+            ],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "wood_percent",
+              "amount": 10
+            }
+          },
+          {
+            "id": "housing_insulation",
+            "name": "保温层",
+            "legacy": false,
+            "requires": [
+              "housing_lofts"
+            ],
+            "cost": {
+              "points": 2,
+              "wood": 10
+            },
+            "effect": {
+              "type": "housing_capacity",
+              "amount": 3,
+              "tradeoff": {
+                "wood_percent": -4
+              }
+            }
+          },
+          {
+            "id": "housing_workshop",
+            "name": "家庭作坊",
+            "legacy": false,
+            "requires": [
+              "housing_cooperation"
+            ],
+            "cost": {
+              "points": 2,
+              "ore": 4
+            },
+            "effect": {
+              "type": "wood_percent",
+              "amount": 8,
+              "conditional": {
+                "if_population_at_least": 20
+              }
+            }
+          },
+          {
+            "id": "housing_quarters",
+            "name": "驻军营房",
+            "legacy": false,
+            "requires": [
+              "housing_insulation"
+            ],
+            "cost": {
+              "points": 3,
+              "wood": 16,
+              "ore": 6
+            },
+            "effect": {
+              "type": "attack_modifier",
+              "amount": 1,
+              "conditional": {
+                "if_garrison_at_least": 2
+              }
+            }
+          }
         ]
       },
       "forge": {
         "name": "铁匠铺",
         "nodes": [
-          { "id": "forge_basics", "name": "基础锻造", "legacy": true, "requires": [], "cost": { "points": 1 }, "effect": { "type": "attack_flat", "amount": 1 } },
-          { "id": "forge_blades", "name": "淬火兵刃", "legacy": true, "requires": ["forge_basics"], "cost": { "points": 1 }, "effect": { "type": "attack_flat", "amount": 1 } },
-          { "id": "forge_tooling", "name": "制式装备", "legacy": true, "requires": ["forge_basics"], "cost": { "points": 1 }, "effect": { "type": "equipment_discount_percent", "amount": 25 } },
-          { "id": "forge_ore_probe", "name": "探矿钻头", "legacy": false, "requires": ["forge_tooling"], "cost": { "points": 2, "ore": 8 }, "effect": { "type": "monthly_yield", "amount": 1, "args": { "ore": 1 } } },
-          { "id": "forge_ration_pack", "name": "行军口粮", "legacy": false, "requires": ["forge_blades"], "cost": { "points": 2, "food": 10 }, "effect": { "type": "equipment_discount_percent", "amount": 15, "tradeoff": { "food_per_expedition": 2 } } },
-          { "id": "forge_armorsmith", "name": "甲胄工坊", "legacy": false, "requires": ["forge_ore_probe"], "cost": { "points": 3, "wood": 10, "ore": 10 }, "effect": { "type": "risk_modifier", "amount": 0, "args": { "casualty_reduction_percent": 20 } } }
+          {
+            "id": "forge_basics",
+            "name": "基础锻造",
+            "legacy": true,
+            "requires": [],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "attack_flat",
+              "amount": 1
+            }
+          },
+          {
+            "id": "forge_blades",
+            "name": "淬火兵刃",
+            "legacy": true,
+            "requires": [
+              "forge_basics"
+            ],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "attack_flat",
+              "amount": 1
+            }
+          },
+          {
+            "id": "forge_tooling",
+            "name": "制式装备",
+            "legacy": true,
+            "requires": [
+              "forge_basics"
+            ],
+            "cost": {
+              "points": 1
+            },
+            "effect": {
+              "type": "equipment_discount_percent",
+              "amount": 25
+            }
+          },
+          {
+            "id": "forge_ore_probe",
+            "name": "探矿钻头",
+            "legacy": false,
+            "requires": [
+              "forge_tooling"
+            ],
+            "cost": {
+              "points": 2,
+              "ore": 8
+            },
+            "effect": {
+              "type": "monthly_yield",
+              "amount": 1,
+              "args": {
+                "ore": 1
+              }
+            }
+          },
+          {
+            "id": "forge_ration_pack",
+            "name": "行军口粮",
+            "legacy": false,
+            "requires": [
+              "forge_blades"
+            ],
+            "cost": {
+              "points": 2,
+              "food": 10
+            },
+            "effect": {
+              "type": "equipment_discount_percent",
+              "amount": 15,
+              "tradeoff": {
+                "food_per_expedition": 2
+              }
+            }
+          },
+          {
+            "id": "forge_armorsmith",
+            "name": "甲胄工坊",
+            "legacy": false,
+            "requires": [
+              "forge_ore_probe"
+            ],
+            "cost": {
+              "points": 3,
+              "wood": 10,
+              "ore": 10
+            },
+            "effect": {
+              "type": "risk_modifier",
+              "amount": 0,
+              "args": {
+                "casualty_reduction_percent": 20
+              }
+            }
+          }
         ]
       },
       "trading_post": {
         "name": "商栈",
         "nodes": [
-          { "id": "trade_haggle", "name": "讨价还价", "legacy": false, "requires": [], "cost": { "points": 1, "ore": 2 }, "effect": { "type": "trade_limit", "args": { "fee_delta_percent": -5 } } },
-          { "id": "trade_ledger", "name": "账房", "legacy": false, "requires": ["trade_haggle"], "cost": { "points": 2, "wood": 8 }, "effect": { "type": "trade_limit", "args": { "monthly_units_delta": 3 } } },
-          { "id": "trade_convoy", "name": "商队护送", "legacy": false, "requires": ["trade_ledger"], "cost": { "points": 3, "wood": 12, "ore": 6 }, "effect": { "type": "monthly_yield", "args": { "wood": 1 }, "tradeoff": { "garrison_required": 1 } } }
+          {
+            "id": "trade_haggle",
+            "name": "讨价还价",
+            "legacy": false,
+            "requires": [],
+            "cost": {
+              "points": 1,
+              "ore": 2
+            },
+            "effect": {
+              "type": "trade_limit",
+              "args": {
+                "fee_delta_percent": -5
+              }
+            }
+          },
+          {
+            "id": "trade_ledger",
+            "name": "账房",
+            "legacy": false,
+            "requires": [
+              "trade_haggle"
+            ],
+            "cost": {
+              "points": 2,
+              "wood": 8
+            },
+            "effect": {
+              "type": "trade_limit",
+              "args": {
+                "monthly_units_delta": 3
+              }
+            }
+          },
+          {
+            "id": "trade_convoy",
+            "name": "商队护送",
+            "legacy": false,
+            "requires": [
+              "trade_ledger"
+            ],
+            "cost": {
+              "points": 3,
+              "wood": 12,
+              "ore": 6
+            },
+            "effect": {
+              "type": "monthly_yield",
+              "args": {
+                "wood": 1
+              },
+              "tradeoff": {
+                "garrison_required": 1
+              }
+            }
+          }
         ]
       },
       "outpost_camp": {
         "name": "前哨营地",
         "nodes": [
-          { "id": "outpost_signal", "name": "烽火信号", "legacy": false, "requires": [], "cost": { "points": 1, "wood": 6 }, "effect": { "type": "risk_modifier", "args": { "warning_months": 1 } } },
-          { "id": "outpost_shaft", "name": "加固矿道", "legacy": false, "requires": ["outpost_signal"], "cost": { "points": 2, "ore": 8 }, "effect": { "type": "monthly_yield", "args": { "ore": 1 }, "tradeoff": { "garrison_required": 1 } } },
-          { "id": "outpost_relay", "name": "中继补给", "legacy": false, "requires": ["outpost_shaft"], "cost": { "points": 3, "food": 12, "wood": 10 }, "effect": { "type": "attack_modifier", "args": { "deep_room_bonus": 2 }, "conditional": { "if_garrison_at_least": 2 } } }
+          {
+            "id": "outpost_signal",
+            "name": "烽火信号",
+            "legacy": false,
+            "requires": [],
+            "cost": {
+              "points": 1,
+              "wood": 6
+            },
+            "effect": {
+              "type": "risk_modifier",
+              "args": {
+                "warning_months": 1
+              }
+            }
+          },
+          {
+            "id": "outpost_shaft",
+            "name": "加固矿道",
+            "legacy": false,
+            "requires": [
+              "outpost_signal"
+            ],
+            "cost": {
+              "points": 2,
+              "ore": 8
+            },
+            "effect": {
+              "type": "monthly_yield",
+              "args": {
+                "ore": 1
+              },
+              "tradeoff": {
+                "garrison_required": 1
+              }
+            }
+          },
+          {
+            "id": "outpost_relay",
+            "name": "中继补给",
+            "legacy": false,
+            "requires": [
+              "outpost_shaft"
+            ],
+            "cost": {
+              "points": 3,
+              "food": 12,
+              "wood": 10
+            },
+            "effect": {
+              "type": "attack_modifier",
+              "args": {
+                "deep_room_bonus": 2
+              },
+              "conditional": {
+                "if_garrison_at_least": 2
+              }
+            }
+          }
         ]
       }
     }
   },
   "events": [
-    { "id": "ev_refugees_small", "category": "refugees", "weight": 10, "repeat_limit": 3, "deadline_months": 1, "trigger": { "min_month": 3 }, "choices": ["accept", "reject"], "default_choice": "reject", "facts": ["refugees_accepted", "refugees_rejected"] },
-    { "id": "ev_refugees_orchard", "category": "refugees", "weight": 6, "repeat_limit": 1, "deadline_months": 2, "trigger": { "min_month": 8 }, "choices": ["accept", "reject"], "default_choice": "reject", "facts": ["refugees_accepted"] },
-    { "id": "ev_talent_cook", "category": "talents", "weight": 8, "repeat_limit": 1, "deadline_months": 2, "trigger": { "min_month": 4 }, "choices": ["recruit", "decline"], "default_choice": "decline", "facts": ["talent_recruited_cook"] },
-    { "id": "ev_talent_general", "category": "talents", "weight": 5, "repeat_limit": 1, "deadline_months": 2, "trigger": { "min_month": 10 }, "choices": ["recruit", "decline"], "default_choice": "decline", "facts": ["talent_recruited_general"] },
-    { "id": "ev_trade_fair", "category": "trade", "weight": 7, "repeat_limit": 2, "deadline_months": 1, "trigger": { "require_building": "trading_post" }, "choices": ["trade", "skip"], "default_choice": "skip", "facts": ["trade_fair_used"] },
-    { "id": "ev_trade_caravan", "category": "trade", "weight": 5, "repeat_limit": 1, "deadline_months": 1, "trigger": { "require_building": "trading_post", "min_month": 6 }, "choices": ["escort", "decline"], "default_choice": "decline", "facts": ["caravan_escorted"] },
-    { "id": "ev_harvest_good", "category": "harvest", "weight": 9, "repeat_limit": 4, "deadline_months": 1, "trigger": { "season": "harvest" }, "choices": ["store", "sell"], "default_choice": "store", "facts": ["harvest_stored", "harvest_sold"] },
-    { "id": "ev_harvest_blight", "category": "harvest", "weight": 4, "repeat_limit": 2, "deadline_months": 1, "trigger": { "min_month": 5 }, "choices": ["burn", "salvage"], "default_choice": "salvage", "facts": ["blight_burned", "blight_salvaged"] },
-    { "id": "ev_expedition_map", "category": "expedition", "weight": 6, "repeat_limit": 2, "deadline_months": 2, "trigger": { "min_month": 6 }, "choices": ["buy_map", "ignore"], "default_choice": "ignore", "facts": ["map_bought"] },
-    { "id": "ev_expedition_wounded", "category": "expedition", "weight": 5, "repeat_limit": 3, "deadline_months": 1, "trigger": { "require_expedition": true }, "choices": ["heal", "send_home"], "default_choice": "send_home", "facts": ["wounded_healed", "wounded_returned"] },
-    { "id": "ev_outpost_raid", "category": "outpost", "weight": 5, "repeat_limit": 2, "deadline_months": 1, "trigger": { "require_building": "outpost_camp" }, "choices": ["reinforce", "abandon"], "default_choice": "reinforce", "facts": ["outpost_reinforced", "outpost_abandoned"] },
-    { "id": "ev_outpost_vein", "category": "outpost", "weight": 4, "repeat_limit": 1, "deadline_months": 2, "trigger": { "require_building": "outpost_camp", "min_month": 12 }, "choices": ["mine", "seal"], "default_choice": "seal", "facts": ["vein_mined"] }
-  ]
+    {
+      "id": "ev_trade_bridge",
+      "category": "trade",
+      "name": "暴雨断桥",
+      "weight": 9,
+      "repeat_limit": 2,
+      "cooldown_months": 6,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 3
+      },
+      "choices": [
+        "repair",
+        "detour"
+      ],
+      "default_choice": "repair",
+      "facts": [
+        "bridge_repaired",
+        "trade_delayed"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_trade_price_spike",
+      "category": "trade",
+      "name": "粮价骤升",
+      "weight": 8,
+      "repeat_limit": 3,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "trigger": {
+        "require_building": "trading_post"
+      },
+      "choices": [
+        "sell_limited",
+        "keep_relief"
+      ],
+      "default_choice": "keep_relief",
+      "facts": [
+        "food_sold",
+        "food_kept"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_trade_wagon_mud",
+      "category": "trade",
+      "name": "货车陷泥",
+      "weight": 7,
+      "repeat_limit": 2,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "trigger": {
+        "require_building": "trading_post",
+        "min_month": 4
+      },
+      "choices": [
+        "send_workers",
+        "abandon_discount"
+      ],
+      "default_choice": "send_workers",
+      "facts": [
+        "wagon_rescued",
+        "discount_lost"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_trade_convoy_guard",
+      "category": "trade",
+      "name": "商队求护",
+      "weight": 6,
+      "repeat_limit": 2,
+      "cooldown_months": 5,
+      "deadline_months": 2,
+      "trigger": {
+        "require_building": "trading_post"
+      },
+      "choices": [
+        "escort",
+        "hold_city"
+      ],
+      "default_choice": "hold_city",
+      "facts": [
+        "convoy_escorted",
+        "convoy_refused"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_frontier_mine_call",
+      "category": "frontier",
+      "name": "矿道求救",
+      "weight": 7,
+      "repeat_limit": 2,
+      "cooldown_months": 5,
+      "deadline_months": 2,
+      "trigger": {
+        "require_progress": {
+          "ruins": 1
+        }
+      },
+      "choices": [
+        "rescue",
+        "seal_tunnel"
+      ],
+      "default_choice": "seal_tunnel",
+      "facts": [
+        "miners_rescued",
+        "tunnel_sealed"
+      ],
+      "source": "wesnoth"
+    },
+    {
+      "id": "ev_frontier_fork",
+      "category": "frontier",
+      "name": "遗迹岔路",
+      "weight": 8,
+      "repeat_limit": 3,
+      "cooldown_months": 3,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 2
+      },
+      "choices": [
+        "shortcut",
+        "explore_cache"
+      ],
+      "default_choice": "shortcut",
+      "facts": [
+        "fork_shortcut",
+        "cache_found"
+      ],
+      "source": "wesnoth"
+    },
+    {
+      "id": "ev_frontier_beacon",
+      "category": "frontier",
+      "name": "哨火中断",
+      "weight": 6,
+      "repeat_limit": 2,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "trigger": {
+        "require_building": "outpost_camp"
+      },
+      "choices": [
+        "scout_check",
+        "reinforce"
+      ],
+      "default_choice": "scout_check",
+      "facts": [
+        "beacon_scouted",
+        "beacon_reinforced"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_frontier_migration",
+      "category": "frontier",
+      "name": "敌群迁徙",
+      "weight": 5,
+      "repeat_limit": 1,
+      "cooldown_months": 8,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 6
+      },
+      "choices": [
+        "strike_first",
+        "fortify"
+      ],
+      "default_choice": "fortify",
+      "facts": [
+        "migration_struck",
+        "migration_fortified"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_livelihood_orphans",
+      "category": "livelihood",
+      "name": "流民携幼",
+      "weight": 9,
+      "repeat_limit": 3,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 2
+      },
+      "choices": [
+        "shelter",
+        "send_away"
+      ],
+      "default_choice": "shelter",
+      "facts": [
+        "refugees_accepted",
+        "refugees_sent_away"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_livelihood_retired_artisan",
+      "category": "livelihood",
+      "name": "退休工匠",
+      "weight": 6,
+      "repeat_limit": 2,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 8
+      },
+      "choices": [
+        "light_duty",
+        "teach"
+      ],
+      "default_choice": "teach",
+      "facts": [
+        "artisan_light_duty",
+        "craft_taught"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_livelihood_baby_boom",
+      "category": "livelihood",
+      "name": "新生潮",
+      "weight": 7,
+      "repeat_limit": 2,
+      "cooldown_months": 6,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 5
+      },
+      "choices": [
+        "build_housing",
+        "food_first"
+      ],
+      "default_choice": "food_first",
+      "facts": [
+        "housing_expanded",
+        "rations_increased"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_livelihood_canal",
+      "category": "livelihood",
+      "name": "集体修渠",
+      "weight": 6,
+      "repeat_limit": 2,
+      "cooldown_months": 5,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 4
+      },
+      "choices": [
+        "invest_wood",
+        "keep_labor"
+      ],
+      "default_choice": "invest_wood",
+      "facts": [
+        "canal_dug",
+        "labor_kept"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_talent_cook_trial",
+      "category": "talent",
+      "name": "厨师试灶",
+      "weight": 6,
+      "repeat_limit": 1,
+      "cooldown_months": 8,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 3
+      },
+      "choices": [
+        "trial",
+        "decline"
+      ],
+      "default_choice": "trial",
+      "facts": [
+        "talent_recruited_cook",
+        "talent_declined_cook"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_talent_smith_ore",
+      "category": "talent",
+      "name": "铁匠缺矿",
+      "weight": 6,
+      "repeat_limit": 2,
+      "cooldown_months": 5,
+      "deadline_months": 1,
+      "trigger": {
+        "require_building": "outpost_camp"
+      },
+      "choices": [
+        "allocate_ore",
+        "delay_gear"
+      ],
+      "default_choice": "delay_gear",
+      "facts": [
+        "smith_supplied",
+        "gear_delayed"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_talent_scholar_village",
+      "category": "talent",
+      "name": "学者访村",
+      "weight": 5,
+      "repeat_limit": 2,
+      "cooldown_months": 5,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 6
+      },
+      "choices": [
+        "fund_study",
+        "take_intel"
+      ],
+      "default_choice": "fund_study",
+      "facts": [
+        "study_funded",
+        "intel_taken"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_talent_quarrel",
+      "category": "talent",
+      "name": "将军与斥候争执",
+      "weight": 5,
+      "repeat_limit": 1,
+      "cooldown_months": 8,
+      "deadline_months": 1,
+      "trigger": {
+        "require_progress": {
+          "ruins": 2
+        }
+      },
+      "choices": [
+        "scout_first",
+        "guard_first"
+      ],
+      "default_choice": "scout_first",
+      "facts": [
+        "scout_priority",
+        "guard_priority"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_disaster_drought_warning",
+      "category": "disaster",
+      "name": "提前旱情",
+      "weight": 8,
+      "repeat_limit": 2,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 5,
+        "max_month": 8
+      },
+      "choices": [
+        "release_stock",
+        "build_canal"
+      ],
+      "default_choice": "release_stock",
+      "facts": [
+        "stock_released",
+        "canal_built"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_disaster_granary_leak",
+      "category": "disaster",
+      "name": "谷仓漏雨",
+      "weight": 7,
+      "repeat_limit": 2,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 3
+      },
+      "choices": [
+        "halt_repair",
+        "move_grain"
+      ],
+      "default_choice": "move_grain",
+      "facts": [
+        "granary_repaired",
+        "grain_moved"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_disaster_mine_collapse",
+      "category": "disaster",
+      "name": "矿井塌方",
+      "weight": 5,
+      "repeat_limit": 1,
+      "cooldown_months": 8,
+      "deadline_months": 1,
+      "trigger": {
+        "require_progress": {
+          "mine": 1
+        }
+      },
+      "choices": [
+        "medic_evacuate",
+        "send_support"
+      ],
+      "default_choice": "medic_evacuate",
+      "facts": [
+        "miners_evacuated",
+        "support_sent"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_disaster_cold_snap",
+      "category": "disaster",
+      "name": "寒潮来访",
+      "weight": 6,
+      "repeat_limit": 2,
+      "cooldown_months": 6,
+      "deadline_months": 1,
+      "trigger": {
+        "min_month": 10
+      },
+      "choices": [
+        "burn_wood",
+        "shelter_together"
+      ],
+      "default_choice": "burn_wood",
+      "facts": [
+        "wood_burned",
+        "shelter_shared"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_legacy_ledger",
+      "category": "legacy",
+      "name": "旧账清点",
+      "weight": 4,
+      "repeat_limit": 1,
+      "cooldown_months": 12,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 12
+      },
+      "choices": [
+        "pay_now",
+        "shrink_legacy"
+      ],
+      "default_choice": "shrink_legacy",
+      "facts": [
+        "ledger_paid",
+        "legacy_shrunk"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_legacy_apprentice",
+      "category": "legacy",
+      "name": "传艺名额",
+      "weight": 4,
+      "repeat_limit": 1,
+      "cooldown_months": 12,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 15
+      },
+      "choices": [
+        "keep_post",
+        "train_heir"
+      ],
+      "default_choice": "train_heir",
+      "facts": [
+        "post_kept",
+        "heir_trained"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_legacy_map",
+      "category": "legacy",
+      "name": "祖辈遗图",
+      "weight": 4,
+      "repeat_limit": 1,
+      "cooldown_months": 12,
+      "deadline_months": 3,
+      "trigger": {
+        "min_month": 18
+      },
+      "choices": [
+        "scout_clue",
+        "research_clue"
+      ],
+      "default_choice": "scout_clue",
+      "facts": [
+        "scout_clue_taken",
+        "research_clue_taken"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev_legacy_grain_convoy",
+      "category": "legacy",
+      "name": "交接粮队",
+      "weight": 4,
+      "repeat_limit": 1,
+      "cooldown_months": 12,
+      "deadline_months": 2,
+      "trigger": {
+        "min_month": 20
+      },
+      "choices": [
+        "guard_grain",
+        "guard_tools"
+      ],
+      "default_choice": "guard_grain",
+      "facts": [
+        "grain_guarded",
+        "tools_guarded"
+      ],
+      "source": "original"
+    }
+  ],
+  "event_groups": [
+    "trade",
+    "frontier",
+    "livelihood",
+    "talent",
+    "disaster",
+    "legacy"
+  ],
+  "services": {
+    "barracks": {
+      "train_cost": {
+        "food": 4,
+        "wood": 2
+      },
+      "upkeep_per_soldier_month": {
+        "food": 1
+      },
+      "max_trained": 6,
+      "casualty_reduction_percent": 10
+    },
+    "infirmary": {
+      "heal_cost_per_wounded": {
+        "food": 2,
+        "wood": 1
+      },
+      "heal_months": 2,
+      "capacity": 4,
+      "return_ratio": 1
+    }
+  },
+  "demography": {
+    "brackets": {
+      "child": [
+        0,
+        15
+      ],
+      "adult": [
+        16,
+        59
+      ],
+      "elder": [
+        60,
+        120
+      ]
+    },
+    "birth": {
+      "interval_months": 6,
+      "food_per_capita_threshold": 2,
+      "min_free_housing": 1,
+      "max_per_tick": 2
+    },
+    "retirement_age": 60,
+    "mortality_per_100_elder_months": 3,
+    "adult_mortality_per_1000_months": 2
+  },
+  "threat": {
+    "sites": {
+      "ruins": {
+        "warning_month": 4,
+        "attack_month": 6,
+        "cooldown_months": 4,
+        "loss_cap": {
+          "food": 8,
+          "wood": 6,
+          "population": 2
+        }
+      },
+      "mine": {
+        "warning_month": 5,
+        "attack_month": 7,
+        "cooldown_months": 4,
+        "loss_cap": {
+          "food": 6,
+          "wood": 4,
+          "population": 2
+        }
+      }
+    },
+    "responses": {
+      "defend": {
+        "troops": 2,
+        "resource_loss_percent": 50,
+        "reset_threat": false
+      },
+      "clear": {
+        "troops": 4,
+        "resource_loss_percent": 0,
+        "reset_threat": true
+      },
+      "supplies": {
+        "cost": {
+          "food": 10,
+          "wood": 8
+        },
+        "resource_loss_percent": 0,
+        "reset_threat": false
+      }
+    },
+    "boss": {
+      "stages": [
+        {
+          "at_crises": 0,
+          "production_percent": 100,
+          "combat_delta": 0
+        },
+        {
+          "at_crises": 1,
+          "production_percent": 90,
+          "combat_delta": -1
+        },
+        {
+          "at_crises": 2,
+          "production_percent": 80,
+          "combat_delta": -2
+        },
+        {
+          "at_crises": 3,
+          "production_percent": 70,
+          "combat_delta": -3
+        }
+      ],
+      "win_reduces_by": 1
+    }
+  }
 }

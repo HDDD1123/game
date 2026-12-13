@@ -9,6 +9,7 @@ const REQUIRED_EFFECT_TYPES := [
 	"resource_delta", "building_built", "garrison_delta", "talent_assign",
 	"skill_unlock", "event_flag", "trade_limit", "monthly_yield",
 	"attack_modifier", "risk_modifier", "growth_modifier", "housing_capacity",
+	"training", "healing",
 ]
 const SKILL_EFFECT_TYPES := [
 	"farm_yield_flat", "drought_percentage_points", "natural_growth_percent",
@@ -24,9 +25,9 @@ const LEGACY_SKILL_IDS := [
 ]
 const PERSONALITIES := ["prudent", "brave", "greedy", "diligent"]
 const RECRUIT_SOURCES := ["refugee_event", "trade_event", "expedition_reward"]
-const EVENT_CATEGORIES := ["refugees", "talents", "trade", "harvest", "expedition", "outpost"]
+const EVENT_CATEGORIES := ["trade", "frontier", "livelihood", "talent", "disaster", "legacy"]
 const TRIGGER_KEYS := ["min_month", "max_month", "season", "require_building", "require_progress", "require_expedition"]
-const SLOT_IDS := ["reserved_1", "reserved_2", "candidate_a", "candidate_b", "candidate_c", "candidate_d"]
+const SLOT_IDS := ["reserved_1", "reserved_2", "candidate_a", "candidate_b", "candidate_c", "candidate_d", "candidate_e", "candidate_f"]
 
 var _cache: Dictionary = {}
 

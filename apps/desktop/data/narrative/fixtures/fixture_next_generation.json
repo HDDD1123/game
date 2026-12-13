@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "fixture_notice": "虚构样例，仅用于校验/预览；不是真实存档，也不代表任何真实玩家数据。",
+  "scenario_id": "fixture_next_generation",
+  "scenario": "跨代：已有交接事实与第二代计数，应按下一代接手收束（优先于主动收笔）。",
+  "facts": [
+    {
+      "type": "expedition_departed",
+      "fact_id": "fx-next_generation.json-dep",
+      "game_month": 5,
+      "destination_id": "ruins",
+      "troops": 6
+    },
+    {
+      "type": "generation_handover",
+      "fact_id": "fx6-f-0001",
+      "game_month": 40,
+      "from_run": "run-1",
+      "to_run": "run-2",
+      "carried_food": 30,
+      "carried_wood": 20,
+      "carried_ore": 8,
+      "carried_points": 2
+    },
+    {
+      "type": "ending",
+      "fact_id": "fx6-f-0002",
+      "game_month": 40,
+      "reason": "player_ended",
+      "ending_id": "ending_player_ended"
+    }
+  ],
+  "counters": {
+    "expedition_count": 1,
+    "expedition_failure_count": 0,
+    "expedition_success_count": 2,
+    "battle_loss_count": 0,
+    "starvation_month_count": 0,
+    "total_casualties": 0,
+    "buildings_completed": 0,
+    "talents_recruited": 0,
+    "talents_lost": 0,
+    "strongholds_gained": 0,
+    "strongholds_lost": 0,
+    "milestone_count": 0,
+    "months_played": 42,
+    "fact_count": 3,
+    "trade_count": 1,
+    "border_clear_count": 1,
+    "crisis_defense_count": 0,
+    "crisis_assault_count": 0,
+    "generation_count": 2,
+    "birth_count": 0,
+    "retirement_count": 0,
+    "death_count": 0
+  },
+  "expected": {
+    "eligible_ending_ids": [
+      "ending_next_generation",
+      "ending_player_ended"
+    ],
+    "selected_ending_id": "ending_next_generation",
+    "evidence_sufficient": true
+  }
+}

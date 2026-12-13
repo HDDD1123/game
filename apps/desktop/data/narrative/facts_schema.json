@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "document": "history_facts_schema",
-  "description": "结构化史书事实（history facts）与持久累计计数的数据契约。事实由任务2在存档 extensions.history 中提供；任务4的叙事生成器只读本契约描述的数据，不写状态，不补充未记录的事实。",
+  "description": "结构化史书事实（history facts）与持久累计计数的数据契约。事实由任务2在存档 extensions.history 中提供；任务4的叙事生成器只读本契约描述的数据，不写状态，不补充未记录的事实。 2.1 追加：贸易/边境/危机/跨代/人才生平/人口年龄事实与计数（schema 2）。",
   "constraints": {
     "runtime_ai_dependency": "forbidden",
     "network_dependency": "forbidden",
@@ -12,7 +12,12 @@
   "common_rules": {
     "fact_record": "每条事实是一个对象，type 为判别字段，取值必须是 fact_types 的键；fact_id 来自任务2的持久计数，跨月份稳定。",
     "game_month": "从0开始的游戏月序号；0表示第一个游戏月。事实的 game_month 不得大于等于 months_played。",
-    "field_types": ["int", "string", "bool", "enum"],
+    "field_types": [
+      "int",
+      "string",
+      "bool",
+      "enum"
+    ],
     "unknown_fields": "事实中出现 required_fields/optional_fields 之外的字段视为契约不符，不得静默忽略。",
     "log_window_size": 40,
     "log_truncation_rule": "明细日志最多保留40条；'从未发生/没有发生'一类结论只能由持久计数证明。例如 no_expedition 只能由 expedition_count == 0 证明，不能由最近40条日志里没有 expedition 记录证明。",
@@ -24,248 +29,990 @@
       "id": "expedition_departed",
       "summary": "一支远征队离开王国，前往某个目的地。",
       "required_fields": {
-        "fact_id": {"type": "string", "description": "持久计数生成的稳定事实ID"},
-        "game_month": {"type": "int", "min": 0},
-        "destination_id": {"type": "string", "description": "目的地稳定ID，来自任务3目录"},
-        "troops": {"type": "int", "min": 0, "description": "出发时的兵力"}
+        "fact_id": {
+          "type": "string",
+          "description": "持久计数生成的稳定事实ID"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "destination_id": {
+          "type": "string",
+          "description": "目的地稳定ID，来自任务3目录"
+        },
+        "troops": {
+          "type": "int",
+          "min": 0,
+          "description": "出发时的兵力"
+        }
       },
       "optional_fields": {
-        "general_id": {"type": "string"},
-        "route_id": {"type": "string"},
-        "supply_food": {"type": "int", "min": 0}
+        "general_id": {
+          "type": "string"
+        },
+        "route_id": {
+          "type": "string"
+        },
+        "supply_food": {
+          "type": "int",
+          "min": 0
+        }
       },
       "evidence_of": [
-        {"conclusion": "expedition_happened", "note": "证明至少有一次远征出发，并使 expedition_count 增加1"},
-        {"conclusion": "no_expedition", "note": "本类型不能证明'从未出兵'；该结论只能读取 expedition_count == 0"}
+        {
+          "conclusion": "expedition_happened",
+          "note": "证明至少有一次远征出发，并使 expedition_count 增加1"
+        },
+        {
+          "conclusion": "no_expedition",
+          "note": "本类型不能证明'从未出兵'；该结论只能读取 expedition_count == 0"
+        }
       ]
     },
     "expedition_returned": {
       "id": "expedition_returned",
       "summary": "远征队返回王国，可能带有战利品，也可能只是残部。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "destination_id": {"type": "string"},
-        "survivors": {"type": "int", "min": 0}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "destination_id": {
+          "type": "string"
+        },
+        "survivors": {
+          "type": "int",
+          "min": 0
+        }
       },
       "optional_fields": {
-        "troops_sent": {"type": "int", "min": 0},
-        "loot_food": {"type": "int", "min": 0},
-        "loot_wood": {"type": "int", "min": 0}
+        "troops_sent": {
+          "type": "int",
+          "min": 0
+        },
+        "loot_food": {
+          "type": "int",
+          "min": 0
+        },
+        "loot_wood": {
+          "type": "int",
+          "min": 0
+        }
       },
       "evidence_of": [
-        {"conclusion": "expedition_resolved", "note": "证明该次远征已结算并有人员返回"},
-        {"conclusion": "expedition_success", "note": "返回本身不等于胜利；成功需要 expedition_success_count 或明确的结果字段，不能只凭本类型断言"}
+        {
+          "conclusion": "expedition_resolved",
+          "note": "证明该次远征已结算并有人员返回"
+        },
+        {
+          "conclusion": "expedition_success",
+          "note": "返回本身不等于胜利；成功需要 expedition_success_count 或明确的结果字段，不能只凭本类型断言"
+        }
       ]
     },
     "expedition_failed": {
       "id": "expedition_failed",
       "summary": "一次远征以战斗失败、撤退或补给耗尽告终。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "destination_id": {"type": "string"},
-        "cause": {"type": "enum", "values": ["defeat", "retreat", "supply", "unknown"]},
-        "losses": {"type": "int", "min": 0, "description": "本次损失人数，可为0"}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "destination_id": {
+          "type": "string"
+        },
+        "cause": {
+          "type": "enum",
+          "values": [
+            "defeat",
+            "retreat",
+            "supply",
+            "unknown"
+          ]
+        },
+        "losses": {
+          "type": "int",
+          "min": 0,
+          "description": "本次损失人数，可为0"
+        }
       },
       "optional_fields": {
-        "survivors": {"type": "int", "min": 0},
-        "general_id": {"type": "string"}
+        "survivors": {
+          "type": "int",
+          "min": 0
+        },
+        "general_id": {
+          "type": "string"
+        }
       },
       "evidence_of": [
-        {"conclusion": "expedition_failure_happened", "note": "证明一次远征失败，并使 expedition_failure_count 增加1"},
-        {"conclusion": "repeated_expedition_failure", "note": "需要 expedition_failure_count >= 2 或本类型事实至少2条；单条只证明一次失败"}
+        {
+          "conclusion": "expedition_failure_happened",
+          "note": "证明一次远征失败，并使 expedition_failure_count 增加1"
+        },
+        {
+          "conclusion": "repeated_expedition_failure",
+          "note": "需要 expedition_failure_count >= 2 或本类型事实至少2条；单条只证明一次失败"
+        }
       ]
     },
     "casualty": {
       "id": "casualty",
       "summary": "一次带原因的人口/部队/人才损失。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "amount": {"type": "int", "min": 1},
-        "cause": {"type": "enum", "values": ["starvation", "battle", "expedition", "event", "unknown"]},
-        "subject": {"type": "enum", "values": ["population", "troops", "talent"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "amount": {
+          "type": "int",
+          "min": 1
+        },
+        "cause": {
+          "type": "enum",
+          "values": [
+            "starvation",
+            "battle",
+            "expedition",
+            "event",
+            "unknown"
+          ]
+        },
+        "subject": {
+          "type": "enum",
+          "values": [
+            "population",
+            "troops",
+            "talent"
+          ]
+        }
       },
       "optional_fields": {
-        "talent_id": {"type": "string"},
-        "related_fact_id": {"type": "string"}
+        "talent_id": {
+          "type": "string"
+        },
+        "related_fact_id": {
+          "type": "string"
+        }
       },
       "evidence_of": [
-        {"conclusion": "loss_happened", "note": "证明一次损失及原因，并使 total_casualties 增加 amount"},
-        {"conclusion": "specific_talent_death", "note": "subject == talent 且带 talent_id 时，才可引用到具体人才"}
+        {
+          "conclusion": "loss_happened",
+          "note": "证明一次损失及原因，并使 total_casualties 增加 amount"
+        },
+        {
+          "conclusion": "specific_talent_death",
+          "note": "subject == talent 且带 talent_id 时，才可引用到具体人才"
+        }
       ]
     },
     "construction_completed": {
       "id": "construction_completed",
       "summary": "一座建筑完成建造。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "building_id": {"type": "string"}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "building_id": {
+          "type": "string"
+        }
       },
       "optional_fields": {
-        "cost_wood": {"type": "int", "min": 0},
-        "slot_index": {"type": "int", "min": 0}
+        "cost_wood": {
+          "type": "int",
+          "min": 0
+        },
+        "slot_index": {
+          "type": "int",
+          "min": 0
+        }
       },
       "evidence_of": [
-        {"conclusion": "building_completed", "note": "证明该建筑已建成，并使 buildings_completed 增加1"},
-        {"conclusion": "construction_happened", "note": "不能据此推断其他未列出的建筑存在"}
+        {
+          "conclusion": "building_completed",
+          "note": "证明该建筑已建成，并使 buildings_completed 增加1"
+        },
+        {
+          "conclusion": "construction_happened",
+          "note": "不能据此推断其他未列出的建筑存在"
+        }
       ]
     },
     "talent_recruited": {
       "id": "talent_recruited",
       "summary": "一名人才加入王国。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "talent_id": {"type": "string"},
-        "role": {"type": "enum", "values": ["civil", "military", "agri", "unknown"], "description": "叙述分组，不是完整职业表；具体职业由任务3目录给出"}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "talent_id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "enum",
+          "values": [
+            "civil",
+            "military",
+            "agri",
+            "unknown"
+          ],
+          "description": "叙述分组，不是完整职业表；具体职业由任务3目录给出"
+        }
       },
       "optional_fields": {
-        "profession_id": {"type": "string"},
-        "display_key": {"type": "string"}
+        "profession_id": {
+          "type": "string"
+        },
+        "display_key": {
+          "type": "string"
+        }
       },
       "evidence_of": [
-        {"conclusion": "talent_joined", "note": "证明该人才已加入，并使 talents_recruited 增加1"},
-        {"conclusion": "talent_alive", "note": "招募事实不能证明该人才后来仍存活；存活需 absence of talent_died 且以 talents_lost 计数辅助，不能只凭最近日志"}
+        {
+          "conclusion": "talent_joined",
+          "note": "证明该人才已加入，并使 talents_recruited 增加1"
+        },
+        {
+          "conclusion": "talent_alive",
+          "note": "招募事实不能证明该人才后来仍存活；存活需 absence of talent_died 且以 talents_lost 计数辅助，不能只凭最近日志"
+        }
       ]
     },
     "talent_died": {
       "id": "talent_died",
       "summary": "一名已加入王国的人才死亡。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "talent_id": {"type": "string"},
-        "cause": {"type": "enum", "values": ["battle", "expedition", "starvation", "age", "event", "unknown"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "talent_id": {
+          "type": "string"
+        },
+        "cause": {
+          "type": "enum",
+          "values": [
+            "battle",
+            "expedition",
+            "starvation",
+            "age",
+            "event",
+            "unknown"
+          ]
+        }
       },
       "optional_fields": {
-        "role": {"type": "enum", "values": ["civil", "military", "agri", "unknown"]}
+        "role": {
+          "type": "enum",
+          "values": [
+            "civil",
+            "military",
+            "agri",
+            "unknown"
+          ]
+        }
       },
       "evidence_of": [
-        {"conclusion": "talent_lost", "note": "证明该人才已死亡，并使 talents_lost 增加1"},
-        {"conclusion": "talent_death_cause", "note": "原因只使用 cause 中的枚举，不推断未记录的动机"}
+        {
+          "conclusion": "talent_lost",
+          "note": "证明该人才已死亡，并使 talents_lost 增加1"
+        },
+        {
+          "conclusion": "talent_death_cause",
+          "note": "原因只使用 cause 中的枚举，不推断未记录的动机"
+        }
       ]
     },
     "event_choice": {
       "id": "event_choice",
       "summary": "玩家对一个事件做出了选择或被记为未处理结果。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "event_id": {"type": "string"},
-        "choice_id": {"type": "string"},
-        "outcome": {"type": "enum", "values": ["accepted", "rejected", "ignored", "unknown"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "choice_id": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "enum",
+          "values": [
+            "accepted",
+            "rejected",
+            "ignored",
+            "unknown"
+          ]
+        }
       },
       "optional_fields": {
-        "policy_id": {"type": "string"}
+        "policy_id": {
+          "type": "string"
+        }
       },
       "evidence_of": [
-        {"conclusion": "choice_made", "note": "证明该事件已有选择结果；不证明选择带来了何种长期影响"}
+        {
+          "conclusion": "choice_made",
+          "note": "证明该事件已有选择结果；不证明选择带来了何种长期影响"
+        }
       ]
     },
     "stronghold_gained": {
       "id": "stronghold_gained",
       "summary": "王国获得一处据点。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "stronghold_id": {"type": "string"}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "stronghold_id": {
+          "type": "string"
+        }
       },
       "optional_fields": {
-        "garrison": {"type": "int", "min": 0},
-        "source": {"type": "enum", "values": ["expedition", "event", "construction", "unknown"]}
+        "garrison": {
+          "type": "int",
+          "min": 0
+        },
+        "source": {
+          "type": "enum",
+          "values": [
+            "expedition",
+            "event",
+            "construction",
+            "unknown"
+          ]
+        }
       },
       "evidence_of": [
-        {"conclusion": "stronghold_gained", "note": "证明该据点已归入王国，并使 strongholds_gained 增加1"}
+        {
+          "conclusion": "stronghold_gained",
+          "note": "证明该据点已归入王国，并使 strongholds_gained 增加1"
+        }
       ]
     },
     "stronghold_lost": {
       "id": "stronghold_lost",
       "summary": "王国失去一处据点。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "stronghold_id": {"type": "string"},
-        "cause": {"type": "enum", "values": ["battle", "abandoned", "event", "unknown"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "stronghold_id": {
+          "type": "string"
+        },
+        "cause": {
+          "type": "enum",
+          "values": [
+            "battle",
+            "abandoned",
+            "event",
+            "unknown"
+          ]
+        }
       },
       "optional_fields": {
-        "garrison_lost": {"type": "int", "min": 0}
+        "garrison_lost": {
+          "type": "int",
+          "min": 0
+        }
       },
       "evidence_of": [
-        {"conclusion": "stronghold_lost", "note": "证明该据点已失去，并使 strongholds_lost 增加1"},
-        {"conclusion": "kingdom_under_pressure", "note": "单次失去据点不足以断言亡国；亡国需要 ending 事实与计数"}
+        {
+          "conclusion": "stronghold_lost",
+          "note": "证明该据点已失去，并使 strongholds_lost 增加1"
+        },
+        {
+          "conclusion": "kingdom_under_pressure",
+          "note": "单次失去据点不足以断言亡国；亡国需要 ending 事实与计数"
+        }
       ]
     },
     "milestone_achieved": {
       "id": "milestone_achieved",
       "summary": "达成一个阶段成就/里程碑。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "milestone_id": {"type": "string"},
-        "tier": {"type": "enum", "values": ["bronze", "silver", "gold"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "milestone_id": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "enum",
+          "values": [
+            "bronze",
+            "silver",
+            "gold"
+          ]
+        }
       },
       "optional_fields": {
-        "value": {"type": "int", "min": 0}
+        "value": {
+          "type": "int",
+          "min": 0
+        }
       },
       "evidence_of": [
-        {"conclusion": "milestone_achieved", "note": "证明该里程碑已达成，并使 milestone_count 增加1"},
-        {"conclusion": "long_reign", "note": "长治国需要里程碑事实与 months_played 门槛同时满足，不能只看本月日志"}
+        {
+          "conclusion": "milestone_achieved",
+          "note": "证明该里程碑已达成，并使 milestone_count 增加1"
+        },
+        {
+          "conclusion": "long_reign",
+          "note": "长治国需要里程碑事实与 months_played 门槛同时满足，不能只看本月日志"
+        }
       ]
     },
     "ending": {
       "id": "ending",
       "summary": "本局结束的原因记录，是判断结局类型的主要证据。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "ending_id": {"type": "string"},
-        "reason": {"type": "enum", "values": ["player_ended", "kingdom_fallen", "starvation", "defeat", "milestone", "unknown"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "ending_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "enum",
+          "values": [
+            "player_ended",
+            "kingdom_fallen",
+            "starvation",
+            "defeat",
+            "milestone",
+            "unknown"
+          ]
+        }
       },
       "optional_fields": {
-        "ending_category": {"type": "string"}
+        "ending_category": {
+          "type": "string"
+        }
       },
       "evidence_of": [
-        {"conclusion": "game_ended", "note": "只有本事实能证明本局已正式结束；没有本事实时不得把中途退出写成结局"},
-        {"conclusion": "ending_reason", "note": "结束原因只使用 reason 枚举；未记录时写 unknown，不推测玩家动机"}
+        {
+          "conclusion": "game_ended",
+          "note": "只有本事实能证明本局已正式结束；没有本事实时不得把中途退出写成结局"
+        },
+        {
+          "conclusion": "ending_reason",
+          "note": "结束原因只使用 reason 枚举；未记录时写 unknown，不推测玩家动机"
+        }
       ]
     },
     "harvest_summary": {
       "id": "harvest_summary",
       "summary": "某个月的收成、消耗与结余摘要。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "food_harvested": {"type": "int", "min": 0},
-        "food_consumed": {"type": "int", "min": 0}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "food_harvested": {
+          "type": "int",
+          "min": 0
+        },
+        "food_consumed": {
+          "type": "int",
+          "min": 0
+        }
       },
       "optional_fields": {
-        "food_stored": {"type": "int", "min": 0},
-        "starvation_deaths": {"type": "int", "min": 0}
+        "food_stored": {
+          "type": "int",
+          "min": 0
+        },
+        "starvation_deaths": {
+          "type": "int",
+          "min": 0
+        }
       },
       "evidence_of": [
-        {"conclusion": "harvest_recorded", "note": "证明该月有收成与消耗记录"},
-        {"conclusion": "food_shortage_hint", "note": "消耗大于收成只是短缺线索，不能单独断言发生了饥饿；饥饿需 starvation 事实或 starvation_month_count"}
+        {
+          "conclusion": "harvest_recorded",
+          "note": "证明该月有收成与消耗记录"
+        },
+        {
+          "conclusion": "food_shortage_hint",
+          "note": "消耗大于收成只是短缺线索，不能单独断言发生了饥饿；饥饿需 starvation 事实或 starvation_month_count"
+        }
       ]
     },
     "starvation": {
       "id": "starvation",
       "summary": "一个月内发生饥饿伤亡。",
       "required_fields": {
-        "fact_id": {"type": "string"},
-        "game_month": {"type": "int", "min": 0},
-        "deaths": {"type": "int", "min": 0},
-        "severity": {"type": "enum", "values": ["minor", "major", "critical"]}
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "deaths": {
+          "type": "int",
+          "min": 0
+        },
+        "severity": {
+          "type": "enum",
+          "values": [
+            "minor",
+            "major",
+            "critical"
+          ]
+        }
       },
       "optional_fields": {
-        "food_deficit": {"type": "int", "min": 0},
-        "duration_months": {"type": "int", "min": 1}
+        "food_deficit": {
+          "type": "int",
+          "min": 0
+        },
+        "duration_months": {
+          "type": "int",
+          "min": 1
+        }
       },
       "evidence_of": [
-        {"conclusion": "starvation_happened", "note": "证明该月发生饥饿，并使 starvation_month_count 增加1"},
-        {"conclusion": "hunger_ending", "note": "饥饿结局需要 starvation 事实或 starvation_month_count >= 1，并用 ending.reason 区分是否因饥饿结束"}
+        {
+          "conclusion": "starvation_happened",
+          "note": "证明该月发生饥饿，并使 starvation_month_count 增加1"
+        },
+        {
+          "conclusion": "hunger_ending",
+          "note": "饥饿结局需要 starvation 事实或 starvation_month_count >= 1，并用 ending.reason 区分是否因饥饿结束"
+        }
+      ]
+    },
+    "trade_completed": {
+      "id": "trade_completed",
+      "summary": "一笔交易完成，用某种资源换到另一种资源或现金等价物。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "gave": {
+          "type": "string",
+          "description": "付出的资源稳定ID"
+        },
+        "gave_amount": {
+          "type": "int",
+          "min": 1
+        },
+        "got": {
+          "type": "string",
+          "description": "得到的资源稳定ID"
+        },
+        "got_amount": {
+          "type": "int",
+          "min": 1
+        }
+      },
+      "optional_fields": {
+        "building_id": {
+          "type": "string"
+        },
+        "price_ratio": {
+          "type": "float"
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "trade_route_active",
+          "note": "至少一笔交易完成，并使 trade_count 增加1"
+        }
+      ]
+    },
+    "border_cleared": {
+      "id": "border_cleared",
+      "summary": "边境据点（林间废墟/荒废矿井/前哨）被成功清理或守住。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "site_id": {
+          "type": "string"
+        },
+        "threat_level": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "optional_fields": {
+        "troops": {
+          "type": "int",
+          "min": 0
+        },
+        "garrison_months": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "border_route_active",
+          "note": "清剿/驻守成功，并使 border_clear_count 增加1"
+        }
+      ]
+    },
+    "crisis_defended": {
+      "id": "crisis_defended",
+      "summary": "一次危机防守成功（守城或清剿后未被袭击）。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "site_id": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string",
+          "description": "defended/settled/withdrew 等稳定字符串"
+        }
+      },
+      "optional_fields": {
+        "losses": {
+          "type": "int",
+          "min": 0
+        },
+        "demon_level": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "crisis_defense",
+          "note": "防守/清剿成功，并使 crisis_defense_count 增加1"
+        }
+      ]
+    },
+    "crisis_assault": {
+      "id": "crisis_assault",
+      "summary": "未处理的威胁演变为袭击，造成损失。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "site_id": {
+          "type": "string"
+        },
+        "losses": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "optional_fields": {
+        "demon_level": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "crisis_assault",
+          "note": "袭击发生，并使 crisis_assault_count 增加1"
+        }
+      ]
+    },
+    "threat_warning": {
+      "id": "threat_warning",
+      "summary": "某地发出威胁预警（尚未袭击）。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "site_id": {
+          "type": "string"
+        },
+        "months_left": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "optional_fields": {
+        "threat_level": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "threat_warned",
+          "note": "预警存在，但不等于已防守"
+        }
+      ]
+    },
+    "generation_handover": {
+      "id": "generation_handover",
+      "summary": "隐退/结局后交接给下一代，形成新一局。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "from_run": {
+          "type": "string"
+        },
+        "to_run": {
+          "type": "string"
+        }
+      },
+      "optional_fields": {
+        "carried_food": {
+          "type": "int",
+          "min": 0
+        },
+        "carried_wood": {
+          "type": "int",
+          "min": 0
+        },
+        "carried_ore": {
+          "type": "int",
+          "min": 0
+        },
+        "carried_points": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "next_generation",
+          "note": "只有存在 handover 事实才能写跨代结局"
+        }
+      ]
+    },
+    "talent_assigned": {
+      "id": "talent_assigned",
+      "summary": "人才被委任到某个岗位。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "talent_id": {
+          "type": "string"
+        },
+        "assignment_id": {
+          "type": "string"
+        }
+      },
+      "optional_fields": {
+        "profession": {
+          "type": "string"
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "talent_lifecycle",
+          "note": "生平时间线的一段"
+        }
+      ]
+    },
+    "talent_departed": {
+      "id": "talent_departed",
+      "summary": "人才离任（不是死亡）。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "talent_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "optional_fields": {
+        "assignment_id": {
+          "type": "string"
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "talent_lifecycle",
+          "note": "离任与死亡必须分开记录"
+        }
+      ]
+    },
+    "resident_born": {
+      "id": "resident_born",
+      "summary": "普通居民出生（按年龄队列）。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "count": {
+          "type": "int",
+          "min": 1
+        }
+      },
+      "optional_fields": {
+        "housing_level": {
+          "type": "int",
+          "min": 0
+        }
+      },
+      "evidence_of": [
+        {
+          "conclusion": "population_growth",
+          "note": "出生计数与人口对账"
+        }
+      ]
+    },
+    "resident_adulthood": {
+      "id": "resident_adulthood",
+      "summary": "一批幼年居民成年（16 岁）。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "count": {
+          "type": "int",
+          "min": 1
+        }
+      },
+      "optional_fields": {},
+      "evidence_of": [
+        {
+          "conclusion": "age_transition",
+          "note": "首局应能看见一次成年"
+        }
+      ]
+    },
+    "resident_retired": {
+      "id": "resident_retired",
+      "summary": "一批居民进入老年（60 岁），仍耗粮、可承担轻职。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "count": {
+          "type": "int",
+          "min": 1
+        }
+      },
+      "optional_fields": {},
+      "evidence_of": [
+        {
+          "conclusion": "age_transition",
+          "note": "首局应能看见一次退休"
+        }
+      ]
+    },
+    "resident_died": {
+      "id": "resident_died",
+      "summary": "普通居民自然死亡。",
+      "required_fields": {
+        "fact_id": {
+          "type": "string"
+        },
+        "game_month": {
+          "type": "int",
+          "min": 0
+        },
+        "count": {
+          "type": "int",
+          "min": 1
+        },
+        "cause": {
+          "type": "string"
+        }
+      },
+      "optional_fields": {},
+      "evidence_of": [
+        {
+          "conclusion": "population_loss",
+          "note": "与出生分开计数"
+        }
       ]
     }
   },
@@ -279,7 +1026,10 @@
         "required_in_snapshot": true,
         "meaning": "本局累计远征出发次数",
         "evidence_of": [
-          {"conclusion": "no_expedition", "note": "只有 expedition_count == 0 才能证明从未出兵；最近40条日志里没有相关记录不构成证据"}
+          {
+            "conclusion": "no_expedition",
+            "note": "只有 expedition_count == 0 才能证明从未出兵；最近40条日志里没有相关记录不构成证据"
+          }
         ]
       },
       "expedition_failure_count": {
@@ -288,7 +1038,10 @@
         "required_in_snapshot": true,
         "meaning": "本局累计远征失败次数",
         "evidence_of": [
-          {"conclusion": "repeated_expedition_failure", "note": "expedition_failure_count >= 2 才能证明多次失败"}
+          {
+            "conclusion": "repeated_expedition_failure",
+            "note": "expedition_failure_count >= 2 才能证明多次失败"
+          }
         ]
       },
       "expedition_success_count": {
@@ -303,7 +1056,10 @@
         "required_in_snapshot": true,
         "meaning": "本局累计战斗失败次数",
         "evidence_of": [
-          {"conclusion": "battle_defeat", "note": "battle_loss_count >= 1 才可叙述战败；仍以 ending.reason 判断是否因此结束"}
+          {
+            "conclusion": "battle_defeat",
+            "note": "battle_loss_count >= 1 才可叙述战败；仍以 ending.reason 判断是否因此结束"
+          }
         ]
       },
       "starvation_month_count": {
@@ -312,7 +1068,10 @@
         "required_in_snapshot": true,
         "meaning": "本局发生饥饿的月份数",
         "evidence_of": [
-          {"conclusion": "starvation_happened", "note": "starvation_month_count >= 1 才可叙述饥饿"}
+          {
+            "conclusion": "starvation_happened",
+            "note": "starvation_month_count >= 1 才可叙述饥饿"
+          }
         ]
       },
       "total_casualties": {
@@ -368,6 +1127,102 @@
         "min": 0,
         "required_in_snapshot": true,
         "meaning": "本局累计写入的结构化事实总数，用于判断样例是否被截断"
+      },
+      "trade_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计完成交易笔数",
+        "evidence_of": [
+          {
+            "conclusion": "trade_route_active",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "border_clear_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计边境清剿/守城成功次数",
+        "evidence_of": [
+          {
+            "conclusion": "border_route_active",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "crisis_defense_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计危机防守成功次数",
+        "evidence_of": [
+          {
+            "conclusion": "crisis_defense",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "crisis_assault_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计遭袭击次数",
+        "evidence_of": [
+          {
+            "conclusion": "crisis_assault",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "generation_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局所在世代号（第一局为1）",
+        "evidence_of": [
+          {
+            "conclusion": "next_generation",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "birth_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计出生人口",
+        "evidence_of": [
+          {
+            "conclusion": "population_growth",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "retirement_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计进入老年人口",
+        "evidence_of": [
+          {
+            "conclusion": "age_transition",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
+      },
+      "death_count": {
+        "type": "int",
+        "min": 0,
+        "required_in_snapshot": true,
+        "meaning": "本局累计自然死亡人口",
+        "evidence_of": [
+          {
+            "conclusion": "population_loss",
+            "note": "持久计数；日志截断不改变计数"
+          }
+        ]
       }
     },
     "truncation_rule": {

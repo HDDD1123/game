@@ -10,6 +10,15 @@ const FIXTURES := [
 	{"file": "res://data/narrative/fixtures/fixture_multiple_failures_hunger.json", "selected": "ending_repeated_failure", "eligible": ["ending_repeated_failure", "ending_exited_midway"]},
 	{"file": "res://data/narrative/fixtures/fixture_player_ended.json", "selected": "ending_player_ended", "eligible": ["ending_player_ended", "ending_long_reign"]},
 	{"file": "res://data/narrative/fixtures/fixture_insufficient_evidence.json", "selected": "ending_exited_midway", "eligible": ["ending_exited_midway"]},
+	{"file": "res://data/narrative/fixtures/fixture_trade_route.json", "selected": "ending_trade_route", "eligible": ["ending_trade_route", "ending_exited_midway"]},
+	{"file": "res://data/narrative/fixtures/fixture_border_route.json", "selected": "ending_border_route", "eligible": ["ending_border_route", "ending_exited_midway"]},
+	{"file": "res://data/narrative/fixtures/fixture_next_generation.json", "selected": "ending_next_generation", "eligible": ["ending_next_generation", "ending_player_ended"]},
+]
+
+## 2.1 要求至少覆盖八种事实模板；数据里缺哪种就在这里失败，而不是靠"看起来写了"。
+const REQUIRED_CATEGORIES := [
+	"trade_route", "border_route", "no_expedition", "defeat",
+	"starvation", "crisis_defended", "player_ended", "next_generation",
 ]
 
 var checks: int = 0
@@ -90,6 +99,21 @@ func _initialize() -> void:
 	var messy: Dictionary = renderer.render_history([{"type": "starvation", "fact_id": "x", "game_month": 3}], {"counters": {"starvation_month_count": "一"}})
 	check(messy.ok, "脏计数不崩溃")
 	check(not messy.counters.has("starvation_month_count"), "非数值计数被丢弃")
+
+	# 八种事实模板覆盖检查：从 endings.json 读 category，缺一个就失败。
+	var book: Dictionary = {}
+	var file := FileAccess.open("res://data/narrative/endings.json", FileAccess.READ)
+	if file != null:
+		var parsed: Variant = JSON.parse_string(file.get_as_text())
+		file.close()
+		if typeof(parsed) == TYPE_DICTIONARY:
+			book = parsed
+	var categories: Array = []
+	for item: Variant in book.get("endings", []):
+		if typeof(item) == TYPE_DICTIONARY:
+			categories.append(str(item.get("category", "")))
+	for needed: String in REQUIRED_CATEGORIES:
+		check(categories.has(needed), "结局模板覆盖 %s" % needed)
 
 	print("TASK4 NARRATIVE TESTS: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

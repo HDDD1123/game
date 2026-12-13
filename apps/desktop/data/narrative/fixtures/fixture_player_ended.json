@@ -72,11 +72,22 @@
     "strongholds_gained": 0,
     "strongholds_lost": 0,
     "milestone_count": 1,
-    "months_played": 25,
-    "fact_count": 7
+    "months_played": 26,
+    "fact_count": 7,
+    "trade_count": 0,
+    "border_clear_count": 0,
+    "crisis_defense_count": 0,
+    "crisis_assault_count": 0,
+    "generation_count": 0,
+    "birth_count": 0,
+    "retirement_count": 0,
+    "death_count": 0
   },
   "expected": {
-    "eligible_ending_ids": ["ending_player_ended", "ending_long_reign"],
+    "eligible_ending_ids": [
+      "ending_player_ended",
+      "ending_long_reign"
+    ],
     "selected_ending_id": "ending_player_ended",
     "evidence_sufficient": true
   }

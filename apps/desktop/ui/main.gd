@@ -91,7 +91,7 @@ func _ready() -> void:
 	_apply_font_scale(preferences.load_preferences().preferences.font_scale)
 
 	var win := get_window()
-	win.title = "桌面王国 · 可玩测试版 " + str(ProjectSettings.get_setting("application/config/version"))
+	win.title = "桌面王国 · 2.1 预览"
 	win.min_size = NORMAL_MIN
 	get_tree().auto_accept_quit = false
 	win.close_requested.connect(_request_close)
@@ -125,6 +125,8 @@ func _ready() -> void:
 	session.attach_game(game)
 	session.state_changed.connect(_refresh)
 	_apply_window_config()
+	# 整合修正：旧 window-config 可能越界，首帧后夹一次。
+	call_deferred("_clamp_window")
 	var startup = preload("res://platform/bootstrap/startup_service.gd").new()
 	var resources: Dictionary = startup.check_resources()
 	if not resources.ok:

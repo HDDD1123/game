@@ -1,0 +1,24 @@
+Godot 可执行文件: C:\Users\86135\Documents\deepseek-harness\default-workspace\.tools\godot-4.6.3\Godot_v4.6.3-stable_win64.exe
+--version: 4.6.3.stable.official.7d41c59c4
+
+[import] exit=0
+[platform-services] PASS checks=48 failures=0 exit=0 log=evidence/godot-platform-services.log
+[narrative-render] PASS checks=120 failures=0 exit=0 log=evidence/godot-narrative-render.log
+[onboarding-model] PASS checks=16 failures=0 exit=0 log=evidence/godot-onboarding-model.log
+[recovery-chronicle] PASS checks=35 failures=0 exit=0 log=evidence/godot-recovery-chronicle.log
+[startup-behavior] PASS checks=22 failures=0 exit=0 log=evidence/godot-startup-behavior.log
+[crisis-notice] PASS checks=20 failures=0 exit=0 log=evidence/godot-crisis-notice.log
+[desktop-policy] PASS checks=96 failures=0 exit=0 log=evidence/godot-desktop-policy.log
+[feedback-policy] PASS checks=56 failures=0 exit=0 log=evidence/godot-feedback-policy.log
+[inheritance] PASS checks=26 failures=0 exit=0 log=evidence/godot-inheritance.log
+[event-runner] PASS checks=22 failures=0 exit=0 log=evidence/godot-event-runner.log
+[typing-adapter] PASS checks=21 failures=0 exit=0 log=evidence/godot-typing-adapter.log
+[test_core] PASS checks=42 failures=0 exit=0 log=evidence/godot-test_core.log
+[test_ui] PASS checks=8 failures=0 exit=0 log=evidence/godot-test_ui.log
+[test_building_modules] PASS checks=59 failures=0 exit=0 log=evidence/godot-test_building_modules.log
+[test_v04_regressions] PASS checks=63 failures=0 exit=0 log=evidence/godot-test_v04_regressions.log
+[verify_004b] PASS checks=17 failures=0 exit=0 log=evidence/godot-verify_004b.log
+[verify_005] PASS checks=30 failures=0 exit=0 log=evidence/godot-verify_005.log
+[test_decision_preview] PASS checks=23 failures=0 exit=0 log=evidence/godot-test_decision_preview.log
+[test_street_workflow] PASS checks=24 failures=0 exit=0 log=evidence/godot-test_street_workflow.log
+[test_playtest_20] PASS checks=12 failures=0 exit=0 log=evidence/godot-test_playtest_20.log

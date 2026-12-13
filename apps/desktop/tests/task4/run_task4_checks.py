@@ -32,8 +32,16 @@ EVIDENCE = os.path.join(PROJECT, "docs", "交付", "任务4", "evidence")
 
 TASK4_TESTS = [
     ("platform-services", "res://tests/task4/test_platform_services.gd", 48),
-    ("narrative-render", "res://tests/task4/test_narrative_render.gd", 66),
-    ("onboarding-model", "res://tests/task4/test_onboarding_model.gd", 12),
+    ("narrative-render", "res://tests/task4/test_narrative_render.gd", 120),
+    ("onboarding-model", "res://tests/task4/test_onboarding_model.gd", 16),
+    ("recovery-chronicle", "res://tests/task4/test_recovery_and_chronicle.gd", 35),
+    ("startup-behavior", "res://tests/task4/test_startup_behavior.gd", 22),
+    ("crisis-notice", "res://tests/task4/test_crisis_notice.gd", 20),
+    ("desktop-policy", "res://tests/task4/test_desktop_policy.gd", 96),
+    ("feedback-policy", "res://tests/task4/test_feedback_policy.gd", 56),
+    ("inheritance", "res://tests/task4/test_inheritance.gd", 26),
+    ("event-runner", "res://tests/task4/test_event_runner.gd", 22),
+    ("typing-adapter", "res://tests/task4/test_typing_adapter.gd", 21),
 ]
 
 REGRESSION_TESTS = [
@@ -45,6 +53,7 @@ REGRESSION_TESTS = [
     ("verify_005", "res://tests/verify_005.gd", 27),
     ("test_decision_preview", "res://tests/test_decision_preview.gd", 23),
     ("test_street_workflow", "res://tests/test_street_workflow.gd", 24),
+    ("test_playtest_20", "res://tests/test_playtest_20.gd", None),
 ]
 
 CHECK_RE = re.compile(r"(\d+)\s+checks?,\s+(\d+)\s+failures?", re.IGNORECASE)

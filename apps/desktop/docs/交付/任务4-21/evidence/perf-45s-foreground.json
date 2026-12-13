@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "exe": "C:\\Users\\86135\\Documents\\deepseek-harness\\default-workspace\\game-task4-21\\.runtime-run2\\KingdomDesktop.exe",
+    "seconds": 45,
+    "interval": 3.0,
+    "samples": 15,
+    "state": "窗口可见、未交互；无法注入鼠标/键盘",
+    "cpu_percent_median": 6.25,
+    "cpu_percent_max": 16.14,
+    "working_set_mb_max": 205.86,
+    "working_set_mb_last": 204.91,
+    "peak_working_set_mb": 206.76,
+    "note": "只覆盖所选窗口状态；真正的失焦（焦点切到别的应用）与事件暂停仍未测。"
+  },
+  "samples": [
+    {
+      "t": 3.0,
+      "cpu_percent": 16.14,
+      "working_set_mb": 205.86,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 268.13
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 205.86,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 268.12
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 4.17,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 5.21,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 6.77,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 4.69,
+      "working_set_mb": 204.92,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.92,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.92,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 4.69,
+      "working_set_mb": 204.92,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.17
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.13
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 8.33,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.13
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 7.29,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.13
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 7.29,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.13
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 4.69,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.13
+    },
+    {
+      "t": 3.0,
+      "cpu_percent": 5.73,
+      "working_set_mb": 204.91,
+      "peak_working_set_mb": 206.76,
+      "private_mb": 267.13
+    }
+  ]
+}

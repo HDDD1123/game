@@ -17,7 +17,7 @@ func check(condition: bool, label: String) -> void:
 func _initialize() -> void:
 	var model = Onboarding.new()
 	check(model.warnings().is_empty(), "向导数据读取无警告")
-	check(model.all_steps().size() == 8, "8 个向导步骤")
+	check(model.all_steps().size() == 11, "11 个向导步骤（含 2.1 粮贸/边境/跨代）")
 
 	var first: Dictionary = model.next_step([], {})
 	check(first.step.get("id", "") == "step_welcome", "开局先讲欢迎（always 触发）")
@@ -45,6 +45,19 @@ func _initialize() -> void:
 	# 重看：清空已看记录，重新从欢迎开始
 	model.reset()
 	check(model.next_step([], {}).step.get("id", "") == "step_welcome", "重看从第一步开始")
+
+# 2.1 路线向导：只由真实计数触发，未发生时不出现
+	model.reset()
+	model.mark_seen("step_welcome")
+	check(model.next_step([], {"trade_count": 0}).step.is_empty(), "没有交易记录时不提示粮贸线")
+	var trade_step: Dictionary = model.next_step([], {"trade_count": 2})
+	check(trade_step.step.get("id", "") == "step_trade_route", "有交易记录后提示粮贸线")
+	model.mark_seen("step_trade_route")
+	var border_step: Dictionary = model.next_step([], {"border_clear_count": 1})
+	check(border_step.step.get("id", "") == "step_border_route", "清剿过后提示边境线")
+	model.mark_seen("step_border_route")
+	var gen_step: Dictionary = model.next_step([], {"generation_count": 2})
+	check(gen_step.step.get("id", "") == "step_generation", "进入第二代后提示跨代")
 
 	# 未知触发类型：不满足并记警告
 	check(not model._trigger_met({"kind": "magic"}, [], {}), "未知触发类型不满足")

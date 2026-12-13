@@ -89,10 +89,21 @@
     "strongholds_lost": 0,
     "milestone_count": 0,
     "months_played": 17,
-    "fact_count": 9
+    "fact_count": 9,
+    "trade_count": 0,
+    "border_clear_count": 0,
+    "crisis_defense_count": 0,
+    "crisis_assault_count": 0,
+    "generation_count": 0,
+    "birth_count": 0,
+    "retirement_count": 0,
+    "death_count": 0
   },
   "expected": {
-    "eligible_ending_ids": ["ending_repeated_failure", "ending_exited_midway"],
+    "eligible_ending_ids": [
+      "ending_repeated_failure",
+      "ending_exited_midway"
+    ],
     "selected_ending_id": "ending_repeated_failure",
     "evidence_sufficient": true
   }

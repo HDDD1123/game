@@ -49,11 +49,22 @@
     "strongholds_gained": 0,
     "strongholds_lost": 0,
     "milestone_count": 0,
-    "months_played": 3,
-    "fact_count": 4
+    "months_played": 4,
+    "fact_count": 4,
+    "trade_count": 0,
+    "border_clear_count": 0,
+    "crisis_defense_count": 0,
+    "crisis_assault_count": 0,
+    "generation_count": 0,
+    "birth_count": 0,
+    "retirement_count": 0,
+    "death_count": 0
   },
   "expected": {
-    "eligible_ending_ids": ["ending_no_expedition", "ending_exited_midway"],
+    "eligible_ending_ids": [
+      "ending_no_expedition",
+      "ending_exited_midway"
+    ],
     "selected_ending_id": "ending_no_expedition",
     "evidence_sufficient": true
   }

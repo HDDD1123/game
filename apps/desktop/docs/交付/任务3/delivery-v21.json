@@ -1,0 +1,52 @@
+{
+  "task_id": "task3-content-v21",
+  "task_revision": "2.1-rework",
+  "declared_points": 144,
+  "branch": "dsh/task3-content-v21",
+  "baseline_commit": "8fd1ba6",
+  "upstream_head": "24327f59",
+  "note_upstream": "integration/playtest-2.1 的 zip 快照（codeload），无上游 .git；baseline_commit 是本地对快照的首次提交，patch 相对它生成。",
+  "ready_for_integration": false,
+  "integration_mode": "needs_patch",
+  "packages": [
+    {"id": "T3-01", "status": "done", "evidence": "data/content/routes.json + core/content/route_graph.gd；test_routes 17 checks", "gaps": ""},
+    {"id": "T3-02", "status": "done", "evidence": "core/content/trade_rules.gd；test_trade_rules 24 checks（净收益/亏损反例/旱季回放）", "gaps": ""},
+    {"id": "T3-03", "status": "done", "evidence": "core/content/frontier_rules.gd；test_frontier_rules 22 checks（驻防三天产矿/失守/夺回/撤回对照）", "gaps": ""},
+    {"id": "T3-04", "status": "done", "evidence": "8 建筑参数进 catalog（含粮仓/集市/水车/瞭望塔 production 字段）；test_production_buildings 19 checks", "gaps": "建造执行仍由 DSH2 接线"},
+    {"id": "T3-05", "status": "done", "evidence": "catalog.services.barracks/infirmary + barracks_rules.gd；test_barracks_rules 17 checks", "gaps": ""},
+    {"id": "T3-06", "status": "done", "evidence": "5 树 24 节点、9 个旧 ID 保留；test_skill_catalog 119 checks", "gaps": ""},
+    {"id": "T3-07", "status": "done", "evidence": "talent_rules.gd 农务官/厨师能力与性格分支；test_talent_rules 22 checks", "gaps": ""},
+    {"id": "T3-08", "status": "done", "evidence": "将军/斥候能力（只清已通关、提前告警）；同上测试覆盖", "gaps": ""},
+    {"id": "T3-09", "status": "done", "evidence": "铁匠/学者能力（节矿、研究点）；同上测试覆盖", "gaps": "铁匠 -15% 在 5 矿/次时取整为 0，待改累计折扣"},
+    {"id": "T3-10", "status": "done", "evidence": "population_rules.gd；test_population_rules 18 checks（有房缺粮/有粮缺房反例）", "gaps": ""},
+    {"id": "T3-11", "status": "done", "evidence": "catalog 24 条事件之贸易/边境/民生 12 条；test_event_coverage 64 checks", "gaps": ""},
+    {"id": "T3-12", "status": "done", "evidence": "人才/灾害/传承 12 条 + 24 行 ID/取舍/来源表（封版清单）", "gaps": ""},
+    {"id": "T3-13", "status": "done", "evidence": "threat_rules.site_status/tick_sites；test_threat_rules 28 checks", "gaps": ""},
+    {"id": "T3-14", "status": "done", "evidence": "三响应/损失上限/冷却/魔王三阶段；同上测试覆盖", "gaps": ""},
+    {"id": "T3-15", "status": "done", "evidence": "inheritance_rules.legacy_from/carry_points；test_inheritance_rules 24 checks", "gaps": ""},
+    {"id": "T3-16", "status": "done", "evidence": "route_end 四结局事实；同上测试覆盖", "gaps": ""},
+    {"id": "T3-17", "status": "done", "evidence": "expedition_rules 三组合/失败归因；test_expedition_rules 20 checks", "gaps": ""},
+    {"id": "T3-18", "status": "done", "evidence": "monthly_sinks 四项支出 + recovery_route；同上测试覆盖", "gaps": ""},
+    {"id": "T3-19", "status": "done", "evidence": "content_coverage.gd（重复 ID/循环前置/不可达事件/facts 唯一/冷却/来源）；64 checks", "gaps": "不可达按路线声明判断，未做真实库存模拟"},
+    {"id": "T3-20", "status": "done", "evidence": "comparison_rules.gd 24 行对照；test_comparison_rules 13 checks", "gaps": ""},
+    {"id": "T3-21", "status": "done", "evidence": "test_multigen 480 月两代模拟；experiments/task3/multigen.json", "gaps": ""},
+    {"id": "T3-22", "status": "missing", "evidence": "仅模拟层决策密度，无真人时长", "gaps": "本机无法实玩，需 DSH4 真机补测"},
+    {"id": "T3-23", "status": "done", "evidence": "test_no_arbitrage 10 checks（反向交易/超额/重复领取/清剿冷却/危机恢复）", "gaps": ""},
+    {"id": "T3-24", "status": "done", "evidence": "docs/交付/任务3/封版清单.md + 24 事件表；数据与种子可回放", "gaps": ""}
+  ],
+  "tests": {
+    "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "command": "godot --headless --path apps/desktop --script res://tests/task3/<name>.gd",
+    "suites": 17,
+    "checks": 475,
+    "failures": 0,
+    "narrative_validator": "python apps/desktop/tests/task4/validate_narrative.py -> exit 0"
+  },
+  "known_gaps": [
+    "T3-22 真人时长未测：本机不能实玩，需真机补测",
+    "商栈/前哨/军营/医馆仍是 wired_to_kingdom=false，执行依赖 DSH2 核心",
+    "铁匠 -15% 折扣取整为 0 的问题待改累计折扣",
+    "事件不可达判断基于路线声明，未跑真实库存",
+    "无上游 .git，交付按 patch 应用，不按提交号对齐"
+  ]
+}

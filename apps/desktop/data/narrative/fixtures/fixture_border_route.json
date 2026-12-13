@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "fixture_notice": "虚构样例，仅用于校验/预览；不是真实存档，也不代表任何真实玩家数据。",
+  "scenario_id": "fixture_border_route",
+  "scenario": "边境线：两次以上成功清剿，没有结局事实，应按边境线收束。",
+  "facts": [
+    {
+      "type": "expedition_departed",
+      "fact_id": "fx-border_route.json-dep",
+      "game_month": 3,
+      "destination_id": "ruins",
+      "troops": 6
+    },
+    {
+      "type": "border_cleared",
+      "fact_id": "fx5-f-0001",
+      "game_month": 5,
+      "site_id": "ruins",
+      "threat_level": 1,
+      "troops": 6
+    },
+    {
+      "type": "border_cleared",
+      "fact_id": "fx5-f-0002",
+      "game_month": 8,
+      "site_id": "mine",
+      "threat_level": 2,
+      "troops": 8
+    }
+  ],
+  "counters": {
+    "expedition_count": 1,
+    "expedition_failure_count": 0,
+    "expedition_success_count": 1,
+    "battle_loss_count": 1,
+    "starvation_month_count": 0,
+    "total_casualties": 0,
+    "buildings_completed": 0,
+    "talents_recruited": 0,
+    "talents_lost": 0,
+    "strongholds_gained": 0,
+    "strongholds_lost": 0,
+    "milestone_count": 0,
+    "months_played": 10,
+    "fact_count": 3,
+    "trade_count": 0,
+    "border_clear_count": 3,
+    "crisis_defense_count": 0,
+    "crisis_assault_count": 0,
+    "generation_count": 1,
+    "birth_count": 0,
+    "retirement_count": 0,
+    "death_count": 0
+  },
+  "expected": {
+    "eligible_ending_ids": [
+      "ending_border_route",
+      "ending_exited_midway"
+    ],
+    "selected_ending_id": "ending_border_route",
+    "evidence_sufficient": true
+  }
+}

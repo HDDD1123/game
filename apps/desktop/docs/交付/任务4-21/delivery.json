@@ -1,0 +1,265 @@
+{
+  "task_id": "T4",
+  "task_title": "首次体验、叙事、性能与 Windows 发行（2.1 返工）",
+  "task_revision": "2.1-rework",
+  "stage_points": 24,
+  "stage_points_note": "只有实现+引擎验证都齐才计 6 点；本轮完成 4 包=24 点。",
+  "base_commit": "24327f595df487140ecba5170ba9d5547a9bae57",
+  "task_document_commit": "79f7c65",
+  "source_commit": null,
+  "source_commit_unavailable_reason": "本机没有 git；仓库为 tarball 取件（integration/playtest-2.1 HEAD 24327f59…），无 .git，无法逐包提交或给 bundle。用 content_hash 核对。",
+  "branch": "dsh/task4-windows-v21",
+  "branch_note": "分支是意图名；本机无法 git switch -c。",
+  "engine": {
+    "actual": "4.6.3.stable",
+    "templates": "windows_* 已装并用于导出"
+  },
+  "packaging_fixes": {
+    "title": "桌面王国 · 2.1 预览（project.godot config/name=桌面王国 2.1 预览, version=2.1-preview）",
+    "notes_first_line": "本包基于 2.0.1 代码 + 2.1 组件构建；2.1 玩法待合入",
+    "window_clamp": "main.gd 在应用 window-config 后 call_deferred(_clamp_window)；实测 [6000,6000] 被夹到 (761,338)"
+  },
+  "content_hash": "2afd30dc1e0d2fb14faf410038c0daf5ec73cced8828d244bf5d13aee248b9f2",
+  "content_manifest": "apps/desktop/docs/交付/任务4-21/content-manifest.json",
+  "content_file_count": 148,
+  "content_total_bytes": 1171931,
+  "completed_packages": [
+    {
+      "id": "T4-02",
+      "points": 6,
+      "evidence": "启动行为：startup_service + test_startup_behavior（22 checks）"
+    },
+    {
+      "id": "T4-04",
+      "points": 6,
+      "evidence": "设置持久化：settings_store + 平台测试"
+    },
+    {
+      "id": "T4-05",
+      "points": 6,
+      "evidence": "可重复构建：build_release.py + 模板校验 + SHA256SUMS"
+    },
+    {
+      "id": "T4-15",
+      "points": 6,
+      "evidence": "故障恢复入口：restore_service + recovery/chronicle 测试（35 checks）"
+    }
+  ],
+  "partial_packages": [
+    {
+      "id": "T4-01",
+      "reason": "首帧 1.04s（窗口 0.961s + 绘制 0.074s）；仍非可操作，未用 UI ready 打点"
+    },
+    {
+      "id": "T4-03",
+      "reason": "11 步向导 + 16 checks；UI 装配归 DSH1，真实事实未接入"
+    },
+    {
+      "id": "T4-06",
+      "reason": "已交 DSH1 与 integration HEAD 基线清单（63/171 文件）；DSH2/3 分支不存在，拿不到"
+    },
+    {
+      "id": "T4-07",
+      "reason": "chronicle 人才时间线 + 测试；核心还没有人才事实"
+    },
+    {
+      "id": "T4-08",
+      "reason": "年代记按年分组 + 测试；同样缺真实事实"
+    },
+    {
+      "id": "T4-09",
+      "reason": "24 事件 + 校验 OK=33 + 事件运行器（条件/冷却/期限/读档不重抽，22 checks）；未接 T2-12"
+    },
+    {
+      "id": "T4-10",
+      "reason": "13 类结局（覆盖 8 类）+ 7 fixture + 120 checks；真实事实未接入"
+    },
+    {
+      "id": "T4-11",
+      "reason": "危机通告四态 + 20 checks；威胁系统未实现"
+    },
+    {
+      "id": "T4-12",
+      "reason": "输入桥适配器（默认关/暂停丢弃/崩溃不自动重启，21 checks）；未接真 SessionController"
+    },
+    {
+      "id": "T4-13",
+      "reason": "遗产服务（10%/封顶/幂等收据/两段提交，26 checks）；等 T2-16/17 真接口"
+    },
+    {
+      "id": "T4-14",
+      "reason": "世代书架视图（祖代/当前/已领取/可继续，26 checks 同套）；等 T2 世代档"
+    },
+    {
+      "id": "T4-16",
+      "reason": "desktop_policy 96 checks；720/960 窗口实测；100%/双屏未测"
+    },
+    {
+      "id": "T4-17",
+      "reason": "feedback_policy 56 checks；无音频素材与缺字体场景"
+    },
+    {
+      "id": "T4-18",
+      "reason": "exe 冒烟 exit 0 / SCRIPT ERROR 0；GUI 路线未走（不能注入鼠标）"
+    },
+    {
+      "id": "T4-20",
+      "reason": "前台 6.25%/最小化 3.65% CPU，内存 ~205MB；真实失焦与事件暂停未测"
+    },
+    {
+      "id": "T4-21",
+      "reason": "125% DPI 下 720/960 窗口实测；真鼠标动作与 100%/双屏未测"
+    },
+    {
+      "id": "T4-22",
+      "reason": "long_run.py 已启动 2 小时运行采样；不是真人挂机，唤醒未测"
+    },
+    {
+      "id": "T4-23",
+      "reason": "备份/损坏/取消恢复已测；导出 ZIP+迁移档组合未跑"
+    },
+    {
+      "id": "T4-24",
+      "reason": "新包 2.1-preview + SHA-256 + 启动/操作说明 + 反馈表；缺真人数据"
+    }
+  ],
+  "blocked_packages": [
+    {
+      "id": "T4-19",
+      "reason": "需要两名真实试玩者，本机无法完成"
+    }
+  ],
+  "ready_for_integration": true,
+  "ready_for_integration_note": "可合入：组件均有测试与 fixture 契约。但 2.1 玩法真值仍依赖 DSH2/DSH3；T4-19 需真人，T4-20/21/22 只覆盖可自动化部分。",
+  "tests": [
+    {
+      "id": "godot-task4-suite",
+      "command": "python apps/desktop/tests/task4/run_task4_checks.py --godot <godot.exe>",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4/evidence/godot-summary.log",
+      "detail": "20 条全 PASS，760 checks / 0 failures（任务4 11 条 + 回归 9 条）"
+    },
+    {
+      "id": "inheritance",
+      "command": "godot --headless --path apps/desktop --script res://tests/task4/test_inheritance.gd",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4/evidence/godot-inheritance.log",
+      "detail": "26 checks：10%/封顶/研究点≤2/幂等收据/两段提交/书架分组"
+    },
+    {
+      "id": "event-runner",
+      "command": "godot --headless --path apps/desktop --script res://tests/task4/test_event_runner.gd",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4/evidence/godot-event-runner.log",
+      "detail": "22 checks：条件/冷却/确定性抽取/期限/默认后果/读档不重抽"
+    },
+    {
+      "id": "typing-adapter",
+      "command": "godot --headless --path apps/desktop --script res://tests/task4/test_typing_adapter.gd",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4/evidence/godot-typing-adapter.log",
+      "detail": "21 checks：默认关/显式开/暂停丢弃/崩溃不自动重启/只提交一次"
+    },
+    {
+      "id": "narrative-data",
+      "command": "python apps/desktop/tests/task4/validate_narrative.py --root .",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/narrative-validation.log",
+      "detail": "OK=43 FAIL=0"
+    },
+    {
+      "id": "events-data",
+      "command": "python apps/desktop/tests/task4/validate_events.py --root .",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/events-validation.log",
+      "detail": "OK=33 FAIL=0（24 事件、六组各 4）"
+    },
+    {
+      "id": "delivery-tools",
+      "command": "python -m unittest discover -s tools/desktop-delivery/tests",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4/evidence/delivery-tools-tests.log",
+      "detail": "13 tests OK"
+    },
+    {
+      "id": "build-and-smoke",
+      "command": "python tools/desktop-delivery/build_release.py --godot <godot.exe> --version-tag 2.1-preview",
+      "result": "passed",
+      "evidence": "releases/playtest-2.1/build-manifest.json",
+      "detail": "export exit 0；smoke exit 0；SCRIPT ERROR 0；标题 2.1 预览"
+    },
+    {
+      "id": "first-paint",
+      "command": "python tools/desktop-delivery/window_probe.py --exe <exe> --first-paint",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/probe-first-paint.log",
+      "detail": "窗口 0.961s；首帧 +0.074s；非背景像素 83.3%"
+    },
+    {
+      "id": "offscreen-clamp",
+      "command": "python tools/desktop-delivery/window_probe.py --config position=6000,6000",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/probe-offscreen.log",
+      "detail": "越界位置被夹到 (761,338) 782×534"
+    },
+    {
+      "id": "window-sizes",
+      "command": "python tools/desktop-delivery/window_probe.py --set-size 720x620 / 960x620",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/probe-size-720x620.log",
+      "detail": "720×620 与 960×620 均生效；客户区 705×582 / 945×582，非背景 93.7%"
+    },
+    {
+      "id": "perf-foreground",
+      "command": "python tools/desktop-delivery/perf_sample.py --seconds 45 --state foreground",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s-foreground.json",
+      "detail": "15 样本：CPU 中位 6.25%、峰值 16.14%、工作集 ~205MB"
+    },
+    {
+      "id": "perf-minimized",
+      "command": "python tools/desktop-delivery/perf_sample.py --seconds 45 --state minimized",
+      "result": "passed",
+      "evidence": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s-minimized.json",
+      "detail": "15 样本：CPU 中位 3.65%、峰值 5.21%；最小化≠真实失焦"
+    }
+  ],
+  "artifacts": {
+    "release_zip": {
+      "name": "KingdomDesktop-2.1-preview-Windows-x64.zip",
+      "bytes": 36249835,
+      "sha256": "8e2b8bd556ae70f5c7a87b300a64e60de5abf845d518a7ae547adc1eac04df76"
+    },
+    "artifacts": [
+      {
+        "name": "KingdomDesktop.exe",
+        "bytes": 104518656,
+        "sha256": "fda69ad440435bd93d7c0dfcc43f717badd5e051f1b3a19d60aa281e526b8cab"
+      },
+      {
+        "name": "KingdomDesktop.pck",
+        "bytes": 280728,
+        "sha256": "485aa02cfeffa6e9033aa41b365bc6cbb856af5b016df82b2dcc542de9f45ce5"
+      },
+      {
+        "name": "启动说明.txt",
+        "bytes": 1630,
+        "sha256": "e8aa4581fd7fa01a9798e9edf963fcda6e01b618c553e659c5f91b98bb7da91d"
+      },
+      {
+        "name": "Godot-LICENSE.txt",
+        "bytes": 99790,
+        "sha256": "b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a"
+      }
+    ]
+  },
+  "known_gaps": [
+    "两名真人试玩与真实时长（T4-19）",
+    "真鼠标动作、真实失焦、睡眠唤醒（T4-18/20/21/22）",
+    "100%/150% 缩放、双屏实物（T4-21）",
+    "2.1 世代/威胁/人才/事件真值（等 DSH2/DSH3）",
+    "DSH2/DSH3 基线清单（分支不存在）",
+    "无 git：无 source_commit、无 bundle"
+  ],
+  "delivery_mode": "B-ZIP（无法推 GitHub）"
+}

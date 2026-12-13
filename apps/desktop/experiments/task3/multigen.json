@@ -1,0 +1,125 @@
+{
+  "fingerprint": "48cd510f8952804c2561470a5e97b4e2f2a095de0f1d8346f6766b2eafba32e2",
+  "gen1": {
+    "checkpoint": {
+      "final": {
+        "deaths": {
+          "battle": 0,
+          "starvation": 243
+        },
+        "food": 508,
+        "months": 240,
+        "ore": 0,
+        "population": 242,
+        "progress": {
+          "mine": 0,
+          "ruins": 0
+        },
+        "wood": 349
+      },
+      "m12": {
+        "agriculture": 3,
+        "food": 48,
+        "forge": 0,
+        "population": 14,
+        "wood": 57
+      },
+      "m120": {
+        "agriculture": 22,
+        "food": 240,
+        "forge": 0,
+        "population": 118,
+        "wood": 388
+      },
+      "m24": {
+        "agriculture": 5,
+        "food": 131,
+        "forge": 0,
+        "population": 30,
+        "wood": 51
+      },
+      "m36": {
+        "agriculture": 7,
+        "food": 74,
+        "forge": 0,
+        "population": 54,
+        "wood": 95
+      },
+      "m6": {
+        "agriculture": 2,
+        "food": 31,
+        "forge": 0,
+        "population": 17,
+        "wood": 32
+      }
+    },
+    "months": 240
+  },
+  "gen2": {
+    "checkpoint": {
+      "final": {
+        "deaths": {
+          "battle": 0,
+          "starvation": 243
+        },
+        "food": 508,
+        "months": 240,
+        "ore": 0,
+        "population": 242,
+        "progress": {
+          "mine": 0,
+          "ruins": 0
+        },
+        "wood": 349
+      },
+      "m12": {
+        "agriculture": 3,
+        "food": 48,
+        "forge": 0,
+        "population": 14,
+        "wood": 57
+      },
+      "m120": {
+        "agriculture": 22,
+        "food": 240,
+        "forge": 0,
+        "population": 118,
+        "wood": 388
+      },
+      "m24": {
+        "agriculture": 5,
+        "food": 131,
+        "forge": 0,
+        "population": 30,
+        "wood": 51
+      },
+      "m36": {
+        "agriculture": 7,
+        "food": 74,
+        "forge": 0,
+        "population": 54,
+        "wood": 95
+      },
+      "m6": {
+        "agriculture": 2,
+        "food": 31,
+        "forge": 0,
+        "population": 17,
+        "wood": 32
+      }
+    },
+    "months": 240,
+    "start_bonus": {
+      "food": 30,
+      "ore": 0,
+      "wood": 20
+    }
+  },
+  "generated": "2026-12-13T10:42:09",
+  "legacy": {
+    "food": 30,
+    "ore": 0,
+    "wood": 20
+  },
+  "total_months": 480
+}

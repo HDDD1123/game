@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "fixture_notice": "虚构样例，仅用于校验/预览；不是真实存档，也不代表任何真实玩家数据。",
+  "scenario_id": "fixture_trade_route",
+  "scenario": "靠交易撑过旱季：三笔以上交易完成，没有结局事实，应按粮贸线收束。",
+  "facts": [
+    {
+      "type": "expedition_departed",
+      "fact_id": "fx-trade_route.json-dep",
+      "game_month": 2,
+      "destination_id": "ruins",
+      "troops": 6
+    },
+    {
+      "type": "trade_completed",
+      "fact_id": "fx4-f-0001",
+      "game_month": 4,
+      "gave": "wood",
+      "gave_amount": 20,
+      "got": "food",
+      "got_amount": 18
+    },
+    {
+      "type": "trade_completed",
+      "fact_id": "fx4-f-0002",
+      "game_month": 5,
+      "gave": "wood",
+      "gave_amount": 15,
+      "got": "food",
+      "got_amount": 12
+    },
+    {
+      "type": "harvest_summary",
+      "fact_id": "fx4-f-0003",
+      "game_month": 6,
+      "food_harvested": 30,
+      "food_consumed": 48
+    }
+  ],
+  "counters": {
+    "expedition_count": 1,
+    "expedition_failure_count": 0,
+    "expedition_success_count": 1,
+    "battle_loss_count": 0,
+    "starvation_month_count": 0,
+    "total_casualties": 0,
+    "buildings_completed": 0,
+    "talents_recruited": 0,
+    "talents_lost": 0,
+    "strongholds_gained": 0,
+    "strongholds_lost": 0,
+    "milestone_count": 0,
+    "months_played": 8,
+    "fact_count": 4,
+    "trade_count": 4,
+    "border_clear_count": 0,
+    "crisis_defense_count": 0,
+    "crisis_assault_count": 0,
+    "generation_count": 1,
+    "birth_count": 0,
+    "retirement_count": 0,
+    "death_count": 0
+  },
+  "expected": {
+    "eligible_ending_ids": [
+      "ending_trade_route",
+      "ending_exited_midway"
+    ],
+    "selected_ending_id": "ending_trade_route",
+    "evidence_sufficient": true
+  }
+}

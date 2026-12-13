@@ -28,10 +28,10 @@ func _initialize() -> void:
 	var valid := catalog.validate()
 	check(valid.ok, "默认目录校验通过")
 	check(valid.errors.is_empty(), "默认目录无错误")
-	check(valid.stats.buildings == 6, "6 个建筑候选（含 2 个种子）")
+	check(valid.stats.buildings == 8, "8 个建筑候选（含 2 个种子）")
 	check(valid.stats.talents == 6, "6 种职业")
 	check(valid.stats.skill_nodes == 24, "24 个技能节点")
-	check(valid.stats.events == 12, "12 个事件")
+	check(valid.stats.events == 24, "24 个事件")
 	check(valid.content_version == "v0.5-preview-1", "内容版本")
 
 	var data := catalog.catalog()
@@ -171,11 +171,11 @@ func _test_rules() -> void:
 	check(not no_points.ok and no_points.problem_code == "E_NO_POINTS", "技能点不足被拒绝")
 
 	# 事件：有效选择 / 过期事件
-	var event_plan: Dictionary = rules.plan(context, {"kind": "resolve_event", "event_id": "ev_trade_fair", "choice_id": "trade"})
-	check(event_plan.ok and event_plan.facts.has("event_resolved:ev_trade_fair:trade"), "事件选择计划")
+	var event_plan: Dictionary = rules.plan(context, {"kind": "resolve_event", "event_id": "ev_trade_bridge", "choice_id": "repair"})
+	check(event_plan.ok and event_plan.facts.has("event_resolved:ev_trade_bridge:repair"), "事件选择计划")
 	var stale_ctx := _context()
 	stale_ctx.pending = {"id": "ev_other"}
-	var stale: Dictionary = rules.plan(stale_ctx, {"kind": "resolve_event", "event_id": "ev_trade_fair", "choice_id": "trade"})
+	var stale: Dictionary = rules.plan(stale_ctx, {"kind": "resolve_event", "event_id": "ev_trade_bridge", "choice_id": "repair"})
 	check(not stale.ok and stale.problem_code == "E_STALE_EVENT", "过期事件被拒绝")
 
 	# 报价入口与计划一致

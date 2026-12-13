@@ -1,0 +1,1414 @@
+{
+  "schema_version": 1,
+  "document": "events_24",
+  "groups": {
+    "trade": {
+      "name": "贸易",
+      "order": 1,
+      "count": 4,
+      "description": "商路、集市与过境货物带来的取舍"
+    },
+    "border": {
+      "name": "边境",
+      "order": 2,
+      "count": 4,
+      "description": "前哨、废墟与矿道清剿中的风险"
+    },
+    "livelihood": {
+      "name": "民生",
+      "order": 3,
+      "count": 4,
+      "description": "村社、口粮与日常人情的支出"
+    },
+    "talent": {
+      "name": "人才",
+      "order": 4,
+      "count": 4,
+      "description": "招揽、留任与技艺传承"
+    },
+    "disaster": {
+      "name": "灾害",
+      "order": 5,
+      "count": 4,
+      "description": "疫病、塌方与火险的应急选择"
+    },
+    "legacy": {
+      "name": "传承",
+      "order": 6,
+      "count": 4,
+      "description": "旧账、先人手书与下一代教育"
+    }
+  },
+  "events": [
+    {
+      "id": "ev2_trade_salt_caravan",
+      "group": "trade",
+      "title": "盐车困雨",
+      "text": "秋雨连下三日，一支盐商车队陷在关口外的泥路里，车轴断了一根。车夫愿意用舱里的盐换木料修车，只停到雨停。关吏催着回话，说再拖就要按滞留加税，车队已经开始卸货。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 2
+        }
+      ],
+      "weight": 7,
+      "cooldown_months": 3,
+      "deadline_months": 1,
+      "default_choice": "tax",
+      "choices": [
+        {
+          "id": "barter",
+          "label": "换木修车",
+          "preview": "木 -8 → 粮 +6",
+          "costs": {
+            "wood": 8
+          },
+          "effects": {
+            "food": 6
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "盐车修好，车队留下六袋粮抵账，粮 +6。"
+        },
+        {
+          "id": "tax",
+          "label": "抽税放行",
+          "preview": "士气 -1 → 粮 +3",
+          "costs": {
+            "morale": 1
+          },
+          "effects": {
+            "food": 3
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "关吏抽了三袋盐折粮，粮 +3，商队骂骂咧咧，士气 -1。"
+        }
+      ],
+      "tags": [
+        "trade",
+        "caravan",
+        "weather"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_trade_amber_broker",
+      "group": "trade",
+      "title": "琥珀掮客",
+      "text": "一个自称走南闯北的掮客在商栈住下，说手里有一条琥珀商道的走法，价钱用矿结。他说话时总摸袖口，账房翻过他的行囊，提醒众人：这种人的图，一半真一半编，先验货再付钱。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "default_choice": "verify",
+      "choices": [
+        {
+          "id": "buy",
+          "label": "买下路线",
+          "preview": "矿 -6 → 商路 amber_road、士气 +1",
+          "costs": {
+            "ore": 6
+          },
+          "effects": {
+            "route_unlock": "amber_road",
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "掮客交出画满暗记的路线，商栈多了一条琥珀道，士气 +1。"
+        },
+        {
+          "id": "verify",
+          "label": "验货再付",
+          "preview": "粮 -2 → 研究点 +1",
+          "costs": {
+            "food": 2
+          },
+          "effects": {
+            "research_points": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "验货花了粮，学者把掮客的口述整理成一页笔记，研究点 +1。"
+        }
+      ],
+      "tags": [
+        "trade",
+        "route",
+        "risk"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_trade_flood_cache",
+      "group": "trade",
+      "title": "沉船余粮",
+      "text": "春汛退去，一条旧驳船搁在浅滩，舱里还压着封蜡的粮袋。打捞要搭木架，河滩泥软，架子可能刚立起来就陷下去。商栈的人围着看，谁也不敢先下水，只在岸上量水深。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 4
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 4,
+      "deadline_months": 2,
+      "default_choice": "sell",
+      "choices": [
+        {
+          "id": "salvage",
+          "label": "搭架打捞",
+          "preview": "木 -6 → 粮 +12",
+          "costs": {
+            "wood": 6
+          },
+          "effects": {
+            "food": 12
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "架子撑住船身，捞起十二袋封蜡粮，粮 +12。"
+        },
+        {
+          "id": "sell",
+          "label": "转卖打捞权",
+          "preview": "士气 -1 → 矿 +3",
+          "costs": {
+            "morale": 1
+          },
+          "effects": {
+            "ore": 3
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "商栈把打捞权转给邻村，换回矿 +3，围观的人觉得吃亏，士气 -1。"
+        }
+      ],
+      "tags": [
+        "trade",
+        "salvage",
+        "supply"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴遗迹补给机制的取舍结构，文案与数值为原创"
+    },
+    {
+      "id": "ev2_trade_scale_dispute",
+      "group": "trade",
+      "title": "集市争秤",
+      "text": "集市东头的粮商和西头的油贩当街吵起来，都说对方的秤缺了分量。围观的人越聚越多，两边的伙计已经挽起袖子。按老规矩，该由商栈出面立一杆公秤，可木料和刻度都得现凑。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 6
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 5,
+      "deadline_months": 1,
+      "default_choice": "fine",
+      "choices": [
+        {
+          "id": "public_scale",
+          "label": "立公秤",
+          "preview": "木 -4 → 士气 +2、研究点 +1",
+          "costs": {
+            "wood": 4
+          },
+          "effects": {
+            "morale": 2,
+            "research_points": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "公秤立在集市中央，争执当天平息，士气 +2，学者记下刻度法，研究点 +1。"
+        },
+        {
+          "id": "fine",
+          "label": "罚没短秤",
+          "preview": "士气 -2 → 矿 +4",
+          "costs": {
+            "morale": 2
+          },
+          "effects": {
+            "ore": 4
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "短秤被没收折成矿 +4，两户商人记恨，士气 -2。"
+        }
+      ],
+      "tags": [
+        "trade",
+        "market",
+        "justice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_border_watchfire",
+      "group": "border",
+      "title": "烽火误报",
+      "text": "无月的夜里，前哨烽火连举三次，守军披甲站了半宿。斥候天亮回报，只是北坡野火映红了烟。哨长要罚当值的守夜人，也有人主张先立一套信号规约，免得下次再白折腾。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 4
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 4,
+      "deadline_months": 2,
+      "default_choice": "punish",
+      "choices": [
+        {
+          "id": "codify",
+          "label": "立信号规约",
+          "preview": "木 -5、研究点 -1 → 士气 +2",
+          "costs": {
+            "wood": 5,
+            "research_points": 1
+          },
+          "effects": {
+            "morale": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "规约刻上哨塔木牌，守军不再白披甲，士气 +2。"
+        },
+        {
+          "id": "punish",
+          "label": "罚守夜人",
+          "preview": "士气 -1 → 粮 +2",
+          "costs": {
+            "morale": 1
+          },
+          "effects": {
+            "food": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "守夜人被扣了半月口粮，粮 +2，哨所人人自危，士气 -1。"
+        }
+      ],
+      "tags": [
+        "border",
+        "signal",
+        "discipline"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_border_camp_intel",
+      "group": "border",
+      "title": "营地暗号",
+      "text": "斥候在荒废矿道外摸到一处旧营地，灶灰还温，木桩上刻着换岗时辰与暗号。把木桩带回来，往后清剿能少走弯路；可营地深处有塌方，进去要挑最瘦的人，回来也得有人接应。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "weight": 7,
+      "cooldown_months": 5,
+      "deadline_months": 2,
+      "default_choice": "scout",
+      "choices": [
+        {
+          "id": "scout",
+          "label": "潜入取木桩",
+          "preview": "粮 -3 → 营地情报 ruin_roster、研究点 +2",
+          "costs": {
+            "food": 3
+          },
+          "effects": {
+            "intel_unlock": "ruin_roster",
+            "research_points": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "斥候带回刻符木桩，换岗规律被摸清，研究点 +2。"
+        },
+        {
+          "id": "burn",
+          "label": "烧掉旧营",
+          "preview": "不动库存 → 矿 +2、士气 +1",
+          "costs": {},
+          "effects": {
+            "ore": 2,
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "营地被点火烧尽，废墟里捡回矿 +2，守军松了口气，士气 +1。"
+        }
+      ],
+      "tags": [
+        "border",
+        "intel",
+        "ruins"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴营地情报减少后续损失的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_border_side_lode",
+      "group": "border",
+      "title": "支路矿囊",
+      "text": "清剿队在主矿道侧壁发现一条窄支路，尽头嵌着一窝矿囊，支撑木却已经朽了。轻装快取能多背几筐，先加固就要耗掉随队的木料；塌方不会等人，队伍在岔口停了半刻。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 7
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "default_choice": "seal",
+      "choices": [
+        {
+          "id": "rush",
+          "label": "轻装快取",
+          "preview": "人口 -1 → 矿 +10",
+          "costs": {
+            "population": 1
+          },
+          "effects": {
+            "ore": 10
+          },
+          "facts": [
+            "event_choice",
+            "casualty"
+          ],
+          "feedback": "矿囊被撬开，带回矿 +10，落石砸伤一人，人口 -1。"
+        },
+        {
+          "id": "shore",
+          "label": "加固再进",
+          "preview": "木 -8 → 矿 +6",
+          "costs": {
+            "wood": 8
+          },
+          "effects": {
+            "ore": 6
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "新撑木顶住顶板，只取六筐矿，矿 +6。"
+        },
+        {
+          "id": "seal",
+          "label": "封死支路",
+          "preview": "不动库存 → 士气 +1",
+          "costs": {},
+          "effects": {
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "支路被碎石封死，队伍按原路撤回，士气 +1。"
+        }
+      ],
+      "tags": [
+        "border",
+        "loot",
+        "risk"
+      ],
+      "source": "inspired:wesnoth",
+      "notes": "只借鉴支路额外战利品与塌方风险的取舍，文案与数值为原创"
+    },
+    {
+      "id": "ev2_border_rotate_guard",
+      "group": "border",
+      "title": "换防夜话",
+      "text": "前哨驻军已经连续三个月没有换防，家书在驿站堆成一摞。换防要耗粮，留下能多挖几筐矿，可夜里已经有人摔头盔。哨长把名册摊在桌上，等一个说法，帐外的风把灯吹得直晃。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 6
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 5,
+      "deadline_months": 1,
+      "default_choice": "hold",
+      "choices": [
+        {
+          "id": "rotate",
+          "label": "轮换驻军",
+          "preview": "粮 -6 → 士气 +2",
+          "costs": {
+            "food": 6
+          },
+          "effects": {
+            "morale": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "新队接防，家书送到老兵手里，士气 +2。"
+        },
+        {
+          "id": "hold",
+          "label": "继续驻守",
+          "preview": "士气 -1 → 矿 +4",
+          "costs": {
+            "morale": 1
+          },
+          "effects": {
+            "ore": 4
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "旧队留下继续挖矿，矿 +4，夜里有人摔了头盔，士气 -1。"
+        }
+      ],
+      "tags": [
+        "border",
+        "garrison",
+        "morale"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_livelihood_refugee_kin",
+      "group": "livelihood",
+      "title": "村口投亲",
+      "text": "一队南边逃来的流民在村口支起灶，领头的妇人说只想投亲，不白吃粮。村里粮仓刚够过冬，多三户人家就是三张嘴。长老让人打开祠堂，自己蹲在门槛上抽旱烟，等一个准话。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "weight": 8,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "default_choice": "redirect",
+      "choices": [
+        {
+          "id": "accept",
+          "label": "收留入籍",
+          "preview": "粮 -8 → 人口 +3、士气 +1",
+          "costs": {
+            "food": 8
+          },
+          "effects": {
+            "population": 3,
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "八袋粮分下去，三户人家入籍，村里多了人手，人口 +3，士气 +1。"
+        },
+        {
+          "id": "redirect",
+          "label": "劝往他乡",
+          "preview": "士气 -2 → 粮 +2",
+          "costs": {
+            "morale": 2
+          },
+          "effects": {
+            "food": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "流民被引去邻村，留下两袋谢粮，粮 +2，村里整夜没人说话，士气 -2。"
+        }
+      ],
+      "tags": [
+        "livelihood",
+        "refugees",
+        "population"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴幸存者加入聚落的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_livelihood_well_collapse",
+      "group": "livelihood",
+      "title": "老井塌壁",
+      "text": "村中老井在汲水时塌了一角，泥沙浑了半边水面。砌石修井要动用存石，另掘浅井要木料；天还没亮，井边已经排起挑水的队伍，木桶碰着木桶，谁家先打都要争两句。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 4
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "default_choice": "dig",
+      "choices": [
+        {
+          "id": "reface",
+          "label": "砌石修井",
+          "preview": "石 -6 → 士气 +2",
+          "costs": {
+            "stone": 6
+          },
+          "effects": {
+            "morale": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "井壁重新砌好，清水回来，士气 +2。"
+        },
+        {
+          "id": "dig",
+          "label": "另掘浅井",
+          "preview": "木 -3 → 研究点 +1、士气 +1",
+          "costs": {
+            "wood": 3
+          },
+          "effects": {
+            "research_points": 1,
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "浅井出水，木架撑住井口，工匠记下水位，研究点 +1，士气 +1。"
+        }
+      ],
+      "tags": [
+        "livelihood",
+        "water",
+        "infrastructure"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_livelihood_harvest_feast",
+      "group": "livelihood",
+      "title": "秋社分肉",
+      "text": "秋收后村里要办社宴，杀一头猪得动粮，长老说今年收成不算宽裕。年轻人已经把鼓搬到晒场，孩子们围着灶台转。仓门开着，管仓的人手按在粮袋上，不说话。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 8
+        }
+      ],
+      "weight": 7,
+      "cooldown_months": 8,
+      "deadline_months": 1,
+      "default_choice": "cancel",
+      "choices": [
+        {
+          "id": "feast",
+          "label": "办社宴",
+          "preview": "粮 -6 → 士气 +3",
+          "costs": {
+            "food": 6
+          },
+          "effects": {
+            "morale": 3
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "全村长桌摆开，肉香飘到田埂，士气 +3。"
+        },
+        {
+          "id": "cancel",
+          "label": "省下粮",
+          "preview": "士气 -2 → 粮 +6",
+          "costs": {
+            "morale": 2
+          },
+          "effects": {
+            "food": 6
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "鼓被搬回仓房，省下六袋粮，粮 +6，年轻人闷闷不乐，士气 -2。"
+        }
+      ],
+      "tags": [
+        "livelihood",
+        "festival",
+        "morale"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_livelihood_orphan_apprentice",
+      "group": "livelihood",
+      "title": "孤童投匠",
+      "text": "铁匠在门口捡到一个背着破风箱的孤童，孩子说会拉风箱换口饭。铁匠铺口粮也紧，多一张嘴要算清楚。孩子把风箱擦得发亮，站在门槛外不肯进来，只把一只破碗放在脚边。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 5,
+      "deadline_months": 2,
+      "default_choice": "almshouse",
+      "choices": [
+        {
+          "id": "apprentice",
+          "label": "收作学徒",
+          "preview": "粮 -4 → 学徒 smith_apprentice、士气 +1",
+          "costs": {
+            "food": 4
+          },
+          "effects": {
+            "talent_unlock": "smith_apprentice",
+            "morale": 1
+          },
+          "facts": [
+            "event_choice",
+            "talent_recruited"
+          ],
+          "feedback": "孩子留下拉风箱，铁匠多了一双帮手，士气 +1。"
+        },
+        {
+          "id": "almshouse",
+          "label": "送交善堂",
+          "preview": "粮 -2 → 士气 +1",
+          "costs": {
+            "food": 2
+          },
+          "effects": {
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "善堂收下孩子，村里凑了两袋粮，士气 +1。"
+        }
+      ],
+      "tags": [
+        "livelihood",
+        "orphan",
+        "apprentice"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴幸存者获得一技之长的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_talent_drillmaster",
+      "group": "talent",
+      "title": "老教头演武",
+      "text": "一位退役教头在集市看人耍枪，摇头说都是花架子。他愿留三个月教守军结阵，只要管饭和一坛酒。营里现在的操练由伍长带着，队形松散，教头看了直叹气，说再练下去要出人命。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 6
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "default_choice": "one_night",
+      "choices": [
+        {
+          "id": "hire",
+          "label": "留教三月",
+          "preview": "粮 -6 → 教头 drillmaster、士气 +2",
+          "costs": {
+            "food": 6
+          },
+          "effects": {
+            "talent_unlock": "drillmaster",
+            "morale": 2
+          },
+          "facts": [
+            "event_choice",
+            "talent_recruited"
+          ],
+          "feedback": "教头住进营房，半月后守军结阵不再乱，士气 +2。"
+        },
+        {
+          "id": "one_night",
+          "label": "只请一宿",
+          "preview": "粮 -2 → 研究点 +1",
+          "costs": {
+            "food": 2
+          },
+          "effects": {
+            "research_points": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "一宿酒后教头画了张阵图，研究点 +1。"
+        }
+      ],
+      "tags": [
+        "talent",
+        "training",
+        "military"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴遗迹训练提升战力的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_talent_scribe_flight",
+      "group": "talent",
+      "title": "抄书人夜逃",
+      "text": "学者雇的抄书人半夜带着半卷书稿跑了，书稿里有还没校完的历表。追人要派人去渡口，重新抄又要裁纸备墨。学者站在空书案前，手指一直敲着桌面，窗外的雨把墨迹洇开一片。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 7
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 5,
+      "deadline_months": 1,
+      "default_choice": "chase",
+      "choices": [
+        {
+          "id": "chase",
+          "label": "派人追稿",
+          "preview": "粮 -3 → 研究点 +2",
+          "costs": {
+            "food": 3
+          },
+          "effects": {
+            "research_points": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "人在渡口被截住，书稿追回，历表补全，研究点 +2。"
+        },
+        {
+          "id": "rewrite",
+          "label": "重抄历表",
+          "preview": "木 -4、士气 -1 → 研究点 +1",
+          "costs": {
+            "wood": 4,
+            "morale": 1
+          },
+          "effects": {
+            "research_points": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "新纸裁好重抄一遍，研究点 +1，学者熬红了眼，士气 -1。"
+        }
+      ],
+      "tags": [
+        "talent",
+        "scholar",
+        "research"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_talent_herbalist",
+      "group": "talent",
+      "title": "采药人自荐",
+      "text": "山里来的采药人背着半篓草药，说能治营里流行的咳症。厨子嫌他的方子占灶，医馆到现在还没有影子。采药人把一把干叶放在桌上，说只要管饭，他愿意留下；没人接话，叶子慢慢卷了边。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 4,
+      "deadline_months": 2,
+      "default_choice": "buy_herbs",
+      "choices": [
+        {
+          "id": "hire",
+          "label": "留作医手",
+          "preview": "粮 -5 → 医手 herbalist、士气 +1",
+          "costs": {
+            "food": 5
+          },
+          "effects": {
+            "talent_unlock": "herbalist",
+            "morale": 1
+          },
+          "facts": [
+            "event_choice",
+            "talent_recruited"
+          ],
+          "feedback": "草药下锅，营里的咳声少了，士气 +1。"
+        },
+        {
+          "id": "buy_herbs",
+          "label": "买药不留人",
+          "preview": "粮 -3 → 士气 +1",
+          "costs": {
+            "food": 3
+          },
+          "effects": {
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "三袋粮换下半篓草药，营里咳声渐止，士气 +1。"
+        }
+      ],
+      "tags": [
+        "talent",
+        "medicine",
+        "health"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_talent_scout_marriage",
+      "group": "talent",
+      "title": "斥候的婚约",
+      "text": "老斥候递上辞呈，说未婚妻家要他回去守铺子。他带走了边境小路的记性，哪条沟能走马、哪片林子会陷人，都装在他脑子里。营里一时找不到接替他的人，伍长把辞呈又推了回去。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 9
+        },
+        {
+          "fact": "talent_recruited",
+          "min_count": 1
+        }
+      ],
+      "weight": 4,
+      "cooldown_months": 10,
+      "deadline_months": 2,
+      "default_choice": "release",
+      "choices": [
+        {
+          "id": "retain",
+          "label": "出粮安家",
+          "preview": "粮 -7 → 士气 +2、留任 scout_veteran",
+          "costs": {
+            "food": 7
+          },
+          "effects": {
+            "morale": 2,
+            "talent_retain": "scout_veteran"
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "安家粮送到女方家，老斥候收回辞呈，士气 +2。"
+        },
+        {
+          "id": "release",
+          "label": "准他归乡",
+          "preview": "士气 -1 → 矿 +3",
+          "costs": {
+            "morale": 1
+          },
+          "effects": {
+            "ore": 3
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "他留下手绘小路图抵作临别礼，矿 +3，营里少了个熟人，士气 -1。"
+        }
+      ],
+      "tags": [
+        "talent",
+        "retention",
+        "scout"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_disaster_granary_rats",
+      "group": "disaster",
+      "title": "仓鼠成灾",
+      "text": "粮仓墙角被啮出一串洞，夜里能听见麻袋沙沙响。捕鼠要养猫，翻仓要人手，拖下去损耗只会更大。管仓的人掀开最底下一袋，半袋谷子已经空了，袋底还留着碎壳和爪印。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 4
+        }
+      ],
+      "weight": 7,
+      "cooldown_months": 5,
+      "deadline_months": 1,
+      "default_choice": "cats",
+      "choices": [
+        {
+          "id": "cats",
+          "label": "养猫护仓",
+          "preview": "粮 -2 → 粮 +8",
+          "costs": {
+            "food": 2
+          },
+          "effects": {
+            "food": 8
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "两只狸猫住进仓房，半月后鼠洞封住，抢回粮 +8。"
+        },
+        {
+          "id": "fumigate",
+          "label": "翻仓熏洞",
+          "preview": "木 -4、士气 -1 → 粮 +4",
+          "costs": {
+            "wood": 4,
+            "morale": 1
+          },
+          "effects": {
+            "food": 4
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "全仓翻晒，熏烟呛人，收回粮 +4，村民抱怨，士气 -1。"
+        }
+      ],
+      "tags": [
+        "disaster",
+        "granary",
+        "pests"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_disaster_slope_slide",
+      "group": "disaster",
+      "title": "雨后塌坡",
+      "text": "连日秋雨泡软了北坡，碎石压到磨坊水渠，水轮转得越来越慢。不清要断水，清又要冒二次塌方。石匠蹲在坡脚敲了敲，说先得决定从哪边动手，磨坊那边已经有人来催。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 4,
+      "deadline_months": 1,
+      "default_choice": "detour",
+      "choices": [
+        {
+          "id": "clear",
+          "label": "清渠抢险",
+          "preview": "木 -6 → 磨坊 watermill、士气 +1",
+          "costs": {
+            "wood": 6
+          },
+          "effects": {
+            "building_restore": "watermill",
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "水渠重新过水，磨坊转起来，士气 +1。"
+        },
+        {
+          "id": "detour",
+          "label": "改道绕坡",
+          "preview": "石 -4、士气 -1 → 北渠通道 north_channel",
+          "costs": {
+            "stone": 4,
+            "morale": 1
+          },
+          "effects": {
+            "route_unlock": "north_channel"
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "新渠绕开塌坡，水是通了，路远了一截，士气 -1。"
+        }
+      ],
+      "tags": [
+        "disaster",
+        "landslide",
+        "water"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_disaster_smoke_shortcut",
+      "group": "disaster",
+      "title": "焦林近路",
+      "text": "北山火头已经过去，余烟里还藏着暗火。猎户说穿过焦林能省两天脚程，倒木却随时会断。运粮队停在岔路口，车把式摸着缰绳，等领队拿主意，焦味顺着风一阵一阵飘过来。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 6
+        }
+      ],
+      "weight": 6,
+      "cooldown_months": 6,
+      "deadline_months": 2,
+      "default_choice": "long_way",
+      "choices": [
+        {
+          "id": "shortcut",
+          "label": "穿焦林近路",
+          "preview": "人口 -1 → 粮 +4",
+          "costs": {
+            "population": 1
+          },
+          "effects": {
+            "food": 4
+          },
+          "facts": [
+            "event_choice",
+            "casualty"
+          ],
+          "feedback": "队伍抄近路带回蜂蜜与熏肉，折了一人，粮 +4，人口 -1。"
+        },
+        {
+          "id": "long_way",
+          "label": "绕远走谷道",
+          "preview": "粮 -3 → 士气 +1",
+          "costs": {
+            "food": 3
+          },
+          "effects": {
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "谷道多走两天，人人平安回营，士气 +1。"
+        }
+      ],
+      "tags": [
+        "disaster",
+        "fire",
+        "route"
+      ],
+      "source": "inspired:wesnoth",
+      "notes": "只借鉴支路近道换取额外收益并承担伤亡风险的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_disaster_well_fever",
+      "group": "disaster",
+      "title": "井畔热病",
+      "text": "入夏后井边有人发起热病，两天里倒了三个。搭棚隔离要木料，照常上工又怕传开。老妇人守在病榻前烧水，医馆那边还隔着半个村子，能叫来的人手一时凑不齐。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 8
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 5,
+      "deadline_months": 1,
+      "default_choice": "isolate",
+      "choices": [
+        {
+          "id": "isolate",
+          "label": "搭棚隔离",
+          "preview": "木 -6 → 士气 +1",
+          "costs": {
+            "wood": 6
+          },
+          "effects": {
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "病棚搭在村外，热病没再传开，士气 +1。"
+        },
+        {
+          "id": "work",
+          "label": "照常上工",
+          "preview": "人口 -2 → 粮 +4",
+          "costs": {
+            "population": 2
+          },
+          "effects": {
+            "food": 4
+          },
+          "facts": [
+            "event_choice",
+            "casualty"
+          ],
+          "feedback": "田里没有误工，收上粮 +4，倒下两人，人口 -2。"
+        }
+      ],
+      "tags": [
+        "disaster",
+        "illness",
+        "quarantine"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_legacy_old_ledger",
+      "group": "legacy",
+      "title": "梁上旧账",
+      "text": "修仓时从梁上掉下一册旧账，记着上一代人的借粮与利息。按账追讨能补库房，当众烧掉能了断旧怨。账页发脆，翻开就掉渣，几个老户的名字还在上面，墨迹被潮气晕开。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 10
+        },
+        {
+          "fact": "harvest_summary",
+          "min_count": 1
+        }
+      ],
+      "weight": 5,
+      "cooldown_months": 10,
+      "deadline_months": 3,
+      "default_choice": "burn",
+      "choices": [
+        {
+          "id": "collect",
+          "label": "依账追粮",
+          "preview": "士气 -3 → 粮 +10",
+          "costs": {
+            "morale": 3
+          },
+          "effects": {
+            "food": 10
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "旧账逐户核对，追回粮 +10，几户人家当夜搬走，士气 -3。"
+        },
+        {
+          "id": "burn",
+          "label": "当众焚账",
+          "preview": "木 -2 → 士气 +3",
+          "costs": {
+            "wood": 2
+          },
+          "effects": {
+            "morale": 3
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "账册在村口烧成灰，旧债一笔勾销，士气 +3。"
+        }
+      ],
+      "tags": [
+        "legacy",
+        "ledger",
+        "debt"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴旧营地名册带来情报与旧怨的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_legacy_founder_letter",
+      "group": "legacy",
+      "title": "墙缝手书",
+      "text": "修缮旧厅时在墙缝里找到一封先王手书，字迹谈的是当年为何减税。刻碑要动石料，收进书阁要防潮。纸页上的墨色还清楚，落款处的印却被人刮掉了一半，谁也说不清缘由。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 12
+        }
+      ],
+      "weight": 4,
+      "cooldown_months": 12,
+      "deadline_months": 3,
+      "default_choice": "archive",
+      "choices": [
+        {
+          "id": "stele",
+          "label": "刻碑立誓",
+          "preview": "石 -8 → 士气 +2、研究点 +1",
+          "costs": {
+            "stone": 8
+          },
+          "effects": {
+            "morale": 2,
+            "research_points": 1
+          },
+          "facts": [
+            "event_choice",
+            "milestone_achieved"
+          ],
+          "feedback": "碑立在厅前，来往都能读到旧誓，士气 +2，学者抄录，研究点 +1。"
+        },
+        {
+          "id": "archive",
+          "label": "收进书阁",
+          "preview": "木 -4 → 研究点 +2",
+          "costs": {
+            "wood": 4
+          },
+          "effects": {
+            "research_points": 2
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "木匣装好手书，书阁多了一卷，研究点 +2。"
+        }
+      ],
+      "tags": [
+        "legacy",
+        "archive",
+        "history"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ev2_legacy_heir_tutor",
+      "group": "legacy",
+      "title": "继承人的师傅",
+      "text": "老臣说该给继承人找个师傅，教他看账，也教他看人。请名师要出粮，自己教又怕误了孩子。侧院的灯亮到很晚，继承人正趴在窗边听大人说话，手里还捏着一块没吃完的点心。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 14
+        }
+      ],
+      "weight": 4,
+      "cooldown_months": 12,
+      "deadline_months": 3,
+      "default_choice": "self_teach",
+      "choices": [
+        {
+          "id": "hire_tutor",
+          "label": "请名师",
+          "preview": "粮 -8 → 继承人受训 tutor_ledger、士气 +1",
+          "costs": {
+            "food": 8
+          },
+          "effects": {
+            "heir_training": "tutor_ledger",
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "名师住进侧院，继承人开始学看账，士气 +1。"
+        },
+        {
+          "id": "self_teach",
+          "label": "老臣亲授",
+          "preview": "士气 -1 → 研究点 +1",
+          "costs": {
+            "morale": 1
+          },
+          "effects": {
+            "research_points": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "老臣夜里点灯教课，记下讲义，研究点 +1，白天政务慢了半拍，士气 -1。"
+        }
+      ],
+      "tags": [
+        "legacy",
+        "heir",
+        "education"
+      ],
+      "source": "inspired:unciv",
+      "notes": "只借鉴训练培养后代的机制，文案与数值为原创"
+    },
+    {
+      "id": "ev2_legacy_scroll_vault",
+      "group": "legacy",
+      "title": "地窖藏简",
+      "text": "旧地窖墙后还有一间暗室，架上竹简受潮发胀。搬出来要人手，原样封存又怕烂在土里。管库的老吏举着灯往里照，说这些简至少放了两代人，最底下几卷已经粘成一块。",
+      "conditions": [
+        {
+          "counter": "months_played",
+          "op": ">=",
+          "value": 16
+        }
+      ],
+      "weight": 3,
+      "cooldown_months": 12,
+      "deadline_months": 3,
+      "default_choice": "seal",
+      "choices": [
+        {
+          "id": "move",
+          "label": "搬简晒书",
+          "preview": "粮 -3 → 研究点 +3",
+          "costs": {
+            "food": 3
+          },
+          "effects": {
+            "research_points": 3
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "竹简摊满院子，晒干后归档，研究点 +3。"
+        },
+        {
+          "id": "seal",
+          "label": "原样封存",
+          "preview": "不动库存 → 士气 +1",
+          "costs": {},
+          "effects": {
+            "morale": 1
+          },
+          "facts": [
+            "event_choice"
+          ],
+          "feedback": "暗室重新封好，留给后人，士气 +1。"
+        }
+      ],
+      "tags": [
+        "legacy",
+        "archive",
+        "scrolls"
+      ],
+      "source": "original"
+    }
+  ]
+}

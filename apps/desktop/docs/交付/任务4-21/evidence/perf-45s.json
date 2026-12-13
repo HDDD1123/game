@@ -1,0 +1,178 @@
+{
+  "summary": {
+    "exe": "C:\\Users\\86135\\Documents\\deepseek-harness\\default-workspace\\game-task4-21\\.runtime-run\\KingdomDesktop.exe",
+    "seconds": 45,
+    "interval": 2.0,
+    "samples": 23,
+    "state": "窗口可见、未交互（本会话无法切换焦点/最小化）",
+    "cpu_percent_median": 7.03,
+    "cpu_percent_max": 55.46,
+    "working_set_mb_max": 205.38,
+    "working_set_mb_last": 204.74,
+    "peak_working_set_mb": 205.38,
+    "note": "只能代表窗口可见状态；前台/失焦/最小化/事件暂停未测。"
+  },
+  "samples": [
+    {
+      "t": 2.0,
+      "cpu_percent": 55.46,
+      "working_set_mb": 205.37,
+      "peak_working_set_mb": 205.37,
+      "private_mb": 306.7
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 5.47,
+      "working_set_mb": 205.37,
+      "peak_working_set_mb": 205.37,
+      "private_mb": 306.69
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 8.59,
+      "working_set_mb": 205.38,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 281.02
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.03,
+      "working_set_mb": 204.7,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.03,
+      "working_set_mb": 204.7,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.03,
+      "working_set_mb": 204.71,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.03,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.81,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.81,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.03,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 8.59,
+      "working_set_mb": 204.75,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.34
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 5.47,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 9.37,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.03,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 7.81,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    },
+    {
+      "t": 2.0,
+      "cpu_percent": 6.25,
+      "working_set_mb": 204.74,
+      "peak_working_set_mb": 205.38,
+      "private_mb": 280.3
+    }
+  ]
+}

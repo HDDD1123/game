@@ -1,0 +1,769 @@
+{
+  "schema": 1,
+  "task_id": "T4",
+  "base_commit": "631df2c",
+  "note": "本机无 git，用内容清单代替 source_commit；content_hash 是下列条目的聚合哈希。",
+  "scope": [
+    "tools/windows-typing",
+    "tools/desktop-delivery",
+    "apps/desktop/platform",
+    "apps/desktop/ui/onboarding",
+    "apps/desktop/data/narrative",
+    "apps/desktop/tests/task4",
+    "apps/desktop/docs/交付/任务4",
+    "apps/desktop/docs/交付/任务4-21",
+    "apps/desktop/export_presets.cfg"
+  ],
+  "excluded": [
+    "apps/desktop/docs/交付/任务4-21/content-manifest.json",
+    "apps/desktop/docs/交付/任务4-21/delivery.json",
+    "apps/desktop/docs/交付/任务4/content-manifest.json",
+    "apps/desktop/docs/交付/任务4/delivery.json",
+    "apps/desktop/docs/交付/任务4/delivery_detail.json"
+  ],
+  "file_count": 148,
+  "total_bytes": 1171931,
+  "content_hash": "2afd30dc1e0d2fb14faf410038c0daf5ec73cced8828d244bf5d13aee248b9f2",
+  "files": [
+    {
+      "path": "apps/desktop/data/narrative/README.md",
+      "bytes": 5311,
+      "sha256": "25a96cc30abe6c71c2fd2c6a20f546100dea19024d05b11636e86387672d510e"
+    },
+    {
+      "path": "apps/desktop/data/narrative/endings.json",
+      "bytes": 18511,
+      "sha256": "721e97fbfaeabf15de8a9be9dd95ab90031f928e1d881f38330827504a2efcf6"
+    },
+    {
+      "path": "apps/desktop/data/narrative/events_24.json",
+      "bytes": 41706,
+      "sha256": "fb07dfff75f42f3dbee9eb8cf2ebc7d0690e33b9c48fdd3029a1990c70b52bd6"
+    },
+    {
+      "path": "apps/desktop/data/narrative/events_24_README.md",
+      "bytes": 10263,
+      "sha256": "7acd18a6704c73c198c69152c3bd8b9c3aa46f6cb7f69dc868a1500f87c8fe0e"
+    },
+    {
+      "path": "apps/desktop/data/narrative/facts_schema.json",
+      "bytes": 32299,
+      "sha256": "a068164aaa53e8727d5108df279cc82643a6256aa8e0b49d90179b92fd4a2588"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_border_route.json",
+      "bytes": 1636,
+      "sha256": "153fd27e1ac040b22217753784c70fb2f309c810c1239819f2e4d8205c32251f"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_insufficient_evidence.json",
+      "bytes": 1392,
+      "sha256": "d8727aa12cb5b21b68b79225d70b825f5db77af1e85e0ce19fe84ceaaff3c9f2"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_multiple_failures_hunger.json",
+      "bytes": 2773,
+      "sha256": "11e2020197a73f42149535ab3ede2f64170977c5ae68733e963e5e9d5e1f61bf"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_new_game_no_expedition.json",
+      "bytes": 1866,
+      "sha256": "8380da7c34c834d2aea89d0824bf3493861914de63ce4a87d4e2cf8d2e7be9e9"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_next_generation.json",
+      "bytes": 1757,
+      "sha256": "5a40adfe078efa390a6b51ef49240b2ac0959406febf84c3e096e35923570299"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_player_ended.json",
+      "bytes": 2448,
+      "sha256": "73fae0562afaa6f1537d80f703c4c698231e10ba47c3b624e949f85aaad5ca6f"
+    },
+    {
+      "path": "apps/desktop/data/narrative/fixtures/fixture_trade_route.json",
+      "bytes": 1844,
+      "sha256": "f9c4852b1702eaa3a926a7a02c243fa7598e9fa212de3f5bf6fd04dac57371e6"
+    },
+    {
+      "path": "apps/desktop/data/narrative/handbook.json",
+      "bytes": 2071,
+      "sha256": "fe9960dd07d4b9a12c58ef584a44359570da02f24c9cdef29876e9efda41aac9"
+    },
+    {
+      "path": "apps/desktop/data/narrative/onboarding.json",
+      "bytes": 5258,
+      "sha256": "e85c40ab33bacf0445aaf619fad7527fb497226615f3c0e95de488864d07b5ea"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/README.md",
+      "bytes": 7641,
+      "sha256": "08301cb22d9ee4873c24c14e1f4eaca88eb8f79764f150bd0b25987133382eb2"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/diagnostics/baseline-dsh1.json",
+      "bytes": 7510,
+      "sha256": "d35d96306b8e90d069bc37be33acaf4f0e195a5c21e63b85cf3337e101482de8"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/diagnostics/baseline-integration-head.json",
+      "bytes": 21373,
+      "sha256": "8d80aaab6b058cc3dbb7abd4d845cd03baa725c318def71b9660fda103c0cd0e"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/events-validation.log",
+      "bytes": 3620,
+      "sha256": "eb75255f7cef91f3e38e2a741507ecdc9602e9103491bd240056d37b5af40fe3"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/first-frame-21.png",
+      "bytes": 53399,
+      "sha256": "dd7cfd312af961d1e5199563a60d3ffef62c79fa2dfd5545a4e9dfbd502d17d0"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/first-frame-21.png.import",
+      "bytes": 978,
+      "sha256": "f284944d036bc558232e069422a9c776c367f01113db96c90f7c2f4b6fbe30c1"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/launch-timing.log",
+      "bytes": 6252,
+      "sha256": "10d9f6ccae148f5d0c1f46a25a5f76460df523484b99450aa6800d7d32734dd4"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/long-run-15min.json",
+      "bytes": 2729,
+      "sha256": "302199d1205d5fc7a973de23df05284f1ea43b245eb58d6b1cc429503cf47851"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/long-run-15min.log",
+      "bytes": 3988,
+      "sha256": "29b49db9331c9271d5215fe2c4cd9749edf14b6e6294057f46d0e61d7b332538"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/narrative-validation.log",
+      "bytes": 6042,
+      "sha256": "91f8e269b421e102ce945aa7de69c8d936c2f1c2bac7051e816d45a51df621dc"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s-foreground.json",
+      "bytes": 2863,
+      "sha256": "9d78e603ed0c9e0db7cd8e540801d05ae8d5ba6c938d452d613ab217c4df1d34"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s-foreground.log",
+      "bytes": 4230,
+      "sha256": "90a348fbd4d3677e205d3f37b1b643c9e63b5131b617b45aae3674ae7bc9f103"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s-minimized.json",
+      "bytes": 2863,
+      "sha256": "5dab47dbd4c928e6f0ace831d2fa76f261353f606e80a9056189d0d4aed5c60f"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s-minimized.log",
+      "bytes": 4214,
+      "sha256": "a46fb4503f7fd542820221fc498f96c5d62488b4a67fa2de7d405b02812e9f45"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s.json",
+      "bytes": 4058,
+      "sha256": "1cf82495acf642b300a1ab5661e9ac8a1e779768b3d8dd418384f4768e9501a7"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-45s.log",
+      "bytes": 5996,
+      "sha256": "1b8863d0a7c02b223145b302ec529b2b5107768563d5420af763825f3c0a3d0a"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/perf-60s.log",
+      "bytes": 38472,
+      "sha256": "30b1dcc51eb47c52a470d1b45e2dd8d1f40cd38d2527099a47f60bc8bd018f71"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-720x620.png",
+      "bytes": 84540,
+      "sha256": "966effdbab9e7060bedeba02a763d4199c9ddda2d1a17d73fd9f3dfc87f5c1a1"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-720x620.png.import",
+      "bytes": 974,
+      "sha256": "02acca9923f7e52ea7ed1c8eea3d8a2d31268257b77b43d9075d30f8eea65096"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-960x620.png",
+      "bytes": 85914,
+      "sha256": "147a7c692cc98f3270fd00e44d43eab536c0d77c42e301349439017a14314ee5"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-960x620.png.import",
+      "bytes": 975,
+      "sha256": "84b5512a151257f78606e96ec3f20488b72be37ea6ce5a4f99d4ad87615d91dc"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-first-paint.log",
+      "bytes": 1432,
+      "sha256": "9f06ec111b8b7a7326640f82b54f7544e8891a4d086b7133281b9e3d6a0afab3"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-offscreen.log",
+      "bytes": 856,
+      "sha256": "9148ffc5e412e495cc6e4fc011582328de7c5497253de27a0b5fc6ae2d0ac97a"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-size-720x620.log",
+      "bytes": 1302,
+      "sha256": "beaf132f2c9a65e27399655cd9eb2d2a71b73b8d0a6dfa7c1b8baa2505141ba4"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/evidence/probe-size-960x620.log",
+      "bytes": 1304,
+      "sha256": "872aa380d392a8b71ac0c94269fb59fe0e0acacd59472566d2ec822b0ec7b12e"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/反馈表.md",
+      "bytes": 1279,
+      "sha256": "cac0d6a538286e85932df338106b6c4b52f76382ae6e83005d8d1277d34a03dc"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/操作说明.md",
+      "bytes": 2433,
+      "sha256": "65032db2fbd97bea7a08fde081f5835ff0a36fd79fdd06f9a435e54ebf620921"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4-21/未测项.md",
+      "bytes": 2516,
+      "sha256": "4f79e9d270c348ae40cb75faedc567d42251b70509031d4a4dd7484dbb65fab0"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/README.md",
+      "bytes": 8205,
+      "sha256": "9ce65fcbd28bc0df80ffc6846827b558961492e305398e002f6808f422f9dcff"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/claims.json",
+      "bytes": 7947,
+      "sha256": "3bfd3357e9d6b379e9850102d8ac3a55191ede47118f4dec31d40a4192e45557"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-crisis-notice.log",
+      "bytes": 567,
+      "sha256": "bc8fd2c90db9707e09c3bdf7e69c158f5d0e737a505d5ab311a156ef1f17aeeb"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-desktop-policy.log",
+      "bytes": 569,
+      "sha256": "493c949eeabc0e9a6d7e0eb552b6aa238436ae91d3bebbfdc2fe8a183afe9fe1"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-event-runner.log",
+      "bytes": 565,
+      "sha256": "60acd5691b7df24d0a8d585ee87dfe9002871e91830c4e9c06d16a53a5a5b45e"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-feedback-policy.log",
+      "bytes": 571,
+      "sha256": "72a5a6feba8c651a3136941b317f9b2da8a66fa29eaf7b80e55d497c7e53acd0"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-import.log",
+      "bytes": 2742,
+      "sha256": "dd254839cf251151bbae242718e1c020e59d2b89c4acd2323abee85bc4a01875"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-inheritance.log",
+      "bytes": 563,
+      "sha256": "4dc021b4837e3ffbdc062268e97ec3b6dbdee0c54e914dbd094c06e0c3bc5bd8"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-narrative-render.log",
+      "bytes": 569,
+      "sha256": "4cd757e67bab05f220917988207d305453044afd55cea2307ee7ee1135ad0e1d"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-onboarding-model.log",
+      "bytes": 567,
+      "sha256": "cbb5e525e74c098fdd375336c99092d3efae00b8f34d1678bd7305c4607c925c"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-platform-services.log",
+      "bytes": 1724,
+      "sha256": "0cf66af5f392706aa7cf75ec399eae6073f5aea0f24a33cd300b173cb9c9689b"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-recovery-chronicle.log",
+      "bytes": 1032,
+      "sha256": "9a293fc56bd1f115328cbca62885cf42977ffbd7fab8ea146feb51929f060813"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-startup-behavior.log",
+      "bytes": 1240,
+      "sha256": "743a235b7233c476a970e9c3220f2079f4d48111acdb901933f2238cb7c08b21"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-summary.log",
+      "bytes": 1986,
+      "sha256": "89e881abbb38885bd5ed8e8fd942d05a29bdbbb1a48b12e03eabac6fcce564fd"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_building_modules.log",
+      "bytes": 560,
+      "sha256": "31e078c73955ede7ba49d33dae53b83c737395ac004838b2736d8a6cdb4b55ed"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_core.log",
+      "bytes": 537,
+      "sha256": "d8f7ff50cc2fb252d89738d64b7f8e46e25439a6af076fa7ba4f9f8a998a5a32"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_decision_preview.log",
+      "bytes": 561,
+      "sha256": "643d23d2d799ed2ab8e71e38785c0b2d3eeca739af89ad78a23a4ddc10b0aeb7"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_playtest_20.log",
+      "bytes": 548,
+      "sha256": "54df73e5d6e351918db558e0c89f3cc84731313b91c42bcc0ed5d54bae4c5140"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_street_workflow.log",
+      "bytes": 559,
+      "sha256": "c4ffa0df8f279eef71a2b9bbbb3dd09b914f6617ddc5b16e1f4f87eacf638035"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_ui.log",
+      "bytes": 537,
+      "sha256": "e34865d7af43a89190d86a5f182b0fe937a49fa6f232fa0b94c83a5f28a608be"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-test_v04_regressions.log",
+      "bytes": 553,
+      "sha256": "1fad5f7a8b4045e65ce6e12ac16390c2494e010746d679bfc815cd157b3c828f"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-typing-adapter.log",
+      "bytes": 569,
+      "sha256": "94687256e95ba323d0add569b14430e24dd38e1a2c7355b4fc0a675541bfd8fd"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-verify_004b.log",
+      "bytes": 592,
+      "sha256": "3330040012ece8447a6de2bef8b76248c4fd0bb42922d11ea056aaec6c683383"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/evidence/godot-verify_005.log",
+      "bytes": 541,
+      "sha256": "b6088fe87d55eca5135e96ba60907fe8251291184d384f982b8d81b41005fa03"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/创意候选.md",
+      "bytes": 31943,
+      "sha256": "add72e96994f62038ea85b7a9db8953179bf3df9eb982de070da9e2e3a43e972"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/启动说明.md",
+      "bytes": 7027,
+      "sha256": "8445787a8302ea8822445d593b13118ddd1c12415d81abf5862ccb02c1a435d7"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/未测项.md",
+      "bytes": 3476,
+      "sha256": "8c0957bb5a77d4ccdcbb9af1a493467579f278cb8f62e954c92f3c6d0ac82a8d"
+    },
+    {
+      "path": "apps/desktop/docs/交付/任务4/说明.txt",
+      "bytes": 6242,
+      "sha256": "a924a9ad5341112e6c3de8470872b7e6e55ecf42a7e44f7da2ec002045abaacf"
+    },
+    {
+      "path": "apps/desktop/export_presets.cfg",
+      "bytes": 1617,
+      "sha256": "440ab0fc6f4282bb045ccc6dd6ce5565cfe6141d53a72a4b442b7664feb46274"
+    },
+    {
+      "path": "apps/desktop/platform/bootstrap/startup_service.gd",
+      "bytes": 6432,
+      "sha256": "8f4dcacaf48bf3c755bfa34cd738c4d0f4c0605d9599b502c5a965f818991c7a"
+    },
+    {
+      "path": "apps/desktop/platform/bootstrap/startup_service.gd.uid",
+      "bytes": 20,
+      "sha256": "3b8eecc5bfd0a326707f96ebaf21ef2730cf6395b0e727fef653b936d2e5f38d"
+    },
+    {
+      "path": "apps/desktop/platform/desktop/desktop_policy.gd",
+      "bytes": 8141,
+      "sha256": "29320a4d5f370b17f60b6ca73641484706000782411c61397ad081ad06232fee"
+    },
+    {
+      "path": "apps/desktop/platform/desktop/desktop_policy.gd.uid",
+      "bytes": 20,
+      "sha256": "90f97935397969ad3540bc922bf732b052c2325fd2e0602ad5525d42b46e55ea"
+    },
+    {
+      "path": "apps/desktop/platform/desktop/window_metrics.gd",
+      "bytes": 3576,
+      "sha256": "e042b516f2dee8609776c2cf70c037ad2e4c6bc8a2bed86bfed3818ca78a4a90"
+    },
+    {
+      "path": "apps/desktop/platform/desktop/window_metrics.gd.uid",
+      "bytes": 20,
+      "sha256": "90d13bf74e0e2fa54140b85ef9cc1a22531a993fa20434fab56c464894f1cf1c"
+    },
+    {
+      "path": "apps/desktop/platform/events/event_runner.gd",
+      "bytes": 7634,
+      "sha256": "b12ccbbe35252714568c1eaaa95f08524d32d2581e03fe53749962b1f8033d66"
+    },
+    {
+      "path": "apps/desktop/platform/events/event_runner.gd.uid",
+      "bytes": 20,
+      "sha256": "9cffae310e21f5c642dd05827f199b998fdca16e0f3fbb402b0d136948e9f2a9"
+    },
+    {
+      "path": "apps/desktop/platform/feedback/feedback_policy.gd",
+      "bytes": 6396,
+      "sha256": "5456adfcc2979945d4085e0fad0757625446e358b4575768b8b03f5fe6846196"
+    },
+    {
+      "path": "apps/desktop/platform/feedback/feedback_policy.gd.uid",
+      "bytes": 20,
+      "sha256": "d0d59bb3a4ebd3dc2915921738cb6b3799b4355bff1bf32095f0d78eb6b16a12"
+    },
+    {
+      "path": "apps/desktop/platform/inheritance/legacy_service.gd",
+      "bytes": 5409,
+      "sha256": "acdb51964f4f3f949d5aef17bdb241c8f235f40f5ed3c0bd8d90628b9fdeeec2"
+    },
+    {
+      "path": "apps/desktop/platform/inheritance/legacy_service.gd.uid",
+      "bytes": 20,
+      "sha256": "e2f0e883294d06d55c3d0c2d21d723063a23aa6a10931c7e4927d6f82911747a"
+    },
+    {
+      "path": "apps/desktop/platform/narrative/chronicle.gd",
+      "bytes": 6464,
+      "sha256": "1d4044aa9129df65f7e3535024683eaa62b78aca00196ad424554d02aac96b14"
+    },
+    {
+      "path": "apps/desktop/platform/narrative/chronicle.gd.uid",
+      "bytes": 20,
+      "sha256": "79160248ade37e2a82b36d428eef7604088d4faacaf3c868f7e632dd935689c1"
+    },
+    {
+      "path": "apps/desktop/platform/narrative/crisis_notice.gd",
+      "bytes": 2703,
+      "sha256": "9aed12f325abc2b9f16385d43daa81a7890c8a145baf7a5cb910d44387a5b786"
+    },
+    {
+      "path": "apps/desktop/platform/narrative/crisis_notice.gd.uid",
+      "bytes": 20,
+      "sha256": "50b2669ca835bd165c8b164af7a1720ba34aa9cde04f7933a03627f5cf9582a8"
+    },
+    {
+      "path": "apps/desktop/platform/narrative/history_renderer.gd",
+      "bytes": 12655,
+      "sha256": "055b62650f211fd67a7eed3ae1960ab4e85df31db6e03fbeaec1e315d9df6aac"
+    },
+    {
+      "path": "apps/desktop/platform/narrative/history_renderer.gd.uid",
+      "bytes": 20,
+      "sha256": "7b05f6d8ed40386c7f9e8b0065031604a11cd7d06fce502f474418b97e5c17e2"
+    },
+    {
+      "path": "apps/desktop/platform/recovery/restore_service.gd",
+      "bytes": 5783,
+      "sha256": "eac13daaacc2f861c117060b4cc440177a632d919b390bdbee47fc45c4c87ffe"
+    },
+    {
+      "path": "apps/desktop/platform/recovery/restore_service.gd.uid",
+      "bytes": 20,
+      "sha256": "3f44b5c01018c39d5473c1fbf08368bb8f73beab984fffdc25fabfc09946c84d"
+    },
+    {
+      "path": "apps/desktop/platform/settings/settings_store.gd",
+      "bytes": 7303,
+      "sha256": "759a52194d3fb392c8fcb6825da95be43322609c501d7735e7aacceddd066e04"
+    },
+    {
+      "path": "apps/desktop/platform/settings/settings_store.gd.uid",
+      "bytes": 20,
+      "sha256": "fa17619ede63672ba9acb252d755d8784a2687f2540e3848613fab165893bf66"
+    },
+    {
+      "path": "apps/desktop/platform/typing/typing_bridge.gd",
+      "bytes": 7225,
+      "sha256": "384e23b6d1340a8f7e1a0ca079ab1e3d823b04122b0071240dddc482d5364e93"
+    },
+    {
+      "path": "apps/desktop/platform/typing/typing_bridge.gd.uid",
+      "bytes": 20,
+      "sha256": "cf251de6647b274904e838a5c76d605f5d4543d890b90e580aeff019f0777340"
+    },
+    {
+      "path": "apps/desktop/platform/typing/typing_session_adapter.gd",
+      "bytes": 4541,
+      "sha256": "f3024e218d29062e20c01c7f357da671a7f4ce076384d658bc18588f31a5134f"
+    },
+    {
+      "path": "apps/desktop/platform/typing/typing_session_adapter.gd.uid",
+      "bytes": 20,
+      "sha256": "6d908542995e102880310242fdf1ada05f16e791df4f25b7e40a955cb02b1994"
+    },
+    {
+      "path": "apps/desktop/tests/task4/lint_gdscript.py",
+      "bytes": 6183,
+      "sha256": "fffdeafd129edb63602500910d08d9205b51a967d117f516e8a41fe7228ea341"
+    },
+    {
+      "path": "apps/desktop/tests/task4/run_task4_checks.py",
+      "bytes": 7746,
+      "sha256": "43d20a889a6f8439d551934c98f8c9839b5f805a4ef6ed869b6df31b7e5c47ba"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_crisis_notice.gd",
+      "bytes": 3061,
+      "sha256": "fb86c4adc647dc96ea67f61942200515c9194b33e236daf149abcde380b1428b"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_crisis_notice.gd.uid",
+      "bytes": 20,
+      "sha256": "79b2844aaf3d598cdc11db412214627828b4ff6c602bc4ef1c629e5ef970dfbd"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_desktop_policy.gd",
+      "bytes": 10784,
+      "sha256": "a1fc1f5ed3def1cf9d14d3be308234ee77ccd74707eb823c90b3b7c6aa597d5c"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_desktop_policy.gd.uid",
+      "bytes": 20,
+      "sha256": "1fb9cb4b78944ccf60f6a21feb5fc7c94518439df7b82b095fd3227ccc68835f"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_event_runner.gd",
+      "bytes": 4449,
+      "sha256": "de1ad329fe82e34d696a1193f6dbdce0260881dd5afdad65125e30c6f39d6bca"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_event_runner.gd.uid",
+      "bytes": 20,
+      "sha256": "4dae896bf2b873b085dffa91490c2ff97941dfe03a1d18a85385afb393cd88f4"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_feedback_policy.gd",
+      "bytes": 8744,
+      "sha256": "82a71195c08a6dc2de2ecabdfa723fe4615560ba912f1d5d1ce6446b977a47c8"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_feedback_policy.gd.uid",
+      "bytes": 20,
+      "sha256": "0c582ade46f0930a250af2744b0274858bb8d042760f7d242d513304af27f52b"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_inheritance.gd",
+      "bytes": 4688,
+      "sha256": "112b7351e2f6a002a7779fb7ca6e84dc954a17c74de4e058531518331fd618eb"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_inheritance.gd.uid",
+      "bytes": 20,
+      "sha256": "0ce9a42324367ad531ff0e754385aa8ad82d20883f05bbecd53cb6c1aa799797"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_narrative_render.gd",
+      "bytes": 6742,
+      "sha256": "cbbf12284703af22187994c5283217abedab39d0917db3dd0b648ce6a2827835"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_narrative_render.gd.uid",
+      "bytes": 20,
+      "sha256": "b39b627abc51d80ea0853c5ee5b9ab221567daec70285e67ac53c8d8a01b2725"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_onboarding_model.gd",
+      "bytes": 3349,
+      "sha256": "5e690e74f9e984a693a548f2161a63aa65e2cb81f0a0fbbaaad5b0131d75f72e"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_onboarding_model.gd.uid",
+      "bytes": 20,
+      "sha256": "13b625a869b0b65e14cd910d62d0c4ab93bd4aeaa51bcd3fc51cb8cfac3b3209"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_platform_services.gd",
+      "bytes": 8980,
+      "sha256": "51c6c18143684e0affc767990bd857539e5832ad946b0792836f2aac7a0f6e4f"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_platform_services.gd.uid",
+      "bytes": 20,
+      "sha256": "b5b9e6af9f76322aa675ee788ebacb88a0782f48cd256f0d71eb8bebe79daa90"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_recovery_and_chronicle.gd",
+      "bytes": 6201,
+      "sha256": "d42b4a15a4965c8dde9400d489e00550f2168a7c7e12a3995678359c7d3de316"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_recovery_and_chronicle.gd.uid",
+      "bytes": 19,
+      "sha256": "bc6546dc4578853f95708422a521e5c2677d13009a9d16ceec13217d6bd33f9c"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_startup_behavior.gd",
+      "bytes": 5527,
+      "sha256": "5f58e276f88fa0dfee0791eddba84c37b7889ee9af95b6fb8b5d4414fa838715"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_startup_behavior.gd.uid",
+      "bytes": 20,
+      "sha256": "df3ebad99a582999c310dc198a1de4cb4377babeb03f20f2d4dcb219eb1ee828"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_typing_adapter.gd",
+      "bytes": 4551,
+      "sha256": "186ba182616b953e150a77bb8f61e2ff6a05b58c7afd397e151d4c96f9f9ca7a"
+    },
+    {
+      "path": "apps/desktop/tests/task4/test_typing_adapter.gd.uid",
+      "bytes": 19,
+      "sha256": "512f24113f45620a8c8f2cd6d1e1ebd354c6b05024101db223ae33efe764e4e2"
+    },
+    {
+      "path": "apps/desktop/tests/task4/validate_events.py",
+      "bytes": 24985,
+      "sha256": "2527cb7aa8b5ad0d80a0f29efd8d620a9129cb895f90e38251f02c6791e654cf"
+    },
+    {
+      "path": "apps/desktop/tests/task4/validate_narrative.py",
+      "bytes": 41448,
+      "sha256": "bd974df23b4bd1663edfd6f05c7df8b5f6a49e8a4c1536148dfae2f5ca8c4302"
+    },
+    {
+      "path": "apps/desktop/ui/onboarding/onboarding_model.gd",
+      "bytes": 3951,
+      "sha256": "bf9b1301f534e18bafeadb913d2eb9dd6026dd1cf1ab191745d0c71a932de1d7"
+    },
+    {
+      "path": "apps/desktop/ui/onboarding/onboarding_model.gd.uid",
+      "bytes": 20,
+      "sha256": "5dd52dc62f4bc810e2401dde39da5669c4ccb0bb2df705bf90f97417d1d9ee07"
+    },
+    {
+      "path": "tools/desktop-delivery/README.md",
+      "bytes": 8276,
+      "sha256": "bc60c7d9404b9493dd44b3ab9edc199f9ab3c45672d94f90b60315647e02b1df"
+    },
+    {
+      "path": "tools/desktop-delivery/assets/Godot-LICENSE.txt",
+      "bytes": 99790,
+      "sha256": "b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a"
+    },
+    {
+      "path": "tools/desktop-delivery/build_manifest.py",
+      "bytes": 17152,
+      "sha256": "a55cfbceaea04f1b13b716b598eac2e2a03d29187846f61ca31b134821c8b1ea"
+    },
+    {
+      "path": "tools/desktop-delivery/build_release.py",
+      "bytes": 10948,
+      "sha256": "9cc943253e4904261d52b9a3dd21b88f36d8efe0cd556b2e09e9e38db35db138"
+    },
+    {
+      "path": "tools/desktop-delivery/content_manifest.py",
+      "bytes": 4467,
+      "sha256": "2ed233b29d988d4f7dd7a50d419d50ce7993d32f011a5fe710c517e0d8c6ab9e"
+    },
+    {
+      "path": "tools/desktop-delivery/delivery.py",
+      "bytes": 21709,
+      "sha256": "11a4f4a40250989008f4acf984c63b79a7ab22e100b741bbd6804fc97ffe18a4"
+    },
+    {
+      "path": "tools/desktop-delivery/delivery_common.py",
+      "bytes": 24769,
+      "sha256": "6138e83b4d828a821e1430004c569c01f541deacd1c7402e3369a809223a34a0"
+    },
+    {
+      "path": "tools/desktop-delivery/evidence/build-manifest.json",
+      "bytes": 38855,
+      "sha256": "b6d79def383bd64c140fa1cb87cfc7380ff07f3bcf964563ebaa12878786a50c"
+    },
+    {
+      "path": "tools/desktop-delivery/export_check.py",
+      "bytes": 22164,
+      "sha256": "22d9ff12f94cb2f6cc0595057871e0cb6a9afa710b381c83f53093943d2728a0"
+    },
+    {
+      "path": "tools/desktop-delivery/extract_templates.py",
+      "bytes": 2002,
+      "sha256": "b75df15b7302c7aa6920b61076dcd1cfd54ffb4282acf0e058f9756448d51e7c"
+    },
+    {
+      "path": "tools/desktop-delivery/finalize_delivery.py",
+      "bytes": 7273,
+      "sha256": "d18182352e643a7ef3eb9ed332405bae822489f25482aef31fe957be8e747880"
+    },
+    {
+      "path": "tools/desktop-delivery/finalize_delivery_v21.py",
+      "bytes": 10746,
+      "sha256": "8202c956ca7ec9a04294db75b1b5217788063cc298149d0d83925152ba867f37"
+    },
+    {
+      "path": "tools/desktop-delivery/launch_timing.py",
+      "bytes": 5287,
+      "sha256": "65959c8e054de58d22e7c30b72cf306a1ba792abf8917dfe39a9b18e06a28398"
+    },
+    {
+      "path": "tools/desktop-delivery/long_run.py",
+      "bytes": 6121,
+      "sha256": "7ed0ca2529c1483a5d18fd0386d637cda3e19fddfb01666d4c652e5ca6f53b31"
+    },
+    {
+      "path": "tools/desktop-delivery/perf_sample.py",
+      "bytes": 6781,
+      "sha256": "6c654fb3a935186956079c8f573e666993d825f6f12aef02b0e0fba222c31efd"
+    },
+    {
+      "path": "tools/desktop-delivery/startup_notes.py",
+      "bytes": 16176,
+      "sha256": "719b3f7ad7ca3cc1debd4ab55112811035e09ab93100f08c10016944c3b65f4f"
+    },
+    {
+      "path": "tools/desktop-delivery/tests/test_delivery_tools.py",
+      "bytes": 15720,
+      "sha256": "61d65146864c1bbb33b7fceb77814e9c9ccd22744c1b51c67f8f605b11775b87"
+    },
+    {
+      "path": "tools/desktop-delivery/window_probe.py",
+      "bytes": 10422,
+      "sha256": "91ee50888510794316dec218d37510412866ce70e201d47a073db05aa64c08cb"
+    },
+    {
+      "path": "tools/windows-typing/.gitignore",
+      "bytes": 81,
+      "sha256": "b9090305902246299d499c8d21f240f7e177832da71ad56fd88abb7542b2512c"
+    },
+    {
+      "path": "tools/windows-typing/README.md",
+      "bytes": 4460,
+      "sha256": "24adafe12c08819afef40488caf63e1af7c9bbd07ceb4e73052872bc197d1524"
+    },
+    {
+      "path": "tools/windows-typing/TypingCounter.cs",
+      "bytes": 20347,
+      "sha256": "00c407d87993d7f5ea9ac63c638de0802cd657cfe810f5dbfae95013d1c1896f"
+    },
+    {
+      "path": "tools/windows-typing/build.ps1",
+      "bytes": 2145,
+      "sha256": "b0ee586572e0740be411f20fbace3c72a07c55682b259fa582605fe3c0ee7a2b"
+    },
+    {
+      "path": "tools/windows-typing/verify-live.ps1",
+      "bytes": 6494,
+      "sha256": "b6f8a3d5b8187b808ad13f5168ec95f147138ad8d8831fb9ae83ecaacfea63a5"
+    }
+  ]
+}

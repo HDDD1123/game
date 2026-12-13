@@ -3,133 +3,14 @@
   "document": "ending_templates",
   "description": "短结局模板素材。每个结局由 requires 中的事实/计数证据触发；paragraphs 每段只提供同义 variants，随机只在这些 variants 之间选择，不能改写事实或结局判定。",
   "selection_rule": "先排除 preview_only 条目，再收集 requires 全部满足的结局；多个满足时取 priority 数值最小者。没有任何条目满足时使用当前上下文的 neutral_fallback，并标注证据不足。",
-  "tone_values": ["neutral", "somber", "hopeful", "martial", "reflective"],
+  "tone_values": [
+    "neutral",
+    "somber",
+    "hopeful",
+    "martial",
+    "reflective"
+  ],
   "endings": [
-    {
-      "id": "ending_no_expedition",
-      "category": "no_expedition",
-      "priority": 70,
-      "tone": "reflective",
-      "title": "未曾远行",
-      "preview_only": false,
-      "requires": [
-        {"kind": "counter", "counter": "expedition_count", "op": "==", "value": 0},
-        {"kind": "counter", "counter": "months_played", "op": ">=", "value": 1}
-      ],
-      "paragraphs": [
-        {
-          "id": "p1",
-          "variants": [
-            "一个又一个月过去，边境始终安静，王国的名字没有被写进远方的战场。",
-            "王国的军队守在驻地，边境线上没有出现过远征的旗帜。",
-            "没有队伍越过边境，远方的地图上仍是一整片空白。"
-          ]
-        },
-        {
-          "id": "p2",
-          "variants": [
-            "粮仓与城墙记录着另一种经营：修屋、收粮、招募，按月份排好。",
-            "史书留下的是修屋、收粮和招募的记录，边境一章始终只有空白页。",
-            "这些年没有战报，只有农事与营造的注脚，安静地留在册页里。"
-          ]
-        }
-      ],
-      "neutral_fallback": "手记记录了王国的日常经营；关于远征的部分没有可引用的记录，因此不作判断。"
-    },
-    {
-      "id": "ending_repeated_failure",
-      "category": "repeated_expedition_failure",
-      "priority": 60,
-      "tone": "somber",
-      "title": "屡次折返",
-      "preview_only": false,
-      "requires": [
-        {"kind": "counter", "counter": "expedition_failure_count", "op": ">=", "value": 2},
-        {"kind": "fact", "fact_type": "expedition_failed", "min_count": 2}
-      ],
-      "paragraphs": [
-        {
-          "id": "p1",
-          "variants": [
-            "远征的旗帜几次升起，又几次在同一片边境折返。",
-            "队伍不止一次出发，也不止一次带着残部回到城门。",
-            "通往远方的路被走过好几回，每次都停在半途或退回国境。"
-          ]
-        },
-        {
-          "id": "p2",
-          "variants": [
-            "史书只记下日期、目的地与损失，没有替任何人评价这些决定。",
-            "册页里留下的是出发与归来的月份，以及一批批被划去的名字。",
-            "失败被如实记下，原因写作撤退、补给或战斗，没有额外的评语。"
-          ]
-        }
-      ],
-      "neutral_fallback": "册页记录了若干次远征，但样本不足以确认失败次数；手记不把它写成定论。"
-    },
-    {
-      "id": "ending_starvation",
-      "category": "starvation",
-      "priority": 20,
-      "tone": "somber",
-      "title": "饥馑之月",
-      "preview_only": false,
-      "requires": [
-        {"kind": "counter", "counter": "starvation_month_count", "op": ">=", "value": 1},
-        {"kind": "fact", "fact_type": "starvation", "min_count": 1},
-        {"kind": "fact_field", "fact_type": "ending", "field": "reason", "equals": "starvation", "min_count": 1}
-      ],
-      "paragraphs": [
-        {
-          "id": "p1",
-          "variants": [
-            "粮仓见底的那个月，城里的炊烟比往常稀薄。",
-            "口粮不足的月份被单独标出，配给簿上出现了空白。",
-            "收成没能跟上消耗，饥饿从粮仓门口走进了街巷。"
-          ]
-        },
-        {
-          "id": "p2",
-          "variants": [
-            "史书按月份记下死亡人数与缺口，不评价谁该负责。",
-            "册页记录的是缺口、死亡与之后几个月的恢复，没有责备的句子。",
-            "饥饿的月份被如实写下，原因写作粮仓不足与收成不继。"
-          ]
-        }
-      ],
-      "neutral_fallback": "记录中有收成与消耗的数字，但没有足以确认饥饿结局的证据，手记不作归因。"
-    },
-    {
-      "id": "ending_defeat",
-      "category": "defeat",
-      "priority": 30,
-      "tone": "martial",
-      "title": "战败",
-      "preview_only": false,
-      "requires": [
-        {"kind": "counter", "counter": "battle_loss_count", "op": ">=", "value": 1},
-        {"kind": "fact_field", "fact_type": "ending", "field": "reason", "equals": "defeat", "min_count": 1}
-      ],
-      "paragraphs": [
-        {
-          "id": "p1",
-          "variants": [
-            "城墙上的旗帜换了一次颜色，战报用了很短的句子。",
-            "最后一场战斗在城门外结束，队伍没能回到原来的驻地。",
-            "防线在某个清晨被突破，剩下的部队退向城内的最后一道门。"
-          ]
-        },
-        {
-          "id": "p2",
-          "variants": [
-            "史书留下日期、战场与伤亡，不替任何人认领这场失败。",
-            "册页把战败写成一条事实：时间、地点、损失，以及之后的安排。",
-            "失败被记录，原因归于兵力与补给，没有多余的判断。"
-          ]
-        }
-      ],
-      "neutral_fallback": "手记里有战斗损失的数字，但没有结束原因的记录，无法确认战败是否为最后结局。"
-    },
     {
       "id": "ending_kingdom_fallen",
       "category": "kingdom_fallen",
@@ -138,8 +19,19 @@
       "title": "亡国",
       "preview_only": false,
       "requires": [
-        {"kind": "counter", "counter": "total_casualties", "op": ">=", "value": 1},
-        {"kind": "fact_field", "fact_type": "ending", "field": "reason", "equals": "kingdom_fallen", "min_count": 1}
+        {
+          "kind": "counter",
+          "counter": "total_casualties",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "kind": "fact_field",
+          "fact_type": "ending",
+          "field": "reason",
+          "equals": "kingdom_fallen",
+          "min_count": 1
+        }
       ],
       "paragraphs": [
         {
@@ -162,6 +54,215 @@
       "neutral_fallback": "记录显示王国承受了重大损失，但没有明确的结束事实，手记不把这一页写成亡国。"
     },
     {
+      "id": "ending_next_generation",
+      "category": "next_generation",
+      "priority": 15,
+      "tone": "reflective",
+      "title": "下一代接手",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "generation_count",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "kind": "fact",
+          "fact_type": "generation_handover",
+          "min_count": 1
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "旧的册页合上，新的册页从第一行开始，接手的人先把库存清点了一遍。",
+            "交接那天没有仪式，只有一张写着粮食、木料与矿的清单。",
+            "上一代的名字留在旧册的最后一页，新一代从月份一开始写。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书把交接记成事实：从哪一局、到哪一局、带走了多少。",
+            "清单上的数字是净额，重复领取在账上会被标出来，不会静悄悄多一份。",
+            "册页没有替上一代总结功过，只把发生了的事留给后来的人看。"
+          ]
+        }
+      ],
+      "neutral_fallback": "记录里出现过多局，但没有确认交接的凭据；手记不把两代写成一条线。"
+    },
+    {
+      "id": "ending_starvation",
+      "category": "starvation",
+      "priority": 20,
+      "tone": "somber",
+      "title": "饥馑之月",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "starvation_month_count",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "kind": "fact",
+          "fact_type": "starvation",
+          "min_count": 1
+        },
+        {
+          "kind": "fact_field",
+          "fact_type": "ending",
+          "field": "reason",
+          "equals": "starvation",
+          "min_count": 1
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "粮仓见底的那个月，城里的炊烟比往常稀薄。",
+            "口粮不足的月份被单独标出，配给簿上出现了空白。",
+            "收成没能跟上消耗，饥饿从粮仓门口走进了街巷。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书按月份记下死亡人数与缺口，不评价谁该负责。",
+            "册页记录的是缺口、死亡与之后几个月的恢复，没有责备的句子。",
+            "饥饿的月份被如实写下，原因写作粮仓不足与收成不继。"
+          ]
+        }
+      ],
+      "neutral_fallback": "记录中有收成与消耗的数字，但没有足以确认饥饿结局的证据，手记不作归因。"
+    },
+    {
+      "id": "ending_crisis_defended",
+      "category": "crisis_defended",
+      "priority": 25,
+      "tone": "martial",
+      "title": "守住了那一夜",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "crisis_defense_count",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "kind": "fact",
+          "fact_type": "crisis_defended",
+          "min_count": 1
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "袭击来时城门是关着的，守城的队伍在墙上撑到了天亮。",
+            "预警之后有人选择清剿，有人选择守城，这一次记下的是守住。",
+            "夜里点过名的名单，第二天早上重新点了一遍，少了几个名字。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书记录了防守的月份、地点与损失，没有写'本该更早处理'这类评语。",
+            "册页把预警与防守连在一起：什么时候得到消息，什么时候动手。",
+            "守住不等于没有代价，损失一栏如实写着。"
+          ]
+        }
+      ],
+      "neutral_fallback": "记录里有威胁与损失，但没有能确认防守结果的证据；手记不把它写成胜利。"
+    },
+    {
+      "id": "ending_defeat",
+      "category": "defeat",
+      "priority": 30,
+      "tone": "martial",
+      "title": "战败",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "battle_loss_count",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "kind": "fact_field",
+          "fact_type": "ending",
+          "field": "reason",
+          "equals": "defeat",
+          "min_count": 1
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "城墙上的旗帜换了一次颜色，战报用了很短的句子。",
+            "最后一场战斗在城门外结束，队伍没能回到原来的驻地。",
+            "防线在某个清晨被突破，剩下的部队退向城内的最后一道门。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书留下日期、战场与伤亡，不替任何人认领这场失败。",
+            "册页把战败写成一条事实：时间、地点、损失，以及之后的安排。",
+            "失败被记录，原因归于兵力与补给，没有多余的判断。"
+          ]
+        }
+      ],
+      "neutral_fallback": "手记里有战斗损失的数字，但没有结束原因的记录，无法确认战败是否为最后结局。"
+    },
+    {
+      "id": "ending_trade_route",
+      "category": "trade_route",
+      "priority": 35,
+      "tone": "neutral",
+      "title": "粮贸线",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "trade_count",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "kind": "fact",
+          "fact_type": "trade_completed",
+          "min_count": 2
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "粮仓与商队之间走了好几趟，旱季最紧的几个月靠交易顶了过去。",
+            "账本上记着一串进出：卖出的木料、换回的粮食，价格有高有低。",
+            "这一年粮食不是从田里长出来的，是从集市上换回来的。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书把每笔交易记成日期、数量与换得之物，没有替谁评价值不值。",
+            "册页上的数字能对上仓里的存粮，差额记在损耗一栏。",
+            "交易留下的是一条可以复盘的账，而不是一句'经营有方'。"
+          ]
+        }
+      ],
+      "neutral_fallback": "账本里有交易记录，但不足以确认整季靠贸易度过；手记只写已经对上的数字。"
+    },
+    {
       "id": "ending_player_ended",
       "category": "player_ended",
       "priority": 40,
@@ -169,7 +270,13 @@
       "title": "主动收笔",
       "preview_only": false,
       "requires": [
-        {"kind": "fact_field", "fact_type": "ending", "field": "reason", "equals": "player_ended", "min_count": 1}
+        {
+          "kind": "fact_field",
+          "fact_type": "ending",
+          "field": "reason",
+          "equals": "player_ended",
+          "min_count": 1
+        }
       ],
       "paragraphs": [
         {
@@ -192,6 +299,46 @@
       "neutral_fallback": "手记停在某一页，但没有结束原因的记录，无法确认这是主动收尾还是中途退出。"
     },
     {
+      "id": "ending_border_route",
+      "category": "border_route",
+      "priority": 45,
+      "tone": "martial",
+      "title": "边境线",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "border_clear_count",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "kind": "fact",
+          "fact_type": "border_cleared",
+          "min_count": 1
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "废墟与矿井被清理过不止一次，前哨的旗子换过几回。",
+            "边境的记录比城内厚：清剿、驻守、撤回，每一段都记着月份和人数。",
+            "路通了，矿也出了，但册页里同样写作战与失守的段落。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书按地点记下每次成功清剿的月份与威胁等级，不写成'从此太平'。",
+            "守住的据点被标在图上，丢掉的也在旁边，没有擦掉。",
+            "册页留下的是路线，不是胜利宣言。"
+          ]
+        }
+      ],
+      "neutral_fallback": "册页里有一次或几次边境行动，但不足以确认整条边境线稳定；手记不作定论。"
+    },
+    {
       "id": "ending_long_reign",
       "category": "long_reign",
       "priority": 50,
@@ -199,8 +346,17 @@
       "title": "长治之年",
       "preview_only": false,
       "requires": [
-        {"kind": "counter", "counter": "months_played", "op": ">=", "value": 12},
-        {"kind": "fact", "fact_type": "milestone_achieved", "min_count": 1}
+        {
+          "kind": "counter",
+          "counter": "months_played",
+          "op": ">=",
+          "value": 12
+        },
+        {
+          "kind": "fact",
+          "fact_type": "milestone_achieved",
+          "min_count": 1
+        }
       ],
       "paragraphs": [
         {
@@ -223,6 +379,87 @@
       "neutral_fallback": "手记跨越了若干月份，但缺少里程碑或足够的计数，暂不称这段岁月为长治。"
     },
     {
+      "id": "ending_repeated_failure",
+      "category": "repeated_expedition_failure",
+      "priority": 60,
+      "tone": "somber",
+      "title": "屡次折返",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "expedition_failure_count",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "kind": "fact",
+          "fact_type": "expedition_failed",
+          "min_count": 2
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "远征的旗帜几次升起，又几次在同一片边境折返。",
+            "队伍不止一次出发，也不止一次带着残部回到城门。",
+            "通往远方的路被走过好几回，每次都停在半途或退回国境。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "史书只记下日期、目的地与损失，没有替任何人评价这些决定。",
+            "册页里留下的是出发与归来的月份，以及一批批被划去的名字。",
+            "失败被如实记下，原因写作撤退、补给或战斗，没有额外的评语。"
+          ]
+        }
+      ],
+      "neutral_fallback": "册页记录了若干次远征，但样本不足以确认失败次数；手记不把它写成定论。"
+    },
+    {
+      "id": "ending_no_expedition",
+      "category": "no_expedition",
+      "priority": 70,
+      "tone": "reflective",
+      "title": "未曾远行",
+      "preview_only": false,
+      "requires": [
+        {
+          "kind": "counter",
+          "counter": "expedition_count",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "kind": "counter",
+          "counter": "months_played",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "p1",
+          "variants": [
+            "一个又一个月过去，边境始终安静，王国的名字没有被写进远方的战场。",
+            "王国的军队守在驻地，边境线上没有出现过远征的旗帜。",
+            "没有队伍越过边境，远方的地图上仍是一整片空白。"
+          ]
+        },
+        {
+          "id": "p2",
+          "variants": [
+            "粮仓与城墙记录着另一种经营：修屋、收粮、招募，按月份排好。",
+            "史书留下的是修屋、收粮和招募的记录，边境一章始终只有空白页。",
+            "这些年没有战报，只有农事与营造的注脚，安静地留在册页里。"
+          ]
+        }
+      ],
+      "neutral_fallback": "手记记录了王国的日常经营；关于远征的部分没有可引用的记录，因此不作判断。"
+    },
+    {
       "id": "ending_exited_midway",
       "category": "exited_midway",
       "priority": 80,
@@ -230,7 +467,10 @@
       "title": "尚未定论",
       "preview_only": false,
       "requires": [
-        {"kind": "fact_absent", "fact_type": "ending"}
+        {
+          "kind": "fact_absent",
+          "fact_type": "ending"
+        }
       ],
       "paragraphs": [
         {
@@ -261,8 +501,16 @@
       "preview_only": true,
       "note": "本轮未实现主动隐退与跨局继承；本条仅用于 fixture 预览和校验，正式界面不得显示为可用入口，也不得据此改写已确认的继承规则。",
       "requires": [
-        {"kind": "counter", "counter": "months_played", "op": ">=", "value": 1},
-        {"kind": "fact_absent", "fact_type": "ending"}
+        {
+          "kind": "counter",
+          "counter": "months_played",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "kind": "fact_absent",
+          "fact_type": "ending"
+        }
       ],
       "paragraphs": [
         {

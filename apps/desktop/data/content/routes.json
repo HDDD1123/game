@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "route_version": "v2.1-routes-1",
+  "routes": [
+    {
+      "id": "grain_trade",
+      "name": "粮贸线",
+      "stages": [
+        {
+          "id": "A1_trade_post",
+          "name": "商栈开张",
+          "goal": "建成商栈并完成一次限额内交易",
+          "requires_stages": [],
+          "requires_content": { "buildings": ["trading_post"], "skills": [], "talents": [] },
+          "first_sources": {
+            "ore": "林间废墟入口战利品（ore 3），需先探索一次",
+            "food": "初始粮仓 30 + 农田首月 12",
+            "population": "初始 10 人（4 人出征仍留 6 人生产）"
+          },
+          "unlock_note": "商栈成本 wood 30 + ore 6，ore 只能来自废墟；因此 A1 隐含依赖 B1 的一次探索，已写入 requires_stages 之外的 cross_route_dependency"
+        },
+        {
+          "id": "A2_drought_buffer",
+          "name": "备荒储备",
+          "goal": "旱季（第 6–8 月）全程不断粮，且季末库存 ≥ 3 批",
+          "requires_stages": ["A1_trade_post"],
+          "requires_content": { "buildings": ["trading_post"], "skills": [], "talents": ["steward"] },
+          "first_sources": {
+            "food": "农务官委任后每月代收 1 批，减少旱季断供"
+          },
+          "unlock_note": "农务官需从流民事件招募（保底第 3 月事件），或直接手动收粮替代"
+        },
+        {
+          "id": "A3_caravan",
+          "name": "商队常驻",
+          "goal": "连续 3 个游戏月都在限额内完成交易，且从未因额度不足失败",
+          "requires_stages": ["A2_drought_buffer"],
+          "requires_content": { "buildings": ["trading_post"], "skills": ["trade_haggle"], "talents": [] },
+          "first_sources": {
+            "wood": "城内居民产出 0.6/人/月，20 人约 12/月"
+          },
+          "unlock_note": "讨价还价节点降低手续费，使连续交易不亏；未解锁时也能完成但净收益更低"
+        }
+      ]
+    },
+    {
+      "id": "frontier_mine",
+      "name": "边境线",
+      "stages": [
+        {
+          "id": "B1_clear_ruins",
+          "name": "清理废墟",
+          "goal": "探索并清空林间废墟三层，取得首批矿石",
+          "requires_stages": [],
+          "requires_content": { "buildings": [], "skills": [], "talents": [] },
+          "first_sources": {
+            "ore": "废墟三层战利品合计 ore 14",
+            "food": "出征口粮由现有粮仓支付（每兵 1 粮起点）"
+          },
+          "unlock_note": "无需前置建筑；出兵要求至少 2 人并留 1 人在城"
+        },
+        {
+          "id": "B2_outpost",
+          "name": "前哨驻守",
+          "goal": "废墟 3 层后建成前哨营地，常驻 2 人，月度矿石 +3",
+          "requires_stages": ["B1_clear_ruins"],
+          "requires_content": { "buildings": ["outpost_camp"], "skills": [], "talents": [] },
+          "first_sources": {
+            "ore": "前哨建成前的矿耗来自废墟战利品",
+            "population": "驻军 2 人从可用人口扣除，需保证城内仍 ≥ 8 人"
+          },
+          "unlock_note": "前哨解锁条件 ruins==3 + forge>=1；铁匠铺所需矿石同样来自 B1，顺序不可颠倒"
+        },
+        {
+          "id": "B3_three_months",
+          "name": "连续开采",
+          "goal": "连续 3 个月驻守产矿，且期间未失守",
+          "requires_stages": ["B2_outpost"],
+          "requires_content": { "buildings": ["outpost_camp"], "skills": ["outpost_signal"], "talents": ["general"] },
+          "first_sources": {
+            "ore": "每月 +3，三个月累计 +9",
+            "security": "烽火信号提供提前 1 月预警；将军可重复清理已通关房间"
+          },
+          "unlock_note": "无预警技能时也能完成，但袭击风险显著升高（对应 T3-13 的搁置对照）"
+        }
+      ]
+    }
+  ],
+  "cross_route_dependencies": [
+    {
+      "from": "B1_clear_ruins",
+      "to": "A1_trade_post",
+      "reason": "商栈建造需要 ore 6，而开局唯一矿石来源是废墟战利品",
+      "consequence": "粮贸线必须先跑一次废墟探索；不构成循环，因为 B1 本身不依赖商栈"
+    }
+  ],
+  "first_availability": {
+    "food": "初始粮仓 30，农田每批 12（农业 1 级）",
+    "wood": "初始 20，居民 0.6/人/月",
+    "ore": "开局 0，唯一早期来源是废墟战利品",
+    "population": "初始 10 人，住房 14"
+  }
+}
