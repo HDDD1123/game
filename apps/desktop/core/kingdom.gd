@@ -1,15 +1,17 @@
-﻿extends RefCounted
+extends RefCounted
 ## 无场景、无计时器、无文件读写的经营内核（任务005：接入农田缓冲与建筑技能）。
 ## UI 只调用 act / snapshot / view，不直接修改 _state。
 const B = preload("res://core/balance.gd")
 const FarmBuffer = preload("res://core/farm_buffer.gd")
 const BuildingSkills = preload("res://core/building_skills.gd")
 const ContentRules = preload("res://core/content/content_rules.gd")
+const Journey = preload("res://core/journey.gd")
 
 var _state: Dictionary
 var _farm = FarmBuffer.new()
 var _skills = BuildingSkills.new()
 var _rules = ContentRules.new()
+var _journey = Journey.new()
 const MONTH_MS := 150000
 var _clock := {"month_elapsed_ms": 0, "growth_remainder": 0}
 var _auto_running := false
@@ -28,10 +30,13 @@ func _reset() -> void:
 		"content_points": {"trading_post": 3, "outpost_camp": 3},
 		"receipts": [], "policies": {"trade": "standard", "recruitment": "standard"},
 		"equipment_bonus": 0, "scout_warning": false,
-		"cohorts": {"children": [], "adults": [240, 300, 360, 420, 480, 540, 600, 714], "elders": [800, 850]}})
+		"cohorts": {"children": [], "adults": [240, 300, 360, 420, 480, 540, 600, 714], "elders": [800, 850]},
+		"outpost_garrison": 0, "summary": "", "summary_done": false,
+		"generation": 1, "legacy_receipt": "", "legacy_preview": {}})
 	_farm = FarmBuffer.new()
 	_farm.begin_month(int(_state.months))
 	_skills = BuildingSkills.new()
+	_journey = Journey.new()
 	_clock = {"month_elapsed_ms": 0, "growth_remainder": 0}
 	_auto_running = false
 	_blocked = {}
@@ -42,6 +47,7 @@ func snapshot() -> Dictionary:
 	result["skills"] = _skills.snapshot()
 	result["clock"] = {"version": 1, "month_elapsed_ms": int(_clock.month_elapsed_ms),
 		"growth_remainder": int(_clock.growth_remainder)}
+	result["journey"] = _journey.snapshot()
 	return result
 
 func date_label(months: int = -1) -> String:
@@ -127,7 +133,13 @@ func view() -> Dictionary:
 		"policies": _state.policies.duplicate(true),
 		"events": {"pending": _state.pending.duplicate(), "done": _state.receipts.duplicate()},
 		"content_skills": _content_skills_view(),
-		"history": _state.records.duplicate()}
+		"history": _state.records.duplicate(),
+		"journey": _journey.view(),
+		"summary": _state.summary,
+		"outpost_garrison": int(_state.outpost_garrison),
+		"legacy_preview": _state.legacy_preview.duplicate(),
+		"generation": int(_state.generation),
+		"legacy_receipt": _state.legacy_receipt}
 
 func _ration_projection(population: int, food: int) -> Dictionary:
 	var shortfall := maxi(0, population - food)
@@ -226,11 +238,13 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			else:
 				_record("婉拒%d名流民。" % pending.visitors)
 			_state.pending = {}
+			_journey.record("visitor_handled")
 		"harvest_farm":
 			var collected: Dictionary = _farm.collect()
 			if int(collected.food) <= 0:
 				return _reply(false, "农田里没有成熟的粮食。")
 			_state.food += int(collected.food)
+			_journey.record("harvested")
 			_record("收割%d批，粮仓+%d。" % [collected.batches, collected.food])
 		"assist_farm":
 			var source = args.get("source", "click")
@@ -343,6 +357,52 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			_reset()
 			_state.content_mode = bool(preview)
 			return _reply(true, "新王国已开始。" + ("内容预览已开启。" if preview else "基础模式。"))
+		"assign_garrison":
+			var count = args.get("count", 1)
+			if not _integer(count, 1, 99):
+				return _reply(false, "驻军人数必须是 1-99 的整数。")
+			if not _state.buildings.has("outpost_camp"):
+				return _reply(false, "尚未建成前哨营地。")
+			if int(_state.outpost_garrison) + int(count) > _available_soldiers():
+				return _reply(false, "可派驻的成年人不足。")
+			_state.outpost_garrison += int(count)
+			_record("前哨驻军增至%d人。" % int(_state.outpost_garrison))
+		"withdraw_garrison":
+			if int(_state.outpost_garrison) <= 0:
+				return _reply(false, "前哨没有驻军。")
+			_state.outpost_garrison = 0
+			_record("前哨驻军已撤回。")
+		"preview_inheritance":
+			_state.legacy_preview = preview_inheritance()
+			return _reply(true, "遗产预览：粮%d、木%d、矿%d、研究点%d。" % [int(_state.legacy_preview.food), int(_state.legacy_preview.wood), int(_state.legacy_preview.ore), int(_state.legacy_preview.points)])
+		"abdicate":
+			if _state.ended:
+				return _reply(false, "本代已经结束。")
+			_state.legacy_preview = preview_inheritance()
+			_state.ended = true
+			_state.pending = {}
+			_state.expedition = {}
+			_record("主动隐退：本代写入史书。")
+			return _reply(true, "隐退预览已生成；确认后交给下一代。")
+		"confirm_inheritance":
+			if _state.legacy_preview.is_empty():
+				return _reply(false, "请先生成遗产预览。")
+			if not str(_state.legacy_receipt).is_empty():
+				return _reply(false, "本局已交接，收据：%s。" % _state.legacy_receipt)
+			var receipt := "legacy-%d-%d" % [int(_state.generation), int(_state.months)]
+			var preview: Dictionary = _state.legacy_preview.duplicate()
+			_reset()
+			_state.content_mode = true
+			_state.food = int(preview.food)
+			_state.wood = int(preview.wood)
+			_state.ore = int(preview.ore)
+			_state.generation = int(preview.get("next_generation", 2))
+			_state.legacy_receipt = receipt
+			_record("第二代开始，继承粮%d、木%d、矿%d。" % [int(_state.food), int(_state.wood), int(_state.ore)])
+			return _reply(true, "已进入第二代（收据 %s）。" % receipt)
+		"continue_after_summary":
+			_state.summary = ""
+			return _reply(true, "继续经营本代。")
 		_:
 			return _reply(false, "未知操作。")
 	return _reply(true)
@@ -401,6 +461,8 @@ func _settle_battle() -> void:
 	_achievement("first-victory")
 	if e.room == 3:
 		_achievement(e.site + "-clear")
+		if e.site == "ruins":
+			_journey.record("ruins_cleared")
 	if e.room == e.goal:
 		_return_expedition("任务完成")
 
@@ -529,8 +591,15 @@ func _commit_plan(plan: Dictionary, action: Dictionary) -> Dictionary:
 	if str(action.get("kind", "")) == "trade_resources":
 		_state.trade_used_this_month += int(action.get("quantity", 0))
 	if str(action.get("kind", "")) == "construct_building":
-		_record("建成 %s。" % str(action.get("building_id", "")))
+		var built_id := str(action.get("building_id", ""))
+		if built_id == "trading_post":
+			_journey.record("trading_post_built")
+		if built_id == "outpost_camp":
+			_journey.record("outpost_built")
+		_record("建成 %s。" % built_id)
 	elif str(action.get("kind", "")) == "trade_resources":
+		_journey.record("positive_trade")
+		_journey.record("trade_year_" + str(int(_state.months) / 12))
 		_record("交易 %s x%d。" % [str(action.get("offer_id", "")), int(action.get("quantity", 0))])
 	return _reply(true, "已执行。")
 
@@ -808,6 +877,10 @@ func _advance_manual() -> void:
 	_settle_month()
 
 func _settle_month() -> void:
+	var settled_month: int = int(_state.months) % 12 + 1
+	var year_index: int = int(_state.months) / 12
+	var starvation_before: int = int(_state.deaths.get("starvation", 0))
+	_journey.set_counter("year", year_index)
 	var home: int = _home()
 	var batch_food: int = _batch_food()
 	var demand: int = _cook_demand(int(_state.population))
@@ -832,6 +905,10 @@ func _settle_month() -> void:
 		if not _state.expedition.is_empty() and _state.expedition.troops == 0:
 			_return_expedition("饥饿覆灭")
 
+	var starvation_delta: int = int(_state.deaths.get("starvation", 0)) - starvation_before
+	if settled_month >= 7 and settled_month <= 9 and starvation_delta > 0:
+		_journey.add_counter("drought_deaths_" + str(year_index), starvation_delta)
+
 	_state.months += 1
 	_farm.begin_month(int(_state.months))
 	_talent_month()
@@ -841,6 +918,13 @@ func _settle_month() -> void:
 	_clock.growth_remainder = 0
 	if _state.population > 0:
 		_settle_battle()
+	if _state.buildings.has("outpost_camp") and int(_state.outpost_garrison) >= 2:
+		_state.ore += 3
+		_journey.add_counter("ore_streak", 1)
+		_record("前哨驻军%d人，产矿+3（连续%d月）。" % [int(_state.outpost_garrison), _journey.counter("ore_streak")])
+	elif _journey.counter("ore_streak") > 0:
+		_journey.set_counter("ore_streak", 0)
+		_record("前哨缺员，连续产矿归零。")
 	if _state.population == 0:
 		_state.ended = true
 		_state.pending = {}
@@ -855,6 +939,18 @@ func _settle_month() -> void:
 		_state.pending = event
 		_state.last_refugee_month = _state.months
 		_record("%d名流民来访，请决定是否接纳。" % event.visitors)
+	if settled_month == 9:
+		if _journey.has("trade_year_" + str(year_index)) and _journey.counter("drought_deaths_" + str(year_index)) == 0 and int(_state.population) > 0:
+			_journey.record("drought_survived_" + str(year_index))
+			_record("旱季安全度过（当年有交易、无饥饿死亡）。")
+	if int(_state.progress.ruins) >= 3:
+		_journey.record("ruins_cleared")
+	if not bool(_state.summary_done):
+		var summary := _journey.route_summary(year_index)
+		if not summary.is_empty():
+			_state.summary = summary
+			_state.summary_done = true
+			_record("阶段小结：%s。" % summary)
 
 func _integer(value: Variant, low: int = 0, high: int = 100000000) -> bool:
 	if not (value is int or value is float):
@@ -868,6 +964,14 @@ func _string_list(value: Variant, limit: int) -> bool:
 		if not item is String or item.length() > 2000:
 			return false
 	return true
+
+func preview_inheritance() -> Dictionary:
+	var food := mini(30, int(floor(int(_state.food) * 0.1)))
+	var wood := mini(20, int(floor(int(_state.wood) * 0.1)))
+	var ore := mini(8, int(floor(int(_state.ore) * 0.1)))
+	var skills := _skills_view()
+	var points := mini(2, int(skills.farm.available) + int(skills.housing.available) + int(skills.forge.available))
+	return {"food": food, "wood": wood, "ore": ore, "points": points, "next_generation": int(_state.generation) + 1}
 
 func _valid_base(s: Dictionary, skills) -> bool:
 	if not s is Dictionary:
@@ -931,6 +1035,10 @@ func _valid_base(s: Dictionary, skills) -> bool:
 		for key in ["food", "wood", "ore"]:
 			if not _integer(e.loot.get(key)):
 				return false
+	if not _integer(s.get("outpost_garrison"), 0, 999) or not s.get("legacy_preview") is Dictionary:
+		return false
+	if not _integer(s.get("generation"), 1, 999) or not s.get("legacy_receipt") is String:
+		return false
 	if not _valid_content(s):
 		return false
 	return true
@@ -976,9 +1084,12 @@ func import_snapshot(value: Variant) -> bool:
 	base.erase("farm")
 	base.erase("skills")
 	base.erase("clock")
+	base.erase("journey")
 	if not _valid_base(base, temp_skills):
 		return false
 	_state = _normalize(base)
+	if not _journey.restore(value.get("journey")):
+		return false
 	_ensure_cohorts()
 	_skills = temp_skills
 	_farm = temp_farm

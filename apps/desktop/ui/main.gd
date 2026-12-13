@@ -47,6 +47,7 @@ var displayed_event_id: String = ""
 var normal_root: VBoxContainer
 var street_root: VBoxContainer
 var info_label: Label
+var journey_label: Label
 var info_secondary: Label
 var street_notice: Label
 var street_next_button: Button
@@ -88,6 +89,9 @@ func _ready() -> void:
 	palette.set_color("font_color", "CheckButton", Color("263b31"))
 	palette.set_color("font_hover_color", "CheckButton", Color("263b31"))
 	theme = palette
+	if get_tree().has_meta("content_preview") and bool(get_tree().get_meta("content_preview")):
+		game.act("new_game", {"enable_content_preview": true})
+		get_tree().remove_meta("content_preview")
 	_apply_font_scale(preferences.load_preferences().preferences.font_scale)
 
 	var win := get_window()
@@ -207,6 +211,9 @@ func _build_street() -> void:
 	info_label.add_theme_font_size_override("font_size", 14)
 	info_secondary = _label(street_root)
 	info_secondary.add_theme_font_size_override("font_size", 12)
+	journey_label = _label(street_root)
+	journey_label.add_theme_font_size_override("font_size", 13)
+	journey_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	street_row = HBoxContainer.new()
 	street_row.add_theme_constant_override("separation", 8)
 	street_root.add_child(street_row)
@@ -216,6 +223,7 @@ func _build_street() -> void:
 	_button(actions, "农田详情", func(): _open_detail("farm"))
 	_button(actions, "研究", func(): _open_skills())
 	_button(actions, "人才", func(): _open_overlay("人才图鉴", _fill_talents))
+	_button(actions, "目标", func(): _open_overlay("目标与路线", _fill_journey))
 	_button(actions, "手记", func(): _open_overlay("宰相手记 · 向导", _fill_history))
 	_button(actions, "设置", func(): _open_overlay("设置", _fill_settings))
 	_button(actions, "保存", func(): _show_save_result(saves.save_game(game)))
@@ -573,6 +581,9 @@ func _refresh_street(s: Dictionary, v: Dictionary) -> void:
 		info_label.text += " ｜ ⚔ 远征在外"
 	info_secondary.text = "木材 %d ｜ 矿石 %d ｜ 每批产粮 %d ｜ 需求 %d ｜ 木材/月 %d ｜ 下月口粮 %d" % [s.wood, s.ore, v.batch_food, v.food_demand, v.wood_production, int(s.population)]
 	info_secondary.visible = get_viewport_rect().size.x >= 900
+	journey_label.text = "目标：" + str(v.get("journey", {}).get("goal", ""))
+	if not str(v.get("summary", "")).is_empty():
+		journey_label.text = "★ 阶段小结：" + str(v.summary) + " ｜ 打开「目标」继续经营或隐退"
 	for i in range(slot_buttons.size()):
 		var slot: Dictionary = slots[i]
 		var button: Button = slot_buttons[i]
@@ -852,6 +863,39 @@ func _fill_talents(parent: VBoxContainer) -> void:
 		recruit.disabled = true
 		recruit.tooltip_text = "等待核心接入（T2-07）" if implemented else "目录标未实现（T3）"
 		row.add_child(recruit)
+
+func _fill_journey(parent: VBoxContainer) -> void:
+	var v: Dictionary = game.view()
+	var journey: Dictionary = v.get("journey", {})
+	parent.add_child(_hint("目标：" + str(journey.get("goal", ""))))
+	if not str(v.get("summary", "")).is_empty():
+		parent.add_child(_hint("★ 阶段小结：" + str(v.summary)))
+		_button(parent, "继续经营", func():
+			_act("continue_after_summary")
+			_open_overlay("目标与路线", _fill_journey))
+		_button(parent, "隐退并交接", func():
+			_act("abdicate")
+			_open_overlay("目标与路线", _fill_journey))
+	parent.add_child(_hint("前哨驻军：%d/2（>=2 才产矿）｜连续产矿 %d/3" % [
+		int(v.get("outpost_garrison", 0)), int(journey.get("counters", {}).get("ore_streak", 0))]))
+	if (v.get("buildings", []) as Array).has("outpost_camp"):
+		_button(parent, "派驻 1 人", func():
+			_act("assign_garrison", {"count": 1})
+			_open_overlay("目标与路线", _fill_journey))
+		_button(parent, "撤回驻军", func():
+			_act("withdraw_garrison")
+			_open_overlay("目标与路线", _fill_journey))
+	parent.add_child(_hint("遗产：只计已入库粮/木/矿各 10%%，封顶 30/20/8；基础研究点最多 2。"))
+	_button(parent, "预览遗产", func():
+		_act("preview_inheritance")
+		_open_overlay("目标与路线", _fill_journey))
+	var preview: Dictionary = v.get("legacy_preview", {})
+	if not preview.is_empty():
+		parent.add_child(_hint("可带走：粮 %d、木 %d、矿 %d、研究点 %d" % [
+			int(preview.food), int(preview.wood), int(preview.ore), int(preview.points)]))
+		_button(parent, "确认交接", func():
+			_act("confirm_inheritance")
+			_open_overlay("目标与路线", _fill_journey))
 
 func _fill_history(parent: VBoxContainer) -> void:
 	var s: Dictionary = game.snapshot()

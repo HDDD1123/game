@@ -35,7 +35,7 @@ func _build() -> void:
 	title_label.add_theme_font_size_override("font_size", 32)
 	column.add_child(title_label)
 	var sub := Label.new()
-	sub.text = "新局、继续、旧档与试玩入口。新建不会删除旧存档；继续前会完整校验。"
+	sub.text = "先储粮，再选一条路。完成任一路线后，可继续经营或把家业交给下一代。新建不会删除旧存档；继续前会完整校验。"
 	sub.add_theme_font_size_override("font_size", 15)
 	column.add_child(sub)
 	status_label = Label.new()
@@ -44,9 +44,9 @@ func _build() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)
-	new_button = _make_button(row, "新局（基础）", func(): _start_new(false))
-	preview_button = _make_button(row, "新局（内容预览）", func(): _start_new(true))
-	continue_button = _make_button(row, "继续上次", func(): _continue_game())
+	new_button = _make_button(row, "新建 2.1 王国", func(): _start_new(true))
+	preview_button = _make_button(row, "新局（基础）", func(): _start_new(false))
+	continue_button = _make_button(row, "继续上次游戏", func(): _continue_game())
 	legacy_button = _make_button(row, "旧档迁移说明", func(): _legacy_hint())
 	_button_texts = [new_button.text, preview_button.text, continue_button.text, legacy_button.text]
 
