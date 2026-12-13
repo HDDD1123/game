@@ -39,7 +39,7 @@ func _initialize() -> void:
 	# 目录标未实现的职业给不同原因
 	var cook_row: HBoxContainer = rows[2]
 	var cook_button: Button = cook_row.get_child(1)
-	check(cook_button.tooltip_text.contains("未实现"), "未实现职业给不同原因")
+	check(cook_button.tooltip_text.contains("等待核心接入"), "六系统一给接入原因")
 
 	# fixture 不写入存档
 	check(scene.game.snapshot().get("talents", {}) == {}, "人才样例不写入存档")

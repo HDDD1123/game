@@ -1,4 +1,4 @@
-extends RefCounted
+﻿extends RefCounted
 ## 单一生长入口、三批待收、手动收获；不读系统键盘、不计离线时间。
 ## points是整数工作量：10000为一批。时间与日历由Kingdom统一控制。
 const FULL_BATCH = 10000
@@ -62,6 +62,12 @@ func apply_activity(source: String, count: int, batch_food: int, blocked: bool) 
 	_activity_used += used
 	return {"ok": true, "applied_points": used, "activity_left": MONTHLY_ACTIVITY_CAP - _activity_used}
 
+func collect_one() -> Dictionary:
+	if _ready.is_empty():
+		return {"food": 0, "batches": 0}
+	var amount: int = int(_ready.pop_front())
+	return {"food": amount, "batches": 1}
+
 func collect() -> Dictionary:
 	var amount: int = int(view().ready_food)
 	var batches: int = _ready.size()
@@ -93,3 +99,4 @@ func restore(value: Variant) -> bool:
 	_activity_used = int(value.activity_used)
 	_ready = amounts
 	return true
+

@@ -394,7 +394,7 @@
       "id": "cook",
       "name": "厨师",
       "profession": "cook",
-      "implemented": false,
+      "implemented": true,
       "cost": {
         "food": 5
       },
@@ -425,7 +425,7 @@
       "id": "smith",
       "name": "铁匠",
       "profession": "smith",
-      "implemented": false,
+      "implemented": true,
       "cost": {
         "wood": 6,
         "ore": 2
@@ -458,7 +458,7 @@
       "id": "scholar",
       "name": "学者",
       "profession": "scholar",
-      "implemented": false,
+      "implemented": true,
       "cost": {
         "food": 6,
         "wood": 3
@@ -491,7 +491,7 @@
       "id": "scout",
       "name": "斥候",
       "profession": "scout",
-      "implemented": false,
+      "implemented": true,
       "cost": {
         "food": 4,
         "wood": 2

@@ -1,13 +1,15 @@
-extends RefCounted
+﻿extends RefCounted
 ## 无场景、无计时器、无文件读写的经营内核（任务005：接入农田缓冲与建筑技能）。
 ## UI 只调用 act / snapshot / view，不直接修改 _state。
 const B = preload("res://core/balance.gd")
 const FarmBuffer = preload("res://core/farm_buffer.gd")
 const BuildingSkills = preload("res://core/building_skills.gd")
+const ContentRules = preload("res://core/content/content_rules.gd")
 
 var _state: Dictionary
 var _farm = FarmBuffer.new()
 var _skills = BuildingSkills.new()
+var _rules = ContentRules.new()
 const MONTH_MS := 150000
 var _clock := {"month_elapsed_ms": 0, "growth_remainder": 0}
 var _auto_running := false
@@ -20,7 +22,13 @@ func _reset() -> void:
 	_state = B.INITIAL.duplicate(true)
 	_state.merge({"housing_level": 1, "pending": {}, "last_refugee_month": -1, "expedition": {},
 		"ended": false, "records": [], "battle_log": [], "journal": [],
-		"deaths": {"starvation": 0, "battle": 0}, "progress": {"ruins": 0, "mine": 0}})
+		"deaths": {"starvation": 0, "battle": 0}, "progress": {"ruins": 0, "mine": 0},
+		"content_mode": false, "buildings": [], "talents": {}, "assignments": {},
+		"trade_used_this_month": 0, "content_skills": {},
+		"content_points": {"trading_post": 3, "outpost_camp": 3},
+		"receipts": [], "policies": {"trade": "standard", "recruitment": "standard"},
+		"equipment_bonus": 0, "scout_warning": false,
+		"cohorts": {"children": [], "adults": [240, 300, 360, 420, 480, 540, 600, 714], "elders": [800, 850]}})
 	_farm = FarmBuffer.new()
 	_farm.begin_month(int(_state.months))
 	_skills = BuildingSkills.new()
@@ -100,7 +108,7 @@ func view() -> Dictionary:
 	while refugee_at(next_month).is_empty():
 		next_month += 1
 	return {"date": date_label(), "ended": _state.ended, "home_population": _home(),
-		"food_demand": _state.population, "batch_food": _batch_food(),
+		"food_demand": _state.population, "effective_demand": _cook_demand(int(_state.population)), "population_cohorts": _cohort_view(), "scout_warning": bool(_state.get("scout_warning", false)), "batch_food": _batch_food(),
 		"wood_production": _skills.wood_production(_home(), B.WOOD_PER_PERSON),
 		"drought": is_drought(), "next_refugees": refugee_at(next_month),
 		"farm_cost": _farm_cost(), "forge_cost": _forge_cost(),
@@ -112,7 +120,14 @@ func view() -> Dictionary:
 		"drought_reduction_percent": roundi((1.0 - B.DROUGHT_FACTOR) * 100) - int(_skills.modifiers().drought_percentage_points),
 		"farm": _farm.view(), "skills": _skills_view(),
 		"settlement": settlement_preview(), "refugees": refugee_preview(),
-		"clock": _clock_view()}
+		"clock": _clock_view(),
+		"features": {"content_mode": bool(_state.content_mode)},
+		"buildings": _state.buildings.duplicate(),
+		"talents": _talents_view(),
+		"policies": _state.policies.duplicate(true),
+		"events": {"pending": _state.pending.duplicate(), "done": _state.receipts.duplicate()},
+		"content_skills": _content_skills_view(),
+		"history": _state.records.duplicate()}
 
 func _ration_projection(population: int, food: int) -> Dictionary:
 	var shortfall := maxi(0, population - food)
@@ -144,7 +159,7 @@ func refugee_preview() -> Dictionary:
 		"after_harvest": _ration_projection(population, int(_state.food) + int(_farm.view().ready_food))}
 
 func expedition_quote(troops: int) -> Dictionary:
-	var attack: int = _skills.expedition_attack(2 + int(_state.forge))
+	var attack: int = _skills.expedition_attack(2 + int(_state.forge)) + int(_state.get("equipment_bonus", 0))
 	return {"food": maxi(0, troops), "wood": _skills.expedition_wood_cost(maxi(0, troops)),
 		"attack_per_troop": attack, "power": maxi(0, troops) * attack}
 
@@ -206,7 +221,7 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			if command == "accept_refugees":
 				if _state.population + pending.visitors > _skills.housing_capacity(int(_state.housing)):
 					return _reply(false, "住房不足，可以先扩建住房。")
-				_state.population += pending.visitors
+				_add_people(pending.visitors)
 				_record("接纳%d名流民。" % pending.visitors)
 			else:
 				_record("婉拒%d名流民。" % pending.visitors)
@@ -278,6 +293,56 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			if not reason is String or not blocked is bool:
 				return _reply(false, "参数无效。")
 			return set_time_blocked(reason, bool(blocked))
+		"prepare_equipment":
+			var ore_cost: int = _equipment_ore_cost()
+			if int(_state.ore) < ore_cost:
+				return _reply(false, "矿石不足。")
+			_state.ore -= ore_cost
+			_state.equipment_bonus = int(_state.get("equipment_bonus", 0)) + 1
+			_record("准备装备，出征战力 +1。")
+		"auto_clear":
+			var auto_site = args.get("site", "")
+			if not auto_site is String or not auto_site in ["ruins", "mine"]:
+				return _reply(false, "目的地图无效。")
+			if int(_state.progress.get(auto_site, 0)) != 3:
+				return _reply(false, "将军只重复已通关区域。")
+			if not _talent_active("general"):
+				return _reply(false, "需要已委任的将军。")
+			if not _state.expedition.is_empty():
+				return _reply(false, "已有队伍在外。")
+			var auto_troops: int = _general_troops()
+			var auto_problem: String = dispatch_problem({"site": auto_site, "mode": "clear", "troops": auto_troops})
+			if not auto_problem.is_empty():
+				return _reply(false, auto_problem)
+			var auto_quote: Dictionary = expedition_quote(auto_troops)
+			_state.food -= auto_quote.food
+			_state.wood -= auto_quote.wood
+			_state.expedition = {"site": auto_site, "mode": "clear", "troops": auto_troops,
+				"initial_troops": auto_troops, "attack": auto_quote.attack_per_troop, "room": 0,
+				"goal": 3, "loot": {"food": 0, "wood": 0, "ore": 0}}
+			_state.battle_log = []
+			_record("将军自动清剿已通关区域：" + auto_site)
+		"construct_building":
+			return _content_action("construct_building", args)
+		"trade_resources":
+			return _content_action("trade_resources", args)
+		"recruit_talent":
+			return _content_action("recruit_talent", args)
+		"assign_talent":
+			return _content_action("assign_talent", args)
+		"withdraw_talent":
+			return _withdraw_talent(args)
+		"unlock_content_skill":
+			return _content_action("unlock_content_skill", args)
+		"set_policy":
+			return _content_action("set_policy", args)
+		"new_game":
+			var preview = args.get("enable_content_preview", false)
+			if not preview is bool:
+				return _reply(false, "enable_content_preview 必须是布尔值。")
+			_reset()
+			_state.content_mode = bool(preview)
+			return _reply(true, "新王国已开始。" + ("内容预览已开启。" if preview else "基础模式。"))
 		_:
 			return _reply(false, "未知操作。")
 	return _reply(true)
@@ -296,7 +361,7 @@ func dispatch_problem(args: Dictionary) -> String:
 		return "任务类型无效。"
 	if args.mode == "clear" and _state.progress[site] < 1:
 		return "先探索通过入口，才能清理。"
-	if not _integer(args.get("troops"), 2, int(_state.population) - 1):
+	if not _integer(args.get("troops"), 2, _available_soldiers() - 1):
 		return "至少出征2人，并留1名居民在城内。"
 	var quote: Dictionary = expedition_quote(int(args.troops))
 	if _state.food < quote.food or _state.wood < quote.wood:
@@ -323,7 +388,7 @@ func _settle_battle() -> void:
 	var loss: int = int(floor(float(room.threat) / ((e.attack + 2) * 3))) if win else maxi(1, int(ceil((room.threat - power) / 4.0)))
 	loss = mini(loss, int(e.troops))
 	e.troops -= loss
-	_state.population -= loss
+	_remove_people(loss)
 	_state.deaths.battle += loss
 	_battle_record("%s：战力%d / 威胁%d，%s，阵亡%d人。" % [room.name, power, room.threat, "胜利" if win else "战败", loss])
 	if not win or e.troops == 0:
@@ -370,6 +435,332 @@ func set_time_blocked(reason: String, blocked: bool) -> Dictionary:
 	else:
 		_blocked.erase(reason)
 	return _reply(true)
+
+# ---------------- 内容接线（任务2 T2-01/02/03/04/05/07/08） ----------------
+func _plan_context() -> Dictionary:
+	var skills_view: Dictionary = _skills_view()
+	var points: Dictionary = {}
+	var unlocked: Dictionary = {}
+	for tree_id in skills_view:
+		points[tree_id] = int(skills_view[tree_id].available)
+		var ids: Array = []
+		for node in skills_view[tree_id].nodes:
+			if bool(node.unlocked):
+				ids.append(node.id)
+		unlocked[tree_id] = ids
+	for tree_id in ["trading_post", "outpost_camp"]:
+		points[tree_id] = int(_state.content_points.get(tree_id, 0))
+		unlocked[tree_id] = (_state.content_skills.get(tree_id, []) as Array).duplicate()
+	return {"resources": {"food": int(_state.food), "wood": int(_state.wood), "ore": int(_state.ore)},
+		"buildings": _state.buildings.duplicate(), "month": int(_state.months),
+		"progress": _state.progress.duplicate(), "talents": _state.talents.duplicate(true),
+		"assignments": _state.assignments.duplicate(true), "points": points,
+		"unlocked_skills": unlocked, "pending": _state.pending.duplicate(),
+		"trade_used_this_month": int(_state.trade_used_this_month)}
+
+func _content_action(kind: String, args: Dictionary) -> Dictionary:
+	var action: Dictionary = {"kind": kind}
+	for key in ["building_id", "offer_id", "quantity", "candidate_id", "talent_id",
+			"assignment_id", "tree_id", "node_id", "policy_id", "attitude", "overrides"]:
+		if args.has(key):
+			action[key] = args[key]
+	if kind == "recruit_talent" and not action.has("candidate_id"):
+		action["candidate_id"] = str(action.get("talent_id", ""))
+	if kind == "set_policy" and not action.has("attitude"):
+		action["attitude"] = "standard"
+	var plan: Dictionary = _rules.plan(_plan_context(), action)
+	if not bool(plan.get("ok", false)):
+		return _reply(false, str(plan.get("problem", "计划无效。")))
+	if kind == "trade_resources":
+		# 交易去重键带月份：同月重复同一笔拒绝，跨月可再做。
+		var facts: Array = []
+		for fact in plan.get("facts", []):
+			facts.append(str(fact) + "@" + str(int(_state.months)))
+		plan["facts"] = facts
+	return _commit_plan(plan, action)
+
+func _commit_plan(plan: Dictionary, action: Dictionary) -> Dictionary:
+	var facts: Array = plan.get("facts", [])
+	for fact in facts:
+		if _state.receipts.has(str(fact)):
+			return _reply(false, "该操作已经处理过（%s）。" % str(fact))
+	var costs: Dictionary = plan.get("costs", {})
+	for key in costs:
+		if key == "points":
+			continue
+		if int(_state.get(key, 0)) < int(costs[key]):
+			return _reply(false, "资源不足，操作未执行。")
+	var negative_applied: Dictionary = {}
+	for effect in plan.get("effects", []):
+		var effect_type := str(effect.get("type", ""))
+		var effect_args: Dictionary = effect.get("args", {})
+		match effect_type:
+			"resource_delta":
+				var resource := str(effect_args.get("resource", ""))
+				if resource in ["food", "wood", "ore"]:
+					var delta := int(effect_args.get("amount", 0))
+					_state[resource] = maxi(0, int(_state[resource]) + delta)
+					if delta < 0:
+						negative_applied[resource] = int(negative_applied.get(resource, 0)) - delta
+			"building_built":
+				var building_id := str(effect_args.get("building_id", ""))
+				if not _state.buildings.has(building_id):
+					_state.buildings.append(building_id)
+			"talent_assign":
+				_state.assignments[str(effect_args.get("talent_id", ""))] = str(effect_args.get("assignment_id", ""))
+			"skill_unlock":
+				var tree_id := str(effect_args.get("tree_id", ""))
+				var node_id := str(effect_args.get("node_id", ""))
+				if not _state.content_skills.has(tree_id):
+					_state.content_skills[tree_id] = []
+				if not (_state.content_skills[tree_id] as Array).has(node_id):
+					_state.content_skills[tree_id].append(node_id)
+			"event_flag":
+				_apply_flag(effect_args)
+	# 成本里尚未以负增量体现的部分（建造/技能/招募的计划只列成本，不重复写效果）
+	for key in costs:
+		if key == "points":
+			continue
+		var extra := int(costs[key]) - int(negative_applied.get(key, 0))
+		if extra > 0:
+			_state[key] = maxi(0, int(_state[key]) - extra)
+	for fact in facts:
+		_state.receipts.append(str(fact))
+	if str(action.get("kind", "")) == "trade_resources":
+		_state.trade_used_this_month += int(action.get("quantity", 0))
+	if str(action.get("kind", "")) == "construct_building":
+		_record("建成 %s。" % str(action.get("building_id", "")))
+	elif str(action.get("kind", "")) == "trade_resources":
+		_record("交易 %s x%d。" % [str(action.get("offer_id", "")), int(action.get("quantity", 0))])
+	return _reply(true, "已执行。")
+
+func _apply_flag(effect_args: Dictionary) -> void:
+	var flag := str(effect_args.get("flag", ""))
+	if flag.begins_with("talent_recruited_"):
+		var talent_id := flag.trim_prefix("talent_recruited_")
+		if not _state.talents.has(talent_id):
+			_state.talents[talent_id] = {"id": talent_id, "name": _talent_display(talent_id),
+				"age": 30, "personality": "standard", "dead": false, "source": "招募",
+				"ability": str(TALENT_ABILITY.get(talent_id, "")), "cooldown": 0}
+	elif effect_args.has("policy"):
+		_state.policies["trade"] = str(effect_args.get("policy", "standard"))
+
+func _talent_display(talent_id: String) -> String:
+	var names := {"steward": "农务官", "general": "将军", "cook": "厨师", "smith": "铁匠", "scholar": "学者", "scout": "斥候"}
+	return str(names.get(talent_id, talent_id))
+
+
+const TALENT_ABILITY := {"steward": "auto_harvest", "general": "repeat_cleared",
+	"cook": "ration_reduce", "smith": "equipment_save", "scholar": "research", "scout": "reveal_threat"}
+
+
+
+func _default_cohorts(total: int) -> Dictionary:
+	var adults: Array = []
+	for i in range(total):
+		adults.append(300 + i * 12)
+	return {"children": [], "adults": adults, "elders": []}
+
+func _cohort_total() -> int:
+	var c: Dictionary = _state.get("cohorts", {})
+	return (c.get("children", []) as Array).size() + (c.get("adults", []) as Array).size() + (c.get("elders", []) as Array).size()
+
+func _children_count() -> int:
+	return (_state.get("cohorts", {}).get("children", []) as Array).size()
+
+func _available_soldiers() -> int:
+	return maxi(0, int(_state.population) - _children_count())
+
+func _cohort_view() -> Dictionary:
+	var c: Dictionary = _state.get("cohorts", {})
+	return {"children": (c.get("children", []) as Array).size(),
+		"adults": (c.get("adults", []) as Array).size(),
+		"elders": (c.get("elders", []) as Array).size()}
+
+func _sync_population() -> void:
+	_state.population = _cohort_total()
+
+func _ensure_cohorts() -> void:
+	var c = _state.get("cohorts")
+	var valid := c is Dictionary and c.get("children") is Array and c.get("adults") is Array and c.get("elders") is Array
+	if valid:
+		for key in ["children", "adults", "elders"]:
+			for age in c[key]:
+				if not _integer(age, 0, 1200):
+					valid = false
+					break
+		if valid and _cohort_total() != int(_state.population):
+			valid = false
+	if not valid:
+		_state.cohorts = _default_cohorts(int(_state.population))
+	else:
+		var coerced := {"children": [], "adults": [], "elders": []}
+		for key in ["children", "adults", "elders"]:
+			for age in _state.cohorts[key]:
+				coerced[key].append(int(age))
+		_state.cohorts = coerced
+	_sync_population()
+
+func _add_people(count: int) -> void:
+	if not _state.has("cohorts"):
+		_state.cohorts = _default_cohorts(int(_state.population))
+	for i in range(count):
+		_state.cohorts.adults.append(300)
+	_sync_population()
+
+func _remove_people(count: int) -> void:
+	var left: int = count
+	for key in ["elders", "children", "adults"]:
+		var queue: Array = _state.cohorts.get(key, [])
+		while left > 0 and not queue.is_empty():
+			queue.pop_back()
+			left -= 1
+		if left <= 0:
+			break
+	_sync_population()
+
+func _age_step() -> void:
+	if not _state.has("cohorts"):
+		_state.cohorts = _default_cohorts(int(_state.population))
+	var children: Array = _state.cohorts.children
+	var adults: Array = _state.cohorts.adults
+	var elders: Array = _state.cohorts.elders
+	# 幼年 -> 成年
+	for i in range(children.size() - 1, -1, -1):
+		children[i] = int(children[i]) + 1
+		if int(children[i]) >= 192:
+			adults.append(int(children[i]))
+			children.remove_at(i)
+	# 成年 -> 老年
+	for i in range(adults.size() - 1, -1, -1):
+		adults[i] = int(adults[i]) + 1
+		if int(adults[i]) >= 720:
+			elders.append(int(adults[i]))
+			adults.remove_at(i)
+	# 老年自然死亡（80 岁）
+	for i in range(elders.size() - 1, -1, -1):
+		elders[i] = int(elders[i]) + 1
+		if int(elders[i]) >= 960:
+			elders.remove_at(i)
+			_state.deaths["old_age"] = int(_state.deaths.get("old_age", 0)) + 1
+	# 出生：每年一次，受住房与粮食制约
+	if bool(_state.get("content_mode", false)) and int(_state.months) % 12 == 0 and adults.size() >= 4:
+		var capacity: int = _skills.housing_capacity(int(_state.housing))
+		if int(_state.population) < capacity and int(_state.food) > int(_state.population) * 2:
+			children.append(0)
+	_sync_population()
+
+func _talent_active(talent_id: String) -> bool:
+	if not _state.talents.has(talent_id):
+		return false
+	if bool(_state.talents[talent_id].get("dead", false)):
+		return false
+	return not str(_state.assignments.get(talent_id, "")).is_empty()
+
+func _talent_month() -> void:
+	if _talent_active("steward"):
+		var got: Dictionary = _farm.collect_one()
+		if int(got.food) > 0:
+			_state.food += int(got.food)
+	if _talent_active("scholar"):
+		var record: Dictionary = _state.talents.scholar
+		var cooldown := int(record.get("cooldown", 0))
+		if cooldown <= 0:
+			for tree_id in ["trading_post", "outpost_camp"]:
+				_state.content_points[tree_id] = mini(6, int(_state.content_points.get(tree_id, 0)) + 1)
+			_state.talents.scholar["cooldown"] = 6
+		else:
+			_state.talents.scholar["cooldown"] = cooldown - 1
+	_state.scout_warning = _talent_active("scout")
+	if _talent_active("general") and _state.expedition.is_empty():
+		for site in ["ruins", "mine"]:
+			if int(_state.progress.get(site, 0)) == 3:
+				var troops := _general_troops()
+				if troops > 0 and dispatch_problem({"site": site, "mode": "clear", "troops": troops}).is_empty():
+					var quote: Dictionary = expedition_quote(troops)
+					_state.expedition = {"site": site, "mode": "clear", "troops": troops,
+						"initial_troops": troops, "attack": quote.attack_per_troop, "room": 0,
+						"goal": 3, "loot": {"food": 0, "wood": 0, "ore": 0}}
+					_state.battle_log = []
+					break
+
+func _general_troops() -> int:
+	var personality := str(_state.talents.general.get("personality", "standard"))
+	var pool := maxi(0, int(_state.population) - 1)
+	match personality:
+		"cautious":
+			return mini(2, pool)
+		"bold":
+			return mini(4, pool)
+		_:
+			return mini(3, pool)
+
+func _cook_demand(base: int) -> int:
+	if _talent_active("cook"):
+		return maxi(1, int(floor(base * 0.9)))
+	return base
+
+func _equipment_ore_cost() -> int:
+	var cost := 3
+	if _talent_active("smith"):
+		cost -= 1
+	return maxi(1, cost)
+func _withdraw_talent(args: Dictionary) -> Dictionary:
+	var talent_id := str(args.get("talent_id", ""))
+	if not _state.talents.has(talent_id):
+		return _reply(false, "该人才不在册。")
+	if not _state.assignments.has(talent_id):
+		return _reply(false, "该人才当前没有岗位。")
+	_state.assignments.erase(talent_id)
+	_record("撤回岗位：%s。" % talent_id)
+	return _reply(true, "已撤回。")
+
+func _talents_view() -> Dictionary:
+	var result: Dictionary = {}
+	for talent_id in _state.talents:
+		var record: Dictionary = _state.talents[talent_id]
+		result[talent_id] = {"id": talent_id, "name": record.get("name", talent_id),
+			"age": int(record.get("age", 0)), "personality": record.get("personality", "standard"),
+			"assignment": str(_state.assignments.get(talent_id, "")),
+			"dead": bool(record.get("dead", false)), "source": str(record.get("source", "")),
+			"ability": str(record.get("ability", "")), "cooldown": int(record.get("cooldown", 0))}
+	return result
+
+func _content_skills_view() -> Dictionary:
+	var result: Dictionary = {}
+	for tree_id in _state.content_skills:
+		result[tree_id] = (_state.content_skills[tree_id] as Array).duplicate()
+	return result
+
+func _valid_content(s: Dictionary) -> bool:
+	if not s.get("content_mode") is bool or not s.get("buildings") is Array:
+		return false
+	for building_id in s.buildings:
+		if not building_id is String:
+			return false
+	if not s.get("talents") is Dictionary or not s.get("assignments") is Dictionary:
+		return false
+	if not _integer(s.get("trade_used_this_month"), 0, 9999):
+		return false
+	if not s.get("content_skills") is Dictionary or not s.get("content_points") is Dictionary:
+		return false
+	if not s.get("receipts") is Array or (s.receipts as Array).size() > 512:
+		return false
+	for fact in (s.receipts as Array):
+		if not fact is String:
+			return false
+	if not s.get("policies") is Dictionary:
+		return false
+	for key in ["trade", "recruitment"]:
+		if not (s.policies.get(key) in ["open", "standard", "conservative"]):
+			return false
+	for tree_id in s.content_skills:
+		if not s.content_skills[tree_id] is Array:
+			return false
+		for node_id in s.content_skills[tree_id]:
+			if not node_id is String:
+				return false
+	return true
 
 func _apply_growth(elapsed_ms: int) -> void:
 	if elapsed_ms <= 0:
@@ -419,7 +810,7 @@ func _advance_manual() -> void:
 func _settle_month() -> void:
 	var home: int = _home()
 	var batch_food: int = _batch_food()
-	var demand: int = int(_state.population)
+	var demand: int = _cook_demand(int(_state.population))
 	var wood_gain: int = _skills.wood_production(home, B.WOOD_PER_PERSON)
 
 	var available: int = int(_state.food)
@@ -433,7 +824,7 @@ func _settle_month() -> void:
 	if shortfall > 0:
 		var loss: int = rations.starvation_losses
 		var away_loss: int = maxi(0, loss - _home())
-		_state.population -= loss
+		_remove_people(loss)
 		_state.deaths.starvation += loss
 		if not _state.expedition.is_empty():
 			_state.expedition.troops -= away_loss
@@ -443,6 +834,9 @@ func _settle_month() -> void:
 
 	_state.months += 1
 	_farm.begin_month(int(_state.months))
+	_talent_month()
+	_age_step()
+	_state.trade_used_this_month = 0
 	_clock.month_elapsed_ms = 0
 	_clock.growth_remainder = 0
 	if _state.population > 0:
@@ -537,6 +931,8 @@ func _valid_base(s: Dictionary, skills) -> bool:
 		for key in ["food", "wood", "ore"]:
 			if not _integer(e.loot.get(key)):
 				return false
+	if not _valid_content(s):
+		return false
 	return true
 
 func _normalize(value: Variant) -> Variant:
@@ -583,6 +979,7 @@ func import_snapshot(value: Variant) -> bool:
 	if not _valid_base(base, temp_skills):
 		return false
 	_state = _normalize(base)
+	_ensure_cohorts()
 	_skills = temp_skills
 	_farm = temp_farm
 	_clock = {"month_elapsed_ms": int(clock_value.month_elapsed_ms), "growth_remainder": int(clock_value.growth_remainder)}
@@ -620,3 +1017,5 @@ func import_v3(old: Variant) -> bool:
 	_auto_running = false
 	_blocked = {}
 	return true
+
+

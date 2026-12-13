@@ -147,8 +147,8 @@ func _test_rules() -> void:
 	# 人才：招募与委任（死亡者不能委任）
 	var recruit: Dictionary = rules.plan(context, {"kind": "recruit_talent", "candidate_id": "steward"})
 	check(recruit.ok and recruit.facts.has("talent_recruited:steward"), "农务官可招募")
-	var not_impl: Dictionary = rules.plan(context, {"kind": "recruit_talent", "candidate_id": "cook"})
-	check(not not_impl.ok and not_impl.problem_code == "E_NOT_IMPLEMENTED", "未实现职业不可招募")
+	var unknown: Dictionary = rules.plan(context, {"kind": "recruit_talent", "candidate_id": "no_such_talent"})
+	check(not unknown.ok and unknown.problem_code == "E_UNKNOWN_REF", "未知职业不可招募")
 	var assign_ctx := _context()
 	assign_ctx.talents = {"steward": {"dead": false, "garrison": 0}}
 	var assign: Dictionary = rules.plan(assign_ctx, {"kind": "assign_talent", "talent_id": "steward", "assignment_id": "farm_steward"})
