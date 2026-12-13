@@ -1,0 +1,47 @@
+{
+  "task_id": "T1",
+  "task_title": "街景操作与玩法界面（2.1 返工）",
+  "task_revision": "2.1-rework",
+  "stage_points": 18,
+  "base_commit": "24327f595df487140ecba5170ba9d5547a9bae57",
+  "base_note": "integration/playtest-2.1 当前 HEAD；GitHub API 快照（无 .git 历史），本地 game-task1-21。",
+  "source_commit": "见 game-task1-21 最新提交",
+  "completed_packages": [
+    {"id": "T1-05", "points": 6, "evidence": "test_research_tree 17 项；五树 24 节点"},
+    {"id": "T1-06", "points": 6, "evidence": "test_start_screen 12 项；新局/继续/旧档/预览"},
+    {"id": "T1-07", "points": 6, "evidence": "test_talent_book 10 项；六系展示 + 禁用原因（fixture）", "partial": true},
+    {"id": "T1-19", "points": 6, "evidence": "test_layout 15 + test_readability 6；720/960", "partial": true},
+    {"id": "T1-20", "points": 6, "evidence": "test_readability 6；字号 1.0/1.25/0.9", "partial": true}
+  ],
+  "blocked_packages": [
+    {"id": "T1-02", "reason": "等 T3-02 商栈规则"},
+    {"id": "T1-03", "reason": "等 T3-03 前哨规则"},
+    {"id": "T1-04", "reason": "等 T3-01/16 路线数据"},
+    {"id": "T1-08", "reason": "等 T2-07/08 招募与岗位"},
+    {"id": "T1-09", "reason": "等 T2-09 年龄"},
+    {"id": "T1-10", "reason": "等 T2-09/10 人口"},
+    {"id": "T1-11", "reason": "等 T2-12 事件运行器"},
+    {"id": "T1-12", "reason": "等 T2-12"},
+    {"id": "T1-13", "reason": "等 T2-13 威胁时钟"},
+    {"id": "T1-14", "reason": "等 T2-14 袭击结算"},
+    {"id": "T1-15", "reason": "等 T2/T3 城防建筑"},
+    {"id": "T1-16", "reason": "等 T2-16 继承核算"},
+    {"id": "T1-17", "reason": "等 T2-17 跨代提交"},
+    {"id": "T1-18", "reason": "等 T2/T4 结构化事实"},
+    {"id": "T1-21", "reason": "需要功能完整包"},
+    {"id": "T1-22", "reason": "需要真人观察"},
+    {"id": "T1-23", "reason": "需要完整包"},
+    {"id": "T1-24", "reason": "需要完整包与视频"}
+  ],
+  "tests": [
+    {"id": "task1-21-suite", "command": "godot --headless --path apps/desktop --script res://tests/...", "result": "passed", "detail": "12 套件 247 项 / 0 失败"}
+  ],
+  "known_gaps": [
+    "T1-02/03/04 等 T3；T1-08~T1-18 等 T2；T1-21~T1-24 等完整包/真人",
+    "人才簿与窄屏为 fixture/部分实现，T2/T3 合入后需复跑",
+    "首屏的「继续」导航到主场景后由主界面读取按钮完成载入，自动载入钩子未接"
+  ],
+  "ready_for_integration": true,
+  "integration_mode": "file_overlay",
+  "integration_mode_note": "覆盖 ui/main.gd、ui/start.*、tests/task1/*；主场景未改。"
+}
