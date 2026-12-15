@@ -18,6 +18,21 @@ func write_json(path: String, value: Variant) -> void:
 	file.close()
 
 func settle(game) -> void:
+	for active in game.view().events.active:
+		if bool(active.major):
+			var eid := str(active.id)
+			var choice := "emergency"
+			if eid.begins_with("threat_"):
+				var now: Dictionary = game.snapshot()
+				if int(now.food) >= 9 and int(now.wood) >= 6:
+					choice = "pay"
+				elif int(now.food) >= 6 and int(now.wood) >= 4:
+					choice = "clear"
+			else:
+				var ev: Dictionary = game._events.by_id(eid)
+				if not ev.is_empty() and not (ev.get("choices", []) as Array).is_empty():
+					choice = str(ev.choices[0])
+			game.act("resolve_event", {"event_id": eid, "choice_id": choice})
 	var pending: Dictionary = game.snapshot().pending
 	if not pending.is_empty():
 		game.act("reject_refugees", {"event_id": pending.id})
@@ -94,6 +109,21 @@ func _initialize() -> void:
 	field.food = 1000
 	check(farming.import_snapshot(field), "buffer fixture")
 	for month in range(4):
+		for active in farming.view().events.active:
+			if bool(active.major):
+				var eid := str(active.id)
+				var choice := "emergency"
+				if eid.begins_with("threat_"):
+					var now: Dictionary = farming.snapshot()
+					if int(now.food) >= 9 and int(now.wood) >= 6:
+						choice = "pay"
+					elif int(now.food) >= 6 and int(now.wood) >= 4:
+						choice = "clear"
+				else:
+					var ev: Dictionary = farming._events.by_id(eid)
+					if not ev.is_empty() and not (ev.get("choices", []) as Array).is_empty():
+						choice = str(ev.choices[0])
+				farming.act("resolve_event", {"event_id": eid, "choice_id": choice})
 		var p: Dictionary = farming.snapshot().pending
 		if not p.is_empty(): farming.act("reject_refugees", {"event_id": p.id})
 		farming.act("advance_month")

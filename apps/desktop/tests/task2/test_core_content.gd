@@ -89,6 +89,21 @@ func _initialize() -> void:
 	var pend: Dictionary = loaded.snapshot().pending
 	if not pend.is_empty():
 		loaded.act("reject_refugees", {"event_id": pend.id})
+	for active in loaded.view().events.active:
+		if bool(active.major):
+			var eid := str(active.id)
+			var choice := "emergency"
+			if eid.begins_with("threat_"):
+				var now: Dictionary = loaded.snapshot()
+				if int(now.food) >= 9 and int(now.wood) >= 6:
+					choice = "pay"
+				elif int(now.food) >= 6 and int(now.wood) >= 4:
+					choice = "clear"
+			else:
+				var ev: Dictionary = loaded._events.by_id(eid)
+				if not ev.is_empty() and not (ev.get("choices", []) as Array).is_empty():
+					choice = str(ev.choices[0])
+			loaded.act("resolve_event", {"event_id": eid, "choice_id": choice})
 	loaded.act("advance_month")
 	var next_month: Dictionary = loaded.act("trade_resources", {"offer_id": "food", "quantity": 5})
 	check(next_month.ok, "跨月后同额交易可再做")

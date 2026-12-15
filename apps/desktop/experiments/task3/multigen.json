@@ -1,49 +1,49 @@
 {
-  "fingerprint": "6fdd81d00fe3549662c5d082fa3e3f22ac1bff6ce7577b2f4a1e2a3e5c599430",
+  "fingerprint": "a62f8a798dc540e5daef029f4b067d0407b533c7aff2e622e7986353ecd2f748",
   "gen1": {
     "checkpoint": {
       "final": {
         "deaths": {
-          "battle": 0,
-          "starvation": 243
+          "battle": 104,
+          "starvation": 185
         },
-        "food": 508,
+        "food": 1601,
         "months": 240,
         "ore": 0,
-        "population": 242,
+        "population": 196,
         "progress": {
           "mine": 0,
           "ruins": 0
         },
-        "wood": 349
+        "wood": 487
       },
       "m12": {
         "agriculture": 3,
-        "food": 48,
+        "food": 44,
         "forge": 0,
-        "population": 14,
-        "wood": 57
+        "population": 18,
+        "wood": 50
       },
       "m120": {
-        "agriculture": 22,
-        "food": 240,
+        "agriculture": 21,
+        "food": 612,
         "forge": 0,
-        "population": 118,
-        "wood": 388
+        "population": 95,
+        "wood": 354
       },
       "m24": {
         "agriculture": 5,
-        "food": 131,
+        "food": 106,
         "forge": 0,
         "population": 30,
-        "wood": 51
+        "wood": 50
       },
       "m36": {
         "agriculture": 7,
-        "food": 74,
+        "food": 103,
         "forge": 0,
-        "population": 54,
-        "wood": 95
+        "population": 46,
+        "wood": 70
       },
       "m6": {
         "agriculture": 2,
@@ -59,46 +59,46 @@
     "checkpoint": {
       "final": {
         "deaths": {
-          "battle": 0,
-          "starvation": 243
+          "battle": 104,
+          "starvation": 185
         },
-        "food": 508,
+        "food": 1601,
         "months": 240,
         "ore": 0,
-        "population": 242,
+        "population": 196,
         "progress": {
           "mine": 0,
           "ruins": 0
         },
-        "wood": 349
+        "wood": 487
       },
       "m12": {
         "agriculture": 3,
-        "food": 48,
+        "food": 44,
         "forge": 0,
-        "population": 14,
-        "wood": 57
+        "population": 18,
+        "wood": 50
       },
       "m120": {
-        "agriculture": 22,
-        "food": 240,
+        "agriculture": 21,
+        "food": 612,
         "forge": 0,
-        "population": 118,
-        "wood": 388
+        "population": 95,
+        "wood": 354
       },
       "m24": {
         "agriculture": 5,
-        "food": 131,
+        "food": 106,
         "forge": 0,
         "population": 30,
-        "wood": 51
+        "wood": 50
       },
       "m36": {
         "agriculture": 7,
-        "food": 74,
+        "food": 103,
         "forge": 0,
-        "population": 54,
-        "wood": 95
+        "population": 46,
+        "wood": 70
       },
       "m6": {
         "agriculture": 2,
@@ -115,7 +115,7 @@
       "wood": 20
     }
   },
-  "generated": "2026-12-13T18:57:53",
+  "generated": "2026-12-15T09:11:47",
   "legacy": {
     "food": 30,
     "ore": 0,

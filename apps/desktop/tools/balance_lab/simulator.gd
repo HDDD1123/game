@@ -54,6 +54,21 @@ func run(route: String, harvest_mode: String, months: int = 120, seed_id: String
 				rows.append({"month": months_run, "error": "event_resolve_failed:" + String(pending.get("id", ""))})
 				break
 			continue
+		# 处理重大事件（暂停时间），否则月份无法推进
+		var view: Dictionary = game.view()
+		for active in view.get("events", {}).get("active", []):
+			if not bool(active.get("major", false)):
+				continue
+			var event_id := str(active.get("id", ""))
+			var choice := "emergency"
+			if not event_id.begins_with("threat_"):
+				for catalog_event in game._event_catalog():
+					if str(catalog_event.get("id", "")) == event_id:
+						var choices: Array = catalog_event.get("choices", [])
+						if not choices.is_empty():
+							choice = str(choices[0])
+						break
+			game.act("resolve_event", {"event_id": event_id, "choice_id": choice})
 		_harvest(game, snapshot, harvest_mode)
 		_spend(game, snapshot, route)
 		var advanced: Dictionary = game.act("advance_month")

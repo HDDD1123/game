@@ -143,9 +143,13 @@ func _plan_trade(context: Dictionary, action: Dictionary) -> Dictionary:
 		return _fail("未知交易项: %s" % offer, "E_UNKNOWN_REF")
 	var used := int(context.get("trade_used_this_month", 0))
 	var limit := int(config.get("monthly_units", 0))
+	var fee_percent := float(config.get("fee_percent", 0))
+	if _buildings(context).has("market"):
+		limit += 4
+		fee_percent = maxf(0.0, fee_percent - 8.0)
 	if used + int(quantity) > limit:
 		return _fail("本月交易额度不足（已用 %d/%d）。" % [used, limit], "E_TRADE_LIMIT")
-	var fee := float(config.get("fee_percent", 0)) / 100.0
+	var fee := fee_percent / 100.0
 	var costs := {}
 	var gains := {}
 	if buy.has(offer):

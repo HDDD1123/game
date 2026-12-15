@@ -119,8 +119,8 @@ func _test_rules() -> void:
 	var poor_plan: Dictionary = rules.plan(poor, {"kind": "construct_building", "building_id": "trading_post"})
 	check(not poor_plan.ok and poor_plan.problem_code == "E_INSUFFICIENT", "资源不足被拒绝")
 
-	var candidate: Dictionary = rules.plan(context, {"kind": "construct_building", "building_id": "granary"})
-	check(not candidate.ok and candidate.problem_code == "E_NOT_IMPLEMENTED", "候选建筑不可造")
+	var candidate: Dictionary = rules.plan(context, {"kind": "construct_building", "building_id": "no_such_building"})
+	check(not candidate.ok and candidate.problem_code == "E_UNKNOWN_REF", "未知建筑不可造")
 
 	var built := _context()
 	built.buildings = ["trading_post"]

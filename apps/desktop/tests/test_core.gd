@@ -50,6 +50,21 @@ func _initialize() -> void:
 	var ongoing = Kingdom.new()
 	var later: Array = []
 	for i in range(36):
+		for active in ongoing.view().events.active:
+			if bool(active.major):
+				var eid := str(active.id)
+				var major_choice := "emergency"
+				if eid.begins_with("threat_"):
+					var now: Dictionary = ongoing.snapshot()
+					if int(now.food) >= 9 and int(now.wood) >= 6:
+						major_choice = "pay"
+					elif int(now.food) >= 6 and int(now.wood) >= 4:
+						major_choice = "clear"
+				else:
+					var major_ev: Dictionary = ongoing._events.by_id(eid)
+					if not major_ev.is_empty() and not (major_ev.get("choices", []) as Array).is_empty():
+						major_choice = str(major_ev.choices[0])
+				ongoing.act("resolve_event", {"event_id": eid, "choice_id": major_choice})
 		ongoing.act("advance_month")
 		var pend: Dictionary = ongoing.snapshot().pending
 		if not pend.is_empty():

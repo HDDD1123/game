@@ -12,6 +12,14 @@ func check(value: bool, label: String) -> void:
 
 func _advance_clean(game, months: int) -> void:
 	for i in range(months):
+		var view: Dictionary = game.view()
+		for active in view.events.active:
+			if bool(active.major):
+				var ev: Dictionary = game._events.by_id(str(active.id))
+				var choice := "emergency"
+				if not ev.is_empty() and not (ev.get("choices", []) as Array).is_empty():
+					choice = str(ev.choices[0])
+				game.act("resolve_event", {"event_id": str(active.id), "choice_id": choice})
 		var pend: Dictionary = game.snapshot().pending
 		if not pend.is_empty():
 			game.act("reject_refugees", {"event_id": pend.id})

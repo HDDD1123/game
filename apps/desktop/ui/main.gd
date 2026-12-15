@@ -17,6 +17,13 @@ var guide = preload("res://ui/onboarding/onboarding_model.gd").new()
 var auto_button: Button
 var game = Kingdom.new()
 var saves = SaveStore.new()
+var _save_wired := false
+
+func _wire_save_store() -> void:
+	if _save_wired:
+		return
+	_save_wired = true
+	game.save_store = saves
 # 验证脚本可注入临时配置路径，不覆盖玩家的窗口偏好。
 var window_config_path := WINDOW_CONFIG
 var normal_size := NORMAL_DEFAULT
@@ -82,6 +89,7 @@ var selected_slot := ""
 var _catalog: Dictionary = {}
 
 func _ready() -> void:
+	_wire_save_store()
 	var palette := Theme.new()
 	palette.default_font_size = 15
 	palette.set_color("font_color", "Label", Color("263b31"))
@@ -224,6 +232,7 @@ func _build_street() -> void:
 	_button(actions, "研究", func(): _open_skills())
 	_button(actions, "人才", func(): _open_overlay("人才图鉴", _fill_talents))
 	_button(actions, "目标", func(): _open_overlay("目标与路线", _fill_journey))
+	_button(actions, "事件", func(): _open_overlay("事件与威胁", _fill_events))
 	_button(actions, "手记", func(): _open_overlay("宰相手记 · 向导", _fill_history))
 	_button(actions, "设置", func(): _open_overlay("设置", _fill_settings))
 	_button(actions, "保存", func(): _show_save_result(saves.save_game(game)))
@@ -584,6 +593,9 @@ func _refresh_street(s: Dictionary, v: Dictionary) -> void:
 	journey_label.text = "目标：" + str(v.get("journey", {}).get("goal", ""))
 	if not str(v.get("summary", "")).is_empty():
 		journey_label.text = "★ 阶段小结：" + str(v.summary) + " ｜ 打开「目标」继续经营或隐退"
+	var active_count: int = (v.get("events", {}).get("active", []) as Array).size()
+	if active_count > 0:
+		journey_label.text += " ｜ 待决事件 %d（点「事件」）" % active_count
 	for i in range(slot_buttons.size()):
 		var slot: Dictionary = slots[i]
 		var button: Button = slot_buttons[i]
@@ -863,6 +875,38 @@ func _fill_talents(parent: VBoxContainer) -> void:
 		recruit.disabled = true
 		recruit.tooltip_text = "等待核心接入（T2-07）" if implemented else "目录标未实现（T3）"
 		row.add_child(recruit)
+
+func _fill_events(parent: VBoxContainer) -> void:
+	var v: Dictionary = game.view()
+	var active: Array = v.get("events", {}).get("active", [])
+	var threats: Dictionary = v.get("threats", {})
+	parent.add_child(_hint("地下城：废墟 %d 月 / 矿井 %d 月；魔王等级 %d" % [
+		int(threats.get("ruins", {}).get("months", 0)), int(threats.get("mine", {}).get("months", 0)),
+		int(v.get("demon_level", 0))]))
+	if active.is_empty():
+		parent.add_child(_hint("当前没有待决事件。"))
+	for item in active:
+		var event_id := str(item.get("id", ""))
+		if event_id.begins_with("threat_"):
+			parent.add_child(_hint("袭击：%s（重大·暂停）" % ("林间废墟" if event_id == "threat_ruins" else "荒废矿井")))
+			for response in ["clear", "defend", "pay", "emergency"]:
+				_button(parent, _threat_label(response), Callable(self, "_event_choice").bind(event_id, str(response)))
+			continue
+		var ev: Dictionary = {}
+		for candidate in game._event_catalog():
+			if str(candidate.get("id", "")) == event_id:
+				ev = candidate
+				break
+		parent.add_child(_hint("事件：%s（%s）" % [str(ev.get("name", event_id)), "重大·暂停" if bool(item.get("major", false)) else "普通"]))
+		for choice in ev.get("choices", []):
+			_button(parent, "选择：" + str(choice), Callable(self, "_event_choice").bind(event_id, str(choice)))
+
+func _threat_label(response: String) -> String:
+	return {"clear": "清剿（6 粮 4 木）", "defend": "守城（需前哨驻军 2）", "pay": "付物资避损（9 粮 6 木）", "emergency": "紧急避险（封顶损失）"}.get(response, response)
+
+func _event_choice(event_id: String, choice: String) -> void:
+	game.act("resolve_event", {"event_id": event_id, "choice_id": choice})
+	_open_overlay("事件与威胁", _fill_events)
 
 func _fill_journey(parent: VBoxContainer) -> void:
 	var v: Dictionary = game.view()

@@ -6,12 +6,23 @@ const FarmBuffer = preload("res://core/farm_buffer.gd")
 const BuildingSkills = preload("res://core/building_skills.gd")
 const ContentRules = preload("res://core/content/content_rules.gd")
 const Journey = preload("res://core/journey.gd")
+const Generations = preload("res://core/generations.gd")
+const Events = preload("res://core/events.gd")
+const Threats = preload("res://core/threats.gd")
 
 var _state: Dictionary
 var _farm = FarmBuffer.new()
 var _skills = BuildingSkills.new()
 var _rules = ContentRules.new()
 var _journey = Journey.new()
+var _generations = Generations.new()
+var _events = Events.new()
+var _threats = Threats.new()
+var _catalog_events: Array = []
+var _cleared_this_month := {}
+var save_store = null
+var save_path := ""
+static var _id_seq := 0
 const MONTH_MS := 150000
 var _clock := {"month_elapsed_ms": 0, "growth_remainder": 0}
 var _auto_running := false
@@ -32,11 +43,17 @@ func _reset() -> void:
 		"equipment_bonus": 0, "scout_warning": false,
 		"cohorts": {"children": [], "adults": [240, 300, 360, 420, 480, 540, 600, 714], "elders": [800, 850]},
 		"outpost_garrison": 0, "summary": "", "summary_done": false,
-		"generation": 1, "legacy_receipt": "", "legacy_preview": {}})
+		"generation": 1, "legacy_receipt": "", "legacy_preview": {},
+		"events_active": [], "event_meta": {},
+		"threats": {"ruins": {"months": 0, "cooldown": 0, "warning": false}, "mine": {"months": 0, "cooldown": 0, "warning": false}},
+		"demon_level": 0})
 	_farm = FarmBuffer.new()
+	_cleared_this_month = {}
 	_farm.begin_month(int(_state.months))
 	_skills = BuildingSkills.new()
 	_journey = Journey.new()
+	_id_seq += 1
+	_state["game_id"] = "g-%d-%d" % [int(Time.get_unix_time_from_system()), _id_seq]
 	_clock = {"month_elapsed_ms": 0, "growth_remainder": 0}
 	_auto_running = false
 	_blocked = {}
@@ -131,7 +148,10 @@ func view() -> Dictionary:
 		"buildings": _state.buildings.duplicate(),
 		"talents": _talents_view(),
 		"policies": _state.policies.duplicate(true),
-		"events": {"pending": _state.pending.duplicate(), "done": _state.receipts.duplicate()},
+		"events": {"pending": _state.pending.duplicate(), "active": _state.events_active.duplicate(true),
+			"meta": _state.event_meta.duplicate(true), "done": _state.receipts.duplicate()},
+		"threats": _state.threats.duplicate(true),
+		"demon_level": int(_state.demon_level),
 		"content_skills": _content_skills_view(),
 		"history": _state.records.duplicate(),
 		"journey": _journey.view(),
@@ -139,6 +159,7 @@ func view() -> Dictionary:
 		"outpost_garrison": int(_state.outpost_garrison),
 		"legacy_preview": _state.legacy_preview.duplicate(),
 		"generation": int(_state.generation),
+		"game_id": _state.game_id,
 		"legacy_receipt": _state.legacy_receipt}
 
 func _ration_projection(population: int, food: int) -> Dictionary:
@@ -172,6 +193,10 @@ func refugee_preview() -> Dictionary:
 
 func expedition_quote(troops: int) -> Dictionary:
 	var attack: int = _skills.expedition_attack(2 + int(_state.forge)) + int(_state.get("equipment_bonus", 0))
+	if _state.buildings.has("watchtower"):
+		attack += 1
+	if _state.buildings.has("barracks"):
+		attack += 1
 	return {"food": maxi(0, troops), "wood": _skills.expedition_wood_cost(maxi(0, troops)),
 		"attack_per_troop": attack, "power": maxi(0, troops) * attack}
 
@@ -287,6 +312,8 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "当前时间已暂停。")
 			if not _state.pending.is_empty():
 				return _reply(false, "先处理来访事件，时间暂不推进。")
+			if _major_event_active():
+				return _reply(false, "先处理重大事件，时间暂不推进。")
 			if _auto_running:
 				return _reply(false, "自动时间运行中，请先暂停再手动推进。")
 			_advance_manual()
@@ -389,8 +416,25 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "请先生成遗产预览。")
 			if not str(_state.legacy_receipt).is_empty():
 				return _reply(false, "本局已交接，收据：%s。" % _state.legacy_receipt)
-			var receipt := "legacy-%d-%d" % [int(_state.generation), int(_state.months)]
+			var parent_id := str(_state.game_id)
+			var existing: Dictionary = _generations.find_parent(parent_id)
+			if not existing.is_empty():
+				# 旧父档重复确认：优先回到已玩子局的当前存档，其次回到子局初始状态；都不重复发资源。
+				var child_id := str(existing.get("child_id", ""))
+				if save_store != null and not child_id.is_empty():
+					var probe = get_script().new()
+					probe._generations.path = _generations.path
+					var loaded_result: Dictionary = save_store.load_game(probe, save_path)
+					if bool(loaded_result.get("ok", false)) and str(probe.view().game_id) == child_id:
+						if import_snapshot(probe.snapshot()):
+							return _reply(true, "已回到对应子局（继续当前进度，收据 %s）。" % str(existing.get("receipt", "")))
+				var child_initial: Dictionary = existing.get("child_initial", {})
+				if not child_initial.is_empty() and import_snapshot(child_initial):
+					return _reply(true, "已回到对应子局初始状态（收据 %s）。" % str(existing.get("receipt", "")))
+				return _reply(false, "子局记录损坏，无法恢复。")
+			var receipt := "rcpt-%s-%d" % [parent_id, int(_state.months)]
 			var preview: Dictionary = _state.legacy_preview.duplicate()
+			var parent_snapshot := snapshot()
 			_reset()
 			_state.content_mode = true
 			_state.food = int(preview.food)
@@ -398,11 +442,35 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			_state.ore = int(preview.ore)
 			_state.generation = int(preview.get("next_generation", 2))
 			_state.legacy_receipt = receipt
+			_state.game_id = "c-%s-%d" % [parent_id.trim_prefix("g-"), int(_state.generation)]
 			_record("第二代开始，继承粮%d、木%d、矿%d。" % [int(_state.food), int(_state.wood), int(_state.ore)])
+			var child_initial := snapshot()
+			var written: Dictionary = _generations.record_child(parent_id, str(_state.game_id), receipt, child_initial)
+			if not bool(written.ok):
+				import_snapshot(parent_snapshot)
+				return _reply(false, "世代档写入失败，已回滚到父局。")
 			return _reply(true, "已进入第二代（收据 %s）。" % receipt)
 		"continue_after_summary":
 			_state.summary = ""
 			return _reply(true, "继续经营本代。")
+		"resolve_event":
+			var event_id := str(args.get("event_id", ""))
+			var choice_id := str(args.get("choice_id", ""))
+			var found := {}
+			for active in _state.events_active:
+				if str(active.get("id", "")) == event_id:
+					found = active
+					break
+			if found.is_empty():
+				return _reply(false, "该事件不在待决队列。")
+			if event_id.begins_with("threat_"):
+				return _resolve_threat(found, choice_id)
+			var event: Dictionary = _events.by_id(event_id)
+			if not (event.get("choices", []) as Array).has(choice_id):
+				return _reply(false, "无效选择。")
+			_apply_event_choice(event_id, choice_id)
+			_state.events_active.erase(found)
+			return _reply(true, "事件已处理。")
 		_:
 			return _reply(false, "未知操作。")
 	return _reply(true)
@@ -456,6 +524,7 @@ func _settle_battle() -> void:
 		return
 	for key in ["food", "wood", "ore"]:
 		e.loot[key] += room.loot[key]
+	_cleared_this_month[e.site] = true
 	e.room += 1
 	_state.progress[e.site] = maxi(int(_state.progress[e.site]), int(e.room))
 	_achievement("first-victory")
@@ -483,7 +552,7 @@ func _clock_view() -> Dictionary:
 		"pause_reasons": reasons, "month_elapsed_ms": elapsed, "month_duration_ms": duration,
 		"remaining_ms": maxi(0, duration - elapsed),
 		"month_progress": clampf(float(elapsed) / float(duration), 0.0, 1.0),
-		"can_step": (not _auto_running) and (not _state.ended) and _state.pending.is_empty() and _blocked.is_empty()}
+		"can_step": (not _auto_running) and (not _state.ended) and _state.pending.is_empty() and _blocked.is_empty() and not _major_event_active()}
 
 func set_auto_running(enabled: bool) -> Dictionary:
 	_auto_running = enabled
@@ -514,7 +583,7 @@ func _plan_context() -> Dictionary:
 		points[tree_id] = int(_state.content_points.get(tree_id, 0))
 		unlocked[tree_id] = (_state.content_skills.get(tree_id, []) as Array).duplicate()
 	return {"resources": {"food": int(_state.food), "wood": int(_state.wood), "ore": int(_state.ore)},
-		"buildings": _state.buildings.duplicate(), "month": int(_state.months),
+		"buildings": _state.buildings.duplicate() + ["farm"], "month": int(_state.months),
 		"progress": _state.progress.duplicate(), "talents": _state.talents.duplicate(true),
 		"assignments": _state.assignments.duplicate(true), "points": points,
 		"unlocked_skills": unlocked, "pending": _state.pending.duplicate(),
@@ -840,6 +909,8 @@ func _apply_growth(elapsed_ms: int) -> void:
 		_clock.growth_remainder = 0
 		return
 	var work: int = _skills.natural_growth_points(FarmBuffer.FULL_BATCH)
+	if _state.buildings.has("watermill"):
+		work = int(round(float(work) * 1.08))
 	var total: int = elapsed_ms * work + int(_clock.growth_remainder)
 	var points: int = total / MONTH_MS
 	_clock.growth_remainder = total % MONTH_MS
@@ -851,7 +922,7 @@ func tick(elapsed_ms: int) -> Dictionary:
 		return {"ok": false, "changed": false, "months_advanced": 0, "message": "tick 只接受 0—1000 毫秒。"}
 	if elapsed_ms == 0:
 		return {"ok": true, "changed": false, "months_advanced": 0, "message": ""}
-	if _state.ended or not _state.pending.is_empty() or not _auto_running or not _blocked.is_empty():
+	if _state.ended or not _state.pending.is_empty() or not _auto_running or not _blocked.is_empty() or _major_event_active():
 		return {"ok": true, "changed": false, "months_advanced": 0, "message": "时间未推进（暂停、阻塞或自动关闭）。"}
 	var remaining: int = elapsed_ms
 	var months: int = 0
@@ -881,6 +952,7 @@ func _settle_month() -> void:
 	var year_index: int = int(_state.months) / 12
 	var starvation_before: int = int(_state.deaths.get("starvation", 0))
 	_journey.set_counter("year", year_index)
+	_cleared_this_month = {}
 	var home: int = _home()
 	var batch_food: int = _batch_food()
 	var demand: int = _cook_demand(int(_state.population))
@@ -951,6 +1023,7 @@ func _settle_month() -> void:
 			_state.summary = summary
 			_state.summary_done = true
 			_record("阶段小结：%s。" % summary)
+	_events_step()
 
 func _integer(value: Variant, low: int = 0, high: int = 100000000) -> bool:
 	if not (value is int or value is float):
@@ -964,6 +1037,95 @@ func _string_list(value: Variant, limit: int) -> bool:
 		if not item is String or item.length() > 2000:
 			return false
 	return true
+
+func _event_catalog() -> Array:
+	if _catalog_events.is_empty():
+		var file := FileAccess.open("res://data/content/catalog.json", FileAccess.READ)
+		if file != null:
+			var parsed = JSON.parse_string(file.get_as_text())
+			if parsed is Dictionary:
+				_catalog_events = parsed.get("events", [])
+	_events.events = _catalog_events
+	return _catalog_events
+
+func _major_event_active() -> bool:
+	for active in _state.get("events_active", []):
+		if bool(active.get("major", false)):
+			return true
+	return false
+
+func _apply_event_choice(event_id: String, choice_id: String) -> Dictionary:
+	var event: Dictionary = _events.by_id(event_id)
+	var choices: Array = event.get("choices", [])
+	var index := choices.find(choice_id)
+	var facts: Array = event.get("facts", [])
+	if index >= 0 and index < facts.size():
+		_journey.record(str(facts[index]))
+	var meta: Dictionary = _state.event_meta.get(event_id, {"count": 0, "cooldown_until": 0})
+	meta["count"] = int(meta.get("count", 0)) + 1
+	meta["cooldown_until"] = int(_state.months) + int(event.get("cooldown_months", 0))
+	meta["last_month"] = int(_state.months)
+	_state.event_meta[event_id] = meta
+	_state.receipts.append("event_resolved:%s:%s@%d" % [event_id, choice_id, int(_state.months)])
+	_record("事件「%s」选择：%s。" % [str(event.get("name", event_id)), choice_id])
+	return event
+
+func _events_step() -> void:
+	_event_catalog()
+	var remaining: Array = []
+	for active in _state.events_active:
+		if int(active.get("deadline_month", 0)) <= int(_state.months):
+			var event: Dictionary = _events.by_id(str(active.get("id", "")))
+			_apply_event_choice(str(active.get("id", "")), str(event.get("default_choice", "")))
+		else:
+			remaining.append(active)
+	_state.events_active = remaining
+	var drawn: Dictionary = _events.draw(_state)
+	if not drawn.is_empty():
+		_state.events_active.append({"id": str(drawn.id), "month": int(_state.months),
+			"deadline_month": int(_state.months) + maxi(1, int(drawn.get("deadline_months", 1))),
+			"major": _events.is_major(drawn)})
+		_record("新事件：%s（%s）。" % [str(drawn.get("name", drawn.id)), "重大" if _events.is_major(drawn) else "普通"])
+	var step_result: Dictionary = _threats.step(_state, _cleared_this_month)
+	for site in step_result.warning:
+		_journey.record("threat_warning_" + str(site))
+		_record("%s 预警：尽快清剿或准备防守。" % ("林间废墟" if site == "ruins" else "荒废矿井"))
+	for site in step_result.attack:
+		_state.events_active.append({"id": "threat_" + str(site), "site": str(site), "month": int(_state.months),
+			"deadline_month": int(_state.months) + 1, "major": true})
+		_record("%s 袭击！请立刻清剿、守城或支付物资。" % ("林间废墟" if site == "ruins" else "荒废矿井"))
+
+func _resolve_threat(active: Dictionary, choice_id: String) -> Dictionary:
+	var site := str(active.get("site", ""))
+	if not ["clear", "defend", "pay", "emergency"].has(choice_id):
+		return _reply(false, "无效威胁响应。")
+	if choice_id == "clear":
+		if int(_state.food) < 6 or int(_state.wood) < 4:
+			return _reply(false, "清剿需要 6 粮 4 木。")
+		_state.food -= 6
+		_state.wood -= 4
+		_state.demon_level = maxi(0, int(_state.demon_level) - 1)
+	elif choice_id == "defend":
+		if not _state.buildings.has("outpost_camp") or int(_state.outpost_garrison) < 2:
+			return _reply(false, "守城需要前哨与至少 2 名驻军。")
+		_state.demon_level = maxi(0, int(_state.demon_level) - 1)
+	elif choice_id == "pay":
+		if int(_state.food) < 9 or int(_state.wood) < 6:
+			return _reply(false, "避损需要 9 粮 6 木。")
+		_state.food -= 9
+		_state.wood -= 6
+	else:
+		var loss := mini(4, int(_state.population))
+		if loss > 0:
+			_remove_people(loss)
+			_state.deaths["battle"] = int(_state.deaths.get("battle", 0)) + loss
+		_state.demon_level = mini(3, int(_state.demon_level) + 1)
+		_record("紧急避险：损失 %d 人。" % loss)
+	_threats.reset_site(_state, site)
+	_state.events_active.erase(active)
+	_state.receipts.append("threat_resolved:%s:%s@%d" % [site, choice_id, int(_state.months)])
+	_record("威胁「%s」响应：%s。" % [site, choice_id])
+	return _reply(true, "威胁已处理。")
 
 func preview_inheritance() -> Dictionary:
 	var food := mini(30, int(floor(int(_state.food) * 0.1)))
@@ -1038,6 +1200,12 @@ func _valid_base(s: Dictionary, skills) -> bool:
 	if not _integer(s.get("outpost_garrison"), 0, 999) or not s.get("legacy_preview") is Dictionary:
 		return false
 	if not _integer(s.get("generation"), 1, 999) or not s.get("legacy_receipt") is String:
+		return false
+	if not s.get("game_id") is String or str(s.get("game_id")).is_empty():
+		return false
+	if not s.get("events_active") is Array or not s.get("event_meta") is Dictionary:
+		return false
+	if not s.get("threats") is Dictionary or not _integer(s.get("demon_level"), 0, 3):
 		return false
 	if not _valid_content(s):
 		return false

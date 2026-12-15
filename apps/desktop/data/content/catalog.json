@@ -112,7 +112,7 @@
       "id": "granary",
       "name": "谷仓",
       "slot": "candidate_a",
-      "implemented": false,
+      "implemented": true,
       "preview_only": false,
       "wired_to_kingdom": false,
       "unlock": {
@@ -144,7 +144,7 @@
       "id": "market",
       "name": "集市",
       "slot": "candidate_b",
-      "implemented": false,
+      "implemented": true,
       "preview_only": false,
       "wired_to_kingdom": false,
       "unlock": {
@@ -178,7 +178,7 @@
       "id": "watchtower",
       "name": "瞭望塔",
       "slot": "candidate_c",
-      "implemented": false,
+      "implemented": true,
       "preview_only": false,
       "wired_to_kingdom": false,
       "unlock": {
@@ -211,7 +211,7 @@
       "id": "watermill",
       "name": "水车",
       "slot": "candidate_d",
-      "implemented": false,
+      "implemented": true,
       "preview_only": false,
       "wired_to_kingdom": false,
       "unlock": {
@@ -242,7 +242,7 @@
       "id": "barracks",
       "name": "军营",
       "slot": "candidate_e",
-      "implemented": false,
+      "implemented": true,
       "preview_only": true,
       "wired_to_kingdom": false,
       "unlock": {
@@ -275,7 +275,7 @@
       "id": "infirmary",
       "name": "医馆",
       "slot": "candidate_f",
-      "implemented": false,
+      "implemented": true,
       "preview_only": true,
       "wired_to_kingdom": false,
       "unlock": {
