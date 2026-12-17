@@ -3,7 +3,7 @@ config_version=5
 [application]
 config/name="桌面王国 2.1 预览"
 config/version="2.1-preview"
-run/main_scene="res://ui/main.tscn"
+run/main_scene="res://ui/start.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 run/max_fps=30
 

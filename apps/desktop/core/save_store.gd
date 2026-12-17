@@ -14,7 +14,12 @@ var ancient_path := PATH_V3
 func save_game(game: RefCounted, path: String = "") -> Dictionary:
 	if path.is_empty():
 		path = primary_path
-	var raw: String = JSON.stringify({"version": VERSION, "state": game.snapshot()}, "\t")
+	var state: Dictionary = game.snapshot()
+	# 保存前验证可恢复性：不可恢复的状态不替换好档。
+	var probe = game.get_script().new()
+	if not probe.import_snapshot(state):
+		return {"ok": false, "message": "当前状态无法通过存档校验，未写入（原存档保持不变）。"}
+	var raw: String = JSON.stringify({"version": VERSION, "state": state}, "\t")
 	var temporary: String = path + ".tmp"
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
@@ -49,7 +54,22 @@ func load_game(game: RefCounted, path: String = "") -> Dictionary:
 		return _load_any(game, legacy_path)
 	if FileAccess.file_exists(ancient_path):
 		return _load_any(game, ancient_path)
+	# 旧项目名目录（项目改名前的存档）：只读发现，保留原件，不补算离线。
+	for legacy_dir_name in ["Kingdom Desktop Prototype"]:
+		var base_dir := _old_user_dir(legacy_dir_name)
+		if base_dir.is_empty():
+			continue
+		for file_name in ["kingdom-save-v5.json", "kingdom-save-v4.json", "kingdom-save-v3.json"]:
+			var legacy_file := base_dir.path_join(file_name)
+			if FileAccess.file_exists(legacy_file):
+				return _load_any(game, legacy_file)
 	return {"ok": false, "message": "没有可读取的存档，或文件无法打开。"}
+
+func _old_user_dir(old_name: String) -> String:
+	var parent := OS.get_user_data_dir().get_base_dir()
+	if parent.is_empty():
+		return ""
+	return parent.path_join(old_name)
 
 func _read_json(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)

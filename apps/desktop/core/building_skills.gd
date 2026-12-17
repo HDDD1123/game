@@ -100,17 +100,19 @@ func snapshot() -> Dictionary:
 func _integer(value: Variant, low: int, high: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value >= low and value <= high and float(value) == floor(float(value))
 
-func restore(value: Variant, earned_points: Dictionary) -> bool:
+func restore(value: Variant, earned_points: Dictionary, bonus_points: int = 0) -> bool:
 	if not value is Dictionary or value.get("version") != 1 or not value.get("unlocked") is Dictionary:
 		return false
 	if value.unlocked.size() != TREES.size():
 		return false
+	var total_extra := 0
 	for tree_id in TREES:
 		var nodes = value.unlocked.get(tree_id)
 		if not nodes is Array or nodes.size() > TREES[tree_id].nodes.size():
 			return false
-		if not _integer(earned_points.get(tree_id), 0, 100000000) or nodes.size() > earned_points[tree_id]:
+		if not _integer(earned_points.get(tree_id), 0, 100000000) or nodes.size() > int(earned_points[tree_id]) + bonus_points:
 			return false
+		total_extra += maxi(0, nodes.size() - int(earned_points[tree_id]))
 		var seen: Array = []
 		for node_id in nodes:
 			if not node_id is String or node_id in seen:
@@ -122,5 +124,7 @@ func restore(value: Variant, earned_points: Dictionary) -> bool:
 				if prerequisite not in nodes:
 					return false
 			seen.append(node_id)
+	if total_extra > bonus_points:
+		return false
 	_unlocked = value.unlocked.duplicate(true)
 	return true

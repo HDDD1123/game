@@ -54,7 +54,7 @@ func draw(state: Dictionary) -> Dictionary:
 	if pool.is_empty():
 		return {}
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("%s:%d" % [str(state.get("game_id", "")), int(state.get("months", 0))])
+	rng.seed = hash("%s:%d" % [str(state.get("event_seed", 0)), int(state.get("months", 0))])
 	var roll := rng.randi_range(1, total)
 	var acc := 0
 	for event in pool:

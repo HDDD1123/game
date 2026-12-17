@@ -162,6 +162,22 @@ func _plan_trade(context: Dictionary, action: Dictionary) -> Dictionary:
 		costs[offer] = int(quantity)
 		for resource in receive:
 			gains[resource] = int(floor(float(receive[resource]) * int(quantity) * (1.0 - fee)))
+	var total_gain := 0
+	for gain_key in gains:
+		total_gain += int(gains[gain_key])
+	if total_gain <= 0:
+		var min_q := 1
+		if not buy.has(offer):
+			var receive_cfg: Dictionary = sell[offer]
+			for q in range(1, maxi(2, limit - used + 1)):
+				var positive := false
+				for res_key in receive_cfg:
+					if int(floor(float(receive_cfg[res_key]) * q * (1.0 - fee))) > 0:
+						positive = true
+				if positive:
+					min_q = q
+					break
+		return _fail("交易净收益为零；卖出至少需要 %d 单位才换得正收益。" % min_q, "E_ZERO_GAIN")
 	var arbitrage := _arbitrage_round_trip(buy, sell, fee)
 	if not arbitrage.is_empty():
 		return _fail("交易配置存在无成本套利: %s" % arbitrage, "E_ARBITRAGE")

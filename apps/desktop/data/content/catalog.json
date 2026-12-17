@@ -112,7 +112,7 @@
       "id": "granary",
       "name": "谷仓",
       "slot": "candidate_a",
-      "implemented": true,
+      "implemented": false,
       "preview_only": false,
       "wired_to_kingdom": false,
       "unlock": {
@@ -275,7 +275,7 @@
       "id": "infirmary",
       "name": "医馆",
       "slot": "candidate_f",
-      "implemented": true,
+      "implemented": false,
       "preview_only": true,
       "wired_to_kingdom": false,
       "unlock": {

@@ -32,14 +32,14 @@ func _initialize() -> void:
 
 	check(g.act("construct_building", {"building_id": "trading_post"}).ok, "建成商栈")
 	var attack_before: int = int(g.expedition_quote(10).attack_per_troop)
-	check(g.act("construct_building", {"building_id": "granary"}).ok, "建成粮仓")
+	check(g.act("construct_building", {"building_id": "granary"}).ok == false, "粮仓未接效果，禁建")
 	check(g.act("construct_building", {"building_id": "watermill"}).ok, "建成水车")
 	check(g.act("construct_building", {"building_id": "market"}).ok, "建成集市")
 	check(g.act("construct_building", {"building_id": "watchtower"}).ok, "建成瞭望塔")
 	check(g.act("construct_building", {"building_id": "barracks"}).ok, "建成军营")
-	check(g.act("construct_building", {"building_id": "infirmary"}).ok, "建成医馆")
+	check(g.act("construct_building", {"building_id": "infirmary"}).ok == false, "医馆未接效果，禁建")
 	var built: Array = g.view().buildings
-	for id in ["trading_post", "granary", "watermill", "market", "watchtower", "barracks", "infirmary"]:
+	for id in ["trading_post", "watermill", "market", "watchtower", "barracks"]:
 		check(built.has(id), "视图含 " + id)
 
 	# 瞭望塔 + 军营：攻击 +2
@@ -55,7 +55,8 @@ func _initialize() -> void:
 	var loaded = Kingdom.new()
 	check(loaded.import_snapshot(snap2), "快照可往返")
 	var lb: Array = loaded.view().buildings
-	check(lb.has("granary") and lb.has("watermill") and lb.has("market") and lb.has("watchtower") and lb.has("barracks") and lb.has("infirmary"), "读档保留六栋建筑")
+	check(not lb.has("granary") and not lb.has("infirmary"), "禁建建筑未入档")
+	check(lb.has("watermill") and lb.has("market") and lb.has("watchtower") and lb.has("barracks"), "读档保留已建建筑")
 
 	print("T2-21 BUILDINGS: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

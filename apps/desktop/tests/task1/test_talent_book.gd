@@ -1,6 +1,5 @@
 extends SceneTree
-## T1-07（2.1）：六系人才簿展示年龄/性格/岗位/来源/能力/下一次生效条件；
-## 核心未接入时招募按钮禁用并给出可读原因（fixture 不写入存档）。
+## T1-07（2.1 回执修复）：六系人才簿真实招募/委任/撤职，不再使用样例。
 var checks: int = 0
 var failures: int = 0
 
@@ -10,39 +9,66 @@ func check(value: bool, label: String) -> void:
 		failures += 1
 		printerr("FAIL: " + label)
 
+func _find_button(scene, text_part: String) -> Button:
+	for node in scene.overlay_content.find_children("*", "Button", true, false):
+		if str(node.text).contains(text_part):
+			return node
+	return null
+
+func _find_label(scene, text_part: String) -> Label:
+	for node in scene.overlay_content.find_children("*", "Label", true, false):
+		if str(node.text).contains(text_part):
+			return node
+	return null
+
 func _initialize() -> void:
 	var scene = load("res://ui/main.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
 	await process_frame
+	scene.game.act("new_game", {"enable_content_preview": true})
+	var rich: Dictionary = scene.game.snapshot()
+	rich.food = 200
+	rich.wood = 100
+	rich.ore = 50
+	scene.game.import_snapshot(rich)
+	scene._refresh()
 
 	scene._open_overlay("人才", scene._fill_talents)
 	await process_frame
+	check(_find_label(scene, "尚未招募") != null, "未招募时显示尚未招募")
+	check(_find_button(scene, "招募") != null, "有招募按钮")
+	check(_find_button(scene, "等待核心接入") == null, "不再出现等待核心接入")
 
-	var rows: Array = []
-	for child in scene.overlay_content.get_children():
-		if child is HBoxContainer:
-			rows.append(child)
-	check(rows.size() == 6, "六系人才各一行")
+	# 六系均可招募
+	for tid in ["steward", "general", "cook", "smith", "scholar", "scout"]:
+		var recruit := _find_button(scene, "招募")
+		check(recruit != null, "有招募按钮 " + tid)
+		if recruit == null:
+			break
+		recruit.pressed.emit()
+		await process_frame
+		check(scene.game.view().talents.has(tid), "招募 " + tid)
+	check(_find_button(scene, "招募") == null, "六系招募后无剩余招募按钮")
 
-	var first_label: Label = rows[0].get_child(0)
-	check(first_label.text.contains("来源"), "显示来源")
-	check(first_label.text.contains("年龄"), "显示年龄")
-	check(first_label.text.contains("性格"), "显示性格")
-	check(first_label.text.contains("岗位"), "显示岗位")
-	check(first_label.text.contains("下一次生效"), "显示下一次生效")
+	# 委任：厨师 -> kitchen
+	var assign_button := _find_button(scene, "委任：kitchen")
+	check(assign_button != null, "厨师有委任按钮")
+	if assign_button != null:
+		assign_button.pressed.emit()
+		await process_frame
+	check(str(scene.game.view().talents.cook.get("assignment", "")) == "kitchen", "厨师委任生效")
+	# 撤职
+	var withdraw := _find_button(scene, "撤职")
+	check(withdraw != null, "有撤职按钮")
+	if withdraw != null:
+		withdraw.pressed.emit()
+		await process_frame
+	check(str(scene.game.view().talents.cook.get("assignment", "")) == "", "撤职生效")
 
-	var first_button: Button = rows[0].get_child(1)
-	check(first_button.disabled, "核心未接入时招募禁用")
-	check(first_button.tooltip_text.contains("等待核心接入"), "禁用原因可读")
-
-	# 目录标未实现的职业给不同原因
-	var cook_row: HBoxContainer = rows[2]
-	var cook_button: Button = cook_row.get_child(1)
-	check(cook_button.tooltip_text.contains("等待核心接入"), "六系统一给接入原因")
-
-	# fixture 不写入存档
-	check(scene.game.snapshot().get("talents", {}) == {}, "人才样例不写入存档")
+	# 招募失败会显示核心原因（重复招募）
+	var fail_result: Dictionary = scene.game.act("recruit_talent", {"candidate_id": "steward"})
+	check(fail_result.ok == false and not str(fail_result.message).is_empty(), "重复招募被拒并给出原因")
 
 	print("TASK1-21 TALENT BOOK: %d checks, %d failures" % [checks, failures])
 	scene.queue_free()

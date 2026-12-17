@@ -35,14 +35,26 @@ const SAVE_CANDIDATES := [
 ]
 
 func inspect_saves(candidates: Array = SAVE_CANDIDATES) -> Dictionary:
+	var use_legacy: bool = candidates == SAVE_CANDIDATES
+	var all: Array = []
+	all.append_array(candidates)
+	if use_legacy:
+		all.append_array(_legacy_candidates())
 	var primary: Dictionary = {}
 	var legacy: Array[Dictionary] = []
-	for candidate: Dictionary in candidates:
+	for candidate: Dictionary in all:
 		var inspected := inspect_file(candidate.path, candidate.version)
 		if primary.is_empty():
 			primary = inspected
 		else:
 			legacy.append(inspected)
+	# 主路径没有可读存档时，查找旧项目名目录里的可读存档（仅默认路径模式）。
+	if use_legacy and primary.status != STATUS_READABLE:
+		for candidate: Dictionary in all:
+			var inspected := inspect_file(candidate.path, candidate.version)
+			if inspected.status == STATUS_READABLE:
+				primary = inspected
+				break
 	var recommendation := _recommend(primary)
 	return {
 		"primary": primary,
@@ -53,6 +65,16 @@ func inspect_saves(candidates: Array = SAVE_CANDIDATES) -> Dictionary:
 		"recommendation": recommendation,
 		"message": recommendation,
 	}
+
+func _legacy_candidates() -> Array:
+	var result: Array = []
+	var parent := OS.get_user_data_dir().get_base_dir()
+	if parent.is_empty():
+		return result
+	for dir_name in ["Kingdom Desktop Prototype"]:
+		for entry in [["kingdom-save-v5.json", 5], ["kingdom-save-v4.json", 4], ["kingdom-save-v3.json", 3]]:
+			result.append({"path": parent.path_join(dir_name).path_join(entry[0]), "version": entry[1]})
+	return result
 
 ## 单个文件的只读检查。version 是该文件**声称**的格式版本，用于判断"版本不符"与"内容损坏"。
 func inspect_file(path: String, expected_version: int) -> Dictionary:

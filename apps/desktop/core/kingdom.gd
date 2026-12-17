@@ -44,6 +44,7 @@ func _reset() -> void:
 		"cohorts": {"children": [], "adults": [240, 300, 360, 420, 480, 540, 600, 714], "elders": [800, 850]},
 		"outpost_garrison": 0, "summary": "", "summary_done": false,
 		"generation": 1, "legacy_receipt": "", "legacy_preview": {},
+		"retire_pending": false, "carry_points": 0,
 		"events_active": [], "event_meta": {},
 		"threats": {"ruins": {"months": 0, "cooldown": 0, "warning": false}, "mine": {"months": 0, "cooldown": 0, "warning": false}},
 		"demon_level": 0})
@@ -54,9 +55,11 @@ func _reset() -> void:
 	_journey = Journey.new()
 	_id_seq += 1
 	_state["game_id"] = "g-%d-%d" % [int(Time.get_unix_time_from_system()), _id_seq]
+	_state["event_seed"] = _id_seq
 	_clock = {"month_elapsed_ms": 0, "growth_remainder": 0}
 	_auto_running = false
 	_blocked = {}
+	_event_catalog()
 
 func snapshot() -> Dictionary:
 	var result: Dictionary = _state.duplicate(true)
@@ -114,16 +117,18 @@ func _skills_view() -> Dictionary:
 	var result: Dictionary = {}
 	for tree_id in catalog:
 		var earned: int = _earned_points(tree_id)
+		var carry: int = int(_state.get("carry_points", 0))
+		var effective: int = earned + carry
 		var spent: int = unlocked[tree_id].size()
 		var nodes: Array = []
 		for node in catalog[tree_id].nodes:
-			var problem: String = _skills.unlock_problem(tree_id, node.id, earned)
+			var problem: String = _skills.unlock_problem(tree_id, node.id, effective)
 			var is_unlocked: bool = node.id in unlocked[tree_id]
 			nodes.append({"id": node.id, "name": node.name, "description": node.description,
 				"requires": node.requires, "cost": node.cost, "unlocked": is_unlocked,
 				"available": (not is_unlocked) and problem.is_empty(), "problem": problem})
-		result[tree_id] = {"name": catalog[tree_id].name, "earned": earned, "spent": spent,
-			"available": maxi(0, earned - spent), "nodes": nodes}
+		result[tree_id] = {"name": catalog[tree_id].name, "earned": earned, "carry": carry, "spent": spent,
+			"available": maxi(0, effective - spent), "nodes": nodes}
 	return result
 
 func view() -> Dictionary:
@@ -154,10 +159,17 @@ func view() -> Dictionary:
 		"demon_level": int(_state.demon_level),
 		"content_skills": _content_skills_view(),
 		"history": _state.records.duplicate(),
+		"trade": {"used": int(_state.trade_used_this_month),
+			"limit": 6 + (4 if (_state.buildings as Array).has("market") else 0),
+			"fee_percent": maxi(0, 20 - (8 if (_state.buildings as Array).has("market") else 0))},
 		"journey": _journey.view(),
 		"summary": _state.summary,
+		"summary_done": bool(_state.summary_done),
 		"outpost_garrison": int(_state.outpost_garrison),
 		"legacy_preview": _state.legacy_preview.duplicate(),
+		"preview": preview_inheritance(),
+		"retire_pending": bool(_state.retire_pending),
+		"carry_points": int(_state.carry_points),
 		"generation": int(_state.generation),
 		"game_id": _state.game_id,
 		"legacy_receipt": _state.legacy_receipt}
@@ -222,9 +234,11 @@ func _reply(ok: bool, message: String = "") -> Dictionary:
 
 func act(command: String, args: Dictionary = {}) -> Dictionary:
 	if command == "restart":
+		var keep_mode := bool(_state.get("content_mode", false))
 		_reset()
+		_state.content_mode = keep_mode
 		return _reply(true, "新王国已经开始，手动存档未删除。")
-	if _state.ended:
+	if _state.ended and not (command in ["preview_inheritance", "confirm_inheritance", "continue_after_summary"]):
 		return _reply(false, "王国已无居民，可以读取存档或重新开始。")
 	match command:
 		"build_housing":
@@ -290,9 +304,18 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			var node = args.get("node")
 			if not tree is String or not node is String:
 				return _reply(false, "参数无效。")
-			var unlocked: Dictionary = _skills.unlock(tree, node, _earned_points(tree))
+			var earned: int = _earned_points(tree)
+			var carry: int = int(_state.get("carry_points", 0))
+			var spent: int = (_skills.snapshot().unlocked.get(tree, []) as Array).size()
+			var effective: int = earned + carry
+			var problem: String = _skills.unlock_problem(tree, node, effective)
+			if not problem.is_empty():
+				return _reply(false, problem)
+			var unlocked: Dictionary = _skills.unlock(tree, node, effective)
 			if not unlocked.ok:
 				return _reply(false, unlocked.message)
+			if spent >= earned and carry > 0:
+				_state.carry_points = carry - 1
 			_record("研究完成：" + str(unlocked.message))
 		"dispatch":
 			var problem: String = dispatch_problem(args)
@@ -314,6 +337,8 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "先处理来访事件，时间暂不推进。")
 			if _major_event_active():
 				return _reply(false, "先处理重大事件，时间暂不推进。")
+			if bool(_state.get("retire_pending", false)):
+				return _reply(false, "正在隐退交接；取消隐退或确认交接后再推进。")
 			if _auto_running:
 				return _reply(false, "自动时间运行中，请先暂停再手动推进。")
 			_advance_manual()
@@ -390,8 +415,8 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "驻军人数必须是 1-99 的整数。")
 			if not _state.buildings.has("outpost_camp"):
 				return _reply(false, "尚未建成前哨营地。")
-			if int(_state.outpost_garrison) + int(count) > _available_soldiers():
-				return _reply(false, "可派驻的成年人不足。")
+			if int(count) > _home_troops():
+				return _reply(false, "可派驻的城内成年人不足（需扣除外派与已驻军）。")
 			_state.outpost_garrison += int(count)
 			_record("前哨驻军增至%d人。" % int(_state.outpost_garrison))
 		"withdraw_garrison":
@@ -399,24 +424,32 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "前哨没有驻军。")
 			_state.outpost_garrison = 0
 			_record("前哨驻军已撤回。")
+		"cancel_retire":
+			if not bool(_state.retire_pending):
+				return _reply(false, "当前没有待确认的隐退。")
+			_state.retire_pending = false
+			_record("已取消隐退，继续经营本代。")
+			return _reply(true, "已取消隐退，继续经营本代。")
 		"preview_inheritance":
-			_state.legacy_preview = preview_inheritance()
-			return _reply(true, "遗产预览：粮%d、木%d、矿%d、研究点%d。" % [int(_state.legacy_preview.food), int(_state.legacy_preview.wood), int(_state.legacy_preview.ore), int(_state.legacy_preview.points)])
+			var preview := preview_inheritance()
+			return _reply(true, "遗产预览（只读）：粮%d、木%d、矿%d、研究点%d。" % [int(preview.food), int(preview.wood), int(preview.ore), int(preview.points)])
 		"abdicate":
 			if _state.ended:
 				return _reply(false, "本代已经结束。")
-			_state.legacy_preview = preview_inheritance()
-			_state.ended = true
-			_state.pending = {}
-			_state.expedition = {}
-			_record("主动隐退：本代写入史书。")
+			if not bool(_state.summary_done):
+				return _reply(false, "先完成一条路线（粮贸或边境），才能隐退交接。")
+			_state.retire_pending = true
+			_record("隐退预览已生成；确认后交给下一代，取消可继续经营。")
 			return _reply(true, "隐退预览已生成；确认后交给下一代。")
 		"confirm_inheritance":
-			if _state.legacy_preview.is_empty():
-				return _reply(false, "请先生成遗产预览。")
+			if not (bool(_state.summary_done) or bool(_state.ended)):
+				return _reply(false, "完成一条路线或本代结束后，才能确认交接。")
 			if not str(_state.legacy_receipt).is_empty():
 				return _reply(false, "本局已交接，收据：%s。" % _state.legacy_receipt)
 			var parent_id := str(_state.game_id)
+			var gen_data: Dictionary = _generations.load_all()
+			if bool(gen_data.get("corrupt", false)):
+				return _reply(false, "世代档损坏，不能当作空档重新发放；请先备份/修复世代档。")
 			var existing: Dictionary = _generations.find_parent(parent_id)
 			if not existing.is_empty():
 				# 旧父档重复确认：优先回到已玩子局的当前存档，其次回到子局初始状态；都不重复发资源。
@@ -432,23 +465,30 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				if not child_initial.is_empty() and import_snapshot(child_initial):
 					return _reply(true, "已回到对应子局初始状态（收据 %s）。" % str(existing.get("receipt", "")))
 				return _reply(false, "子局记录损坏，无法恢复。")
+			# 确认时重新计算，不信任旧的预览缓存。
+			var preview := preview_inheritance()
 			var receipt := "rcpt-%s-%d" % [parent_id, int(_state.months)]
-			var preview: Dictionary = _state.legacy_preview.duplicate()
 			var parent_snapshot := snapshot()
 			_reset()
 			_state.content_mode = true
-			_state.food = int(preview.food)
-			_state.wood = int(preview.wood)
-			_state.ore = int(preview.ore)
+			_state.food = int(B.INITIAL.food) + int(preview.food)
+			_state.wood = int(B.INITIAL.wood) + int(preview.wood)
+			_state.ore = int(B.INITIAL.ore) + int(preview.ore)
+			_state.carry_points = int(preview.points)
 			_state.generation = int(preview.get("next_generation", 2))
 			_state.legacy_receipt = receipt
+			_state.retire_pending = false
 			_state.game_id = "c-%s-%d" % [parent_id.trim_prefix("g-"), int(_state.generation)]
-			_record("第二代开始，继承粮%d、木%d、矿%d。" % [int(_state.food), int(_state.wood), int(_state.ore)])
+			_record("第二代开始，初始库存加继承增量：粮%d、木%d、矿%d、可分配研究点%d。" % [int(_state.food), int(_state.wood), int(_state.ore), int(_state.carry_points)])
 			var child_initial := snapshot()
+			var probe_child = get_script().new()
+			if not probe_child.import_snapshot(child_initial):
+				import_snapshot(parent_snapshot)
+				return _reply(false, "子局状态校验失败，已回滚父局。")
 			var written: Dictionary = _generations.record_child(parent_id, str(_state.game_id), receipt, child_initial)
 			if not bool(written.ok):
 				import_snapshot(parent_snapshot)
-				return _reply(false, "世代档写入失败，已回滚到父局。")
+				return _reply(false, "世代档写入失败，已回滚父局。")
 			return _reply(true, "已进入第二代（收据 %s）。" % receipt)
 		"continue_after_summary":
 			_state.summary = ""
@@ -465,6 +505,7 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "该事件不在待决队列。")
 			if event_id.begins_with("threat_"):
 				return _resolve_threat(found, choice_id)
+			_event_catalog()
 			var event: Dictionary = _events.by_id(event_id)
 			if not (event.get("choices", []) as Array).has(choice_id):
 				return _reply(false, "无效选择。")
@@ -489,8 +530,8 @@ func dispatch_problem(args: Dictionary) -> String:
 		return "任务类型无效。"
 	if args.mode == "clear" and _state.progress[site] < 1:
 		return "先探索通过入口，才能清理。"
-	if not _integer(args.get("troops"), 2, _available_soldiers() - 1):
-		return "至少出征2人，并留1名居民在城内。"
+	if not _integer(args.get("troops"), 2, _home_troops() - 1):
+		return "至少出征2人，并留1名居民在城内（已扣除驻军与外派）。"
 	var quote: Dictionary = expedition_quote(int(args.troops))
 	if _state.food < quote.food or _state.wood < quote.wood:
 		return "出征粮食或木材不足。"
@@ -518,6 +559,7 @@ func _settle_battle() -> void:
 	e.troops -= loss
 	_remove_people(loss)
 	_state.deaths.battle += loss
+	_clamp_garrison()
 	_battle_record("%s：战力%d / 威胁%d，%s，阵亡%d人。" % [room.name, power, room.threat, "胜利" if win else "战败", loss])
 	if not win or e.troops == 0:
 		_return_expedition("远征结束")
@@ -552,7 +594,7 @@ func _clock_view() -> Dictionary:
 		"pause_reasons": reasons, "month_elapsed_ms": elapsed, "month_duration_ms": duration,
 		"remaining_ms": maxi(0, duration - elapsed),
 		"month_progress": clampf(float(elapsed) / float(duration), 0.0, 1.0),
-		"can_step": (not _auto_running) and (not _state.ended) and _state.pending.is_empty() and _blocked.is_empty() and not _major_event_active()}
+		"can_step": (not _auto_running) and (not _state.ended) and _state.pending.is_empty() and _blocked.is_empty() and not _major_event_active() and not bool(_state.get("retire_pending", false))}
 
 func set_auto_running(enabled: bool) -> Dictionary:
 	_auto_running = enabled
@@ -709,6 +751,26 @@ func _children_count() -> int:
 func _available_soldiers() -> int:
 	return maxi(0, int(_state.population) - _children_count())
 
+func _field_troops() -> int:
+	return int(_state.expedition.get("troops", 0))
+
+## 城内可调动的队伍：成年人 - 外派 - 驻军。
+func _home_troops() -> int:
+	return maxi(0, _available_soldiers() - int(_state.get("outpost_garrison", 0)) - _field_troops())
+
+func _clamp_garrison() -> void:
+	var max_garrison: int = maxi(0, _available_soldiers() - _field_troops())
+	if int(_state.get("outpost_garrison", 0)) > max_garrison:
+		_state.outpost_garrison = max_garrison
+
+func _mark_ended() -> void:
+	if int(_state.population) <= 0:
+		_state.ended = true
+		_state.pending = {}
+		_state.expedition = {}
+		_state.outpost_garrison = 0
+		_state.retire_pending = false
+
 func _cohort_view() -> Dictionary:
 	var c: Dictionary = _state.get("cohorts", {})
 	return {"children": (c.get("children", []) as Array).size(),
@@ -787,6 +849,7 @@ func _age_step() -> void:
 		if int(_state.population) < capacity and int(_state.food) > int(_state.population) * 2:
 			children.append(0)
 	_sync_population()
+	_clamp_garrison()
 
 func _talent_active(talent_id: String) -> bool:
 	if not _state.talents.has(talent_id):
@@ -922,7 +985,7 @@ func tick(elapsed_ms: int) -> Dictionary:
 		return {"ok": false, "changed": false, "months_advanced": 0, "message": "tick 只接受 0—1000 毫秒。"}
 	if elapsed_ms == 0:
 		return {"ok": true, "changed": false, "months_advanced": 0, "message": ""}
-	if _state.ended or not _state.pending.is_empty() or not _auto_running or not _blocked.is_empty() or _major_event_active():
+	if _state.ended or not _state.pending.is_empty() or not _auto_running or not _blocked.is_empty() or _major_event_active() or bool(_state.get("retire_pending", false)):
 		return {"ok": true, "changed": false, "months_advanced": 0, "message": "时间未推进（暂停、阻塞或自动关闭）。"}
 	var remaining: int = elapsed_ms
 	var months: int = 0
@@ -971,6 +1034,7 @@ func _settle_month() -> void:
 		var away_loss: int = maxi(0, loss - _home())
 		_remove_people(loss)
 		_state.deaths.starvation += loss
+		_clamp_garrison()
 		if not _state.expedition.is_empty():
 			_state.expedition.troops -= away_loss
 		_record("饥饿造成%d人死亡，其中远征队%d人。%s" % [loss, away_loss, ("粮食还在农田，请先收获。" if int(fv.ready_food) > 0 else "")])
@@ -990,7 +1054,11 @@ func _settle_month() -> void:
 	_clock.growth_remainder = 0
 	if _state.population > 0:
 		_settle_battle()
-	if _state.buildings.has("outpost_camp") and int(_state.outpost_garrison) >= 2:
+	if int(_state.population) <= 0:
+		_mark_ended()
+		_record("王国已无居民。本轮结束，宰相记下了这段历史。")
+		return
+	if _state.buildings.has("outpost_camp") and int(_state.outpost_garrison) >= 2 and _home_troops() >= 0:
 		_state.ore += 3
 		_journey.add_counter("ore_streak", 1)
 		_record("前哨驻军%d人，产矿+3（连续%d月）。" % [int(_state.outpost_garrison), _journey.counter("ore_streak")])
@@ -998,9 +1066,7 @@ func _settle_month() -> void:
 		_journey.set_counter("ore_streak", 0)
 		_record("前哨缺员，连续产矿归零。")
 	if _state.population == 0:
-		_state.ended = true
-		_state.pending = {}
-		_state.expedition = {}
+		_mark_ended()
 		_record("王国已无居民。本轮结束，宰相记下了这段历史。")
 		return
 	if int(_state.months) % 12 == B.DROUGHT_UNTIL:
@@ -1100,6 +1166,8 @@ func _resolve_threat(active: Dictionary, choice_id: String) -> Dictionary:
 	if not ["clear", "defend", "pay", "emergency"].has(choice_id):
 		return _reply(false, "无效威胁响应。")
 	if choice_id == "clear":
+		if _home_troops() < 2:
+			return _reply(false, "清剿需要城内至少 2 名可调动队伍（已扣除驻军与外派）。")
 		if int(_state.food) < 6 or int(_state.wood) < 4:
 			return _reply(false, "清剿需要 6 粮 4 木。")
 		_state.food -= 6
@@ -1120,7 +1188,14 @@ func _resolve_threat(active: Dictionary, choice_id: String) -> Dictionary:
 			_remove_people(loss)
 			_state.deaths["battle"] = int(_state.deaths.get("battle", 0)) + loss
 		_state.demon_level = mini(3, int(_state.demon_level) + 1)
+		_clamp_garrison()
 		_record("紧急避险：损失 %d 人。" % loss)
+		if int(_state.population) <= 0:
+			_mark_ended()
+			_threats.reset_site(_state, site)
+			_state.events_active.erase(active)
+			_state.receipts.append("threat_resolved:%s:%s@%d" % [site, choice_id, int(_state.months)])
+			return _reply(false, "王国已无居民：人口归零，本轮结束。")
 	_threats.reset_site(_state, site)
 	_state.events_active.erase(active)
 	_state.receipts.append("threat_resolved:%s:%s@%d" % [site, choice_id, int(_state.months)])
@@ -1207,9 +1282,43 @@ func _valid_base(s: Dictionary, skills) -> bool:
 		return false
 	if not s.get("threats") is Dictionary or not _integer(s.get("demon_level"), 0, 3):
 		return false
+	if not _integer(s.get("event_seed"), 0, 100000000):
+		return false
+	if not s.get("retire_pending") is bool or not _integer(s.get("carry_points"), 0, 2):
+		return false
 	if not _valid_content(s):
 		return false
 	return true
+
+func _migrate_state(s: Dictionary) -> void:
+	if not s.has("content_mode"): s["content_mode"] = false
+	if not s.has("buildings"): s["buildings"] = []
+	if not s.has("talents"): s["talents"] = {}
+	if not s.has("assignments"): s["assignments"] = {}
+	if not s.has("trade_used_this_month"): s["trade_used_this_month"] = 0
+	if not s.has("content_skills"): s["content_skills"] = {}
+	if not s.has("content_points"): s["content_points"] = {"trading_post": 3, "outpost_camp": 3}
+	if not s.has("receipts"): s["receipts"] = []
+	if not s.has("policies"): s["policies"] = {"trade": "standard", "recruitment": "standard"}
+	if not s.has("equipment_bonus"): s["equipment_bonus"] = 0
+	if not s.has("scout_warning"): s["scout_warning"] = false
+	if not s.has("outpost_garrison"): s["outpost_garrison"] = 0
+	if not s.has("summary"): s["summary"] = ""
+	if not s.has("summary_done"): s["summary_done"] = false
+	if not s.has("generation"): s["generation"] = 1
+	if not s.has("legacy_receipt"): s["legacy_receipt"] = ""
+	if not s.has("legacy_preview"): s["legacy_preview"] = {}
+	if not s.has("retire_pending"): s["retire_pending"] = false
+	if not s.has("carry_points"): s["carry_points"] = 0
+	if not s.has("events_active"): s["events_active"] = []
+	if not s.has("event_meta"): s["event_meta"] = {}
+	if not s.has("threats"): s["threats"] = {"ruins": {"months": 0, "cooldown": 0, "warning": false}, "mine": {"months": 0, "cooldown": 0, "warning": false}}
+	if not s.has("demon_level"): s["demon_level"] = 0
+	if not s.has("event_seed"):
+		s["event_seed"] = 0
+	if not s.has("game_id") or not s.get("game_id") is String or str(s.get("game_id")).is_empty():
+		_id_seq += 1
+		s["game_id"] = "g-migrated-%d" % _id_seq
 
 func _normalize(value: Variant) -> Variant:
 	if value is Dictionary:
@@ -1240,7 +1349,8 @@ func import_snapshot(value: Variant) -> bool:
 	var earned: Dictionary = {"farm": int(value.get("agriculture", 0)),
 		"housing": int(value.get("housing_level", 0)), "forge": int(value.get("forge", 0))}
 	var temp_skills = BuildingSkills.new()
-	if not temp_skills.restore(skills_snapshot, earned):
+	var carry_for_restore := int(value.get("carry_points", 0)) if value.get("carry_points") is int or value.get("carry_points") is float else 0
+	if not temp_skills.restore(skills_snapshot, earned, carry_for_restore):
 		return false
 	var temp_farm = FarmBuffer.new()
 	if not temp_farm.restore(farm_snapshot) or farm_snapshot.month != value.months:
@@ -1253,17 +1363,23 @@ func import_snapshot(value: Variant) -> bool:
 	base.erase("skills")
 	base.erase("clock")
 	base.erase("journey")
+	_migrate_state(base)
 	if not _valid_base(base, temp_skills):
 		return false
 	_state = _normalize(base)
-	if not _journey.restore(value.get("journey")):
-		return false
+	var journey_value = value.get("journey")
+	if journey_value is Dictionary:
+		if not _journey.restore(journey_value):
+			return false
+	else:
+		_journey = Journey.new()
 	_ensure_cohorts()
 	_skills = temp_skills
 	_farm = temp_farm
 	_clock = {"month_elapsed_ms": int(clock_value.month_elapsed_ms), "growth_remainder": int(clock_value.growth_remainder)}
 	_auto_running = false
 	_blocked = {}
+	_event_catalog()
 	return true
 
 func _valid_clock(value: Dictionary) -> bool:
@@ -1285,16 +1401,20 @@ func import_v3(old: Variant) -> bool:
 	candidate.erase("farm")
 	candidate.erase("skills")
 	candidate["housing_level"] = maxi(1, 1 + int(floor((float(candidate.get("housing", 0)) - 14.0) / 6.0)))
+	_migrate_state(candidate)
 	var temp_skills = BuildingSkills.new()
 	if not _valid_base(candidate, temp_skills):
 		return false
 	_state = _normalize(candidate)
+	_ensure_cohorts()
+	_journey = Journey.new()
 	_skills = temp_skills
 	_farm = FarmBuffer.new()
 	_farm.begin_month(int(_state.months))
 	_clock = {"month_elapsed_ms": 0, "growth_remainder": 0}
 	_auto_running = false
 	_blocked = {}
+	_event_catalog()
 	return true
 
 

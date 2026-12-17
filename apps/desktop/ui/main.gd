@@ -81,6 +81,11 @@ var detail_harvest_button: Button
 var detail_assist_button: Button
 var detail_research_button: Button
 var detail_upgrade_button: Button
+var detail_build_button: Button
+var detail_buy_button: Button
+var detail_sell_button: Button
+var detail_garrison_add_button: Button
+var detail_garrison_remove_button: Button
 var pin_check: CheckButton
 var street_toggle_button: Button
 var close_dialog: ConfirmationDialog
@@ -97,9 +102,6 @@ func _ready() -> void:
 	palette.set_color("font_color", "CheckButton", Color("263b31"))
 	palette.set_color("font_hover_color", "CheckButton", Color("263b31"))
 	theme = palette
-	if get_tree().has_meta("content_preview") and bool(get_tree().get_meta("content_preview")):
-		game.act("new_game", {"enable_content_preview": true})
-		get_tree().remove_meta("content_preview")
 	_apply_font_scale(preferences.load_preferences().preferences.font_scale)
 
 	var win := get_window()
@@ -143,7 +145,27 @@ func _ready() -> void:
 	var resources: Dictionary = startup.check_resources()
 	if not resources.ok:
 		message.text = resources.message
+	_apply_start_action()
 	_refresh()
+
+## 首屏传来的入口动作：新建（2.1/基础）或继续上次游戏。
+func _apply_start_action() -> void:
+	if not get_tree().has_meta("start_action"):
+		return
+	var action = get_tree().get_meta("start_action")
+	get_tree().remove_meta("start_action")
+	if not action is Dictionary:
+		return
+	var kind := str(action.get("action", ""))
+	if kind == "new":
+		var preview := bool(action.get("preview", false))
+		game.act("new_game", {"enable_content_preview": preview})
+		message.text = "新王国已开始。" + ("2.1 内容已启用。" if preview else "基础模式。")
+	elif kind == "continue":
+		var result: Dictionary = saves.load_game(game)
+		_show_save_result(result)
+		if not bool(result.get("ok", false)):
+			message.text = "继续失败：" + str(result.get("message", "")) + "（原存档保持不变）"
 
 # ---------- 普通管理视图 ----------
 func _build_normal() -> void:
@@ -259,7 +281,13 @@ func _on_slot_pressed(slot_id: String) -> void:
 	if slot_id in ["farm", "housing", "forge"]:
 		_open_detail(slot_id)
 		return
-	message.text = "预留地块（未来：商栈 / 前哨营地）暂时不能建造。"
+	if slot_id == "reserved_1":
+		_open_detail("trading_post")
+		return
+	if slot_id == "reserved_2":
+		_open_detail("outpost_camp")
+		return
+	message.text = "预留地块暂时不能建造。"
 	_refresh()
 
 # ---------- 建筑详情 ----------
@@ -283,6 +311,11 @@ func _build_detail() -> void:
 	detail_research_button = _button(detail_actions, "研究", _open_skills)
 	detail_harvest_button = _button(detail_actions, "收取", func(): _act("harvest_farm"))
 	detail_assist_button = _button(detail_actions, "助耕", func(): _act("assist_farm", {"source": "click", "count": 1}))
+	detail_build_button = _button(detail_actions, "建造", _build_selected_content)
+	detail_buy_button = _button(detail_actions, "买 1 粮（4 木）", func(): _act("trade_resources", {"offer_id": "food", "quantity": 1}))
+	detail_sell_button = _button(detail_actions, "卖 2 木（1 粮）", func(): _act("trade_resources", {"offer_id": "wood", "quantity": 2}))
+	detail_garrison_add_button = _button(detail_actions, "派驻 1 人", func(): _act("assign_garrison", {"count": 1}))
+	detail_garrison_remove_button = _button(detail_actions, "撤回驻军", func(): _act("withdraw_garrison"))
 
 func _open_detail(slot_id: String) -> void:
 	selected_slot = slot_id
@@ -295,11 +328,19 @@ func _upgrade_selected_building() -> void:
 	if commands.has(selected_slot):
 		_act(commands[selected_slot])
 
+func _build_selected_content() -> void:
+	if selected_slot in ["trading_post", "outpost_camp"]:
+		_act("construct_building", {"building_id": selected_slot})
+
 func _render_detail(v: Dictionary = {}, s: Dictionary = {}) -> void:
 	if v.is_empty(): v = game.view()
 	if s.is_empty(): s = game.snapshot()
 	detail_harvest_button.visible = selected_slot == "farm"
 	detail_assist_button.visible = selected_slot == "farm"
+	detail_upgrade_button.visible = selected_slot in ["housing", "forge", "farm"]
+	detail_research_button.visible = selected_slot in ["housing", "forge", "farm"]
+	for extra_button in [detail_build_button, detail_buy_button, detail_sell_button, detail_garrison_add_button, detail_garrison_remove_button]:
+		extra_button.visible = false
 	if selected_slot == "housing":
 		detail_label.text = "民居 %d 级\n基础住房 %d，有效容量 %d\n技能点：累计 %d / 可用 %d" % [v.housing_level, s.housing, v.housing_capacity, v.skills.housing.earned, v.skills.housing.available]
 		detail_upgrade_button.text = "扩建住房（%d木材，容量+6）" % v.housing_cost
@@ -315,6 +356,35 @@ func _render_detail(v: Dictionary = {}, s: Dictionary = {}) -> void:
 		detail_harvest_button.text = "收取 %d 粮" % v.farm.ready_food
 		detail_harvest_button.disabled = harvest_button.disabled
 		detail_assist_button.disabled = s.ended or not s.pending.is_empty() or v.home_population <= 0 or v.farm.full or v.farm.activity_left == 0
+	elif selected_slot == "trading_post":
+		var built: bool = (s.get("buildings", []) as Array).has("trading_post")
+		if not built:
+			var can_build: bool = int(s.months) >= 3 and int(s.wood) >= 30 and int(s.ore) >= 6 and not bool(s.ended)
+			detail_label.text = "商栈（未建成）\n建造：30 木 6 矿；第 3 月起可建。\n当前：木 %d / 矿 %d / 月 %d" % [int(s.wood), int(s.ore), int(s.months)]
+			detail_build_button.visible = true
+			detail_build_button.text = "建造商栈（30 木 6 矿）"
+			detail_build_button.disabled = not can_build
+		else:
+			var trade: Dictionary = v.get("trade", {})
+			detail_label.text = "商栈已建成\n本月交易额度：%d / %d；费率 %d%%\n买入：1 粮 = 4 木；卖出：2 木 = 1 粮" % [int(trade.get("used", 0)), int(trade.get("limit", 6)), int(trade.get("fee_percent", 20))]
+			detail_buy_button.visible = true
+			detail_sell_button.visible = true
+			detail_buy_button.disabled = bool(s.ended)
+			detail_sell_button.disabled = bool(s.ended)
+	elif selected_slot == "outpost_camp":
+		var built_outpost: bool = (s.get("buildings", []) as Array).has("outpost_camp")
+		if not built_outpost:
+			var can_outpost: bool = int((s.get("progress", {}) as Dictionary).get("ruins", 0)) >= 3 and int(s.wood) >= 24 and int(s.ore) >= 10 and not bool(s.ended)
+			detail_label.text = "前哨营地（未建成）\n建造：24 木 10 矿；需通关林间废墟三层。\n当前：废墟进度 %d/3，木 %d，矿 %d" % [int((s.get("progress", {}) as Dictionary).get("ruins", 0)), int(s.wood), int(s.ore)]
+			detail_build_button.visible = true
+			detail_build_button.text = "建造前哨营地（24 木 10 矿）"
+			detail_build_button.disabled = not can_outpost
+		else:
+			detail_label.text = "前哨营地已建成\n驻军：%d 人（至少 2 人才产矿）\n连续产矿：%d/3" % [int(s.get("outpost_garrison", 0)), int(v.get("journey", {}).get("counters", {}).get("ore_streak", 0))]
+			detail_garrison_add_button.visible = true
+			detail_garrison_remove_button.visible = true
+			detail_garrison_add_button.disabled = bool(s.ended)
+			detail_garrison_remove_button.disabled = bool(s.ended) or int(s.get("outpost_garrison", 0)) <= 0
 
 # ---------- 技能树 ----------
 func _build_skill_panel() -> void:
@@ -614,8 +684,16 @@ func _refresh_street(s: Dictionary, v: Dictionary) -> void:
 			button.text = ("民居\n%d级" % v.housing_level) if narrow_slots else ("民居\n%d级 容量%d" % [v.housing_level, v.housing_capacity])
 		elif sid == "forge":
 			button.text = ("铁匠\n%d/3" % s.forge) if narrow_slots else ("铁匠铺\n%d/3级" % s.forge)
+		elif sid == "reserved_1":
+			var has_post: bool = (s.get("buildings", []) as Array).has("trading_post")
+			button.text = ("商栈\n已建" if has_post else "商栈\n未建")
+			button.tooltip_text = "点击打开商栈：建造、报价与成交。"
+		elif sid == "reserved_2":
+			var has_camp: bool = (s.get("buildings", []) as Array).has("outpost_camp")
+			button.text = ("前哨\n已建" if has_camp else "前哨\n未建")
+			button.tooltip_text = "点击打开前哨：建造与派驻/撤回驻军。"
 		else:
-			button.text = "预留\n商栈/前哨" if narrow_slots else "预留地块\n商栈/前哨营地"
+			button.text = "预留\n地块" if narrow_slots else "预留地块"
 
 # ---------- 窗口（沿用 004B） ----------
 func _on_pin_toggled(enabled: bool) -> void:
@@ -842,39 +920,68 @@ func _hint(text: String) -> Label:
 	label.add_theme_font_size_override("font_size", 13)
 	return label
 
-func _talent_fixture() -> Dictionary:
-	# T1-07 的展示样例：核心（T2-07/08）合入前只用于界面验证，不写入存档。
-	return {
-		"steward": {"age": 34, "personality": "勤勉", "post": "农务官（每月代收一批）", "next": "下月收获时生效"},
-		"general": {"age": 47, "personality": "稳健", "post": "将军（已通关区域清理）", "next": "下次远征时生效"},
-		"cook": {"age": 29, "personality": "随和", "post": "未委任", "next": "口粮结算时生效"},
-		"smith": {"age": 41, "personality": "固执", "post": "未委任", "next": "装备准备时生效"},
-		"scholar": {"age": 38, "personality": "好奇", "post": "未委任", "next": "研究课题完成时生效"},
-		"scout": {"age": 26, "personality": "谨慎", "post": "未委任", "next": "威胁预警时生效"},
-	}
-
 func _fill_talents(parent: VBoxContainer) -> void:
-	var fixture: Dictionary = _talent_fixture()
-	parent.add_child(_hint("六系人才：来源、年龄、性格、岗位与下一次生效条件。带「等待核心」的行等任务2（T2-07/08）合入后启用；样例数据不写入存档。"))
+	var v: Dictionary = game.view()
+	var talents_view: Dictionary = v.get("talents", {})
+	parent.add_child(_hint("六系人才：招募、委任、撤职。每次操作后显示核心返回的结果。"))
 	for talent in catalog.catalog().get("talents", []):
+		var tid := str(talent.get("id", ""))
+		var implemented := bool(talent.get("implemented", false))
 		var row := HBoxContainer.new()
 		parent.add_child(row)
 		var label := Label.new()
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var sample: Dictionary = fixture.get(talent.id, {})
-		var implemented := bool(talent.get("implemented", false))
-		label.text = "%s\n来源：%s；年龄 %s；性格 %s；岗位 %s\n能力：%s；下一次生效：%s" % [
-			talent.get("name", talent.id), "招募" if implemented else "目录未实现",
-			str(sample.get("age", "?")), str(sample.get("personality", "?")),
-			str(sample.get("post", "未委任")), "、".join(talent.get("assignments", [])),
-			str(sample.get("next", "—"))]
+		var record: Dictionary = talents_view.get(tid, {})
+		var recruited := not record.is_empty()
+		var assignment := str(record.get("assignment", ""))
+		var cost_parts: Array = []
+		var cost: Dictionary = talent.get("cost", {})
+		for key in cost:
+			cost_parts.append("%s %d" % [{"food": "粮", "wood": "木", "ore": "矿"}.get(key, key), int(cost[key])])
+		label.text = "%s（%s）\n来源：%s；年龄 %s；性格 %s；岗位 %s\n能力：%s\n招募成本：%s" % [
+			talent.get("name", tid), tid,
+			str(record.get("source", "尚未招募")),
+			str(record.get("age", "—")), str(record.get("personality", "—")),
+			assignment if not assignment.is_empty() else "未委任",
+			"、".join(talent.get("assignments", [])),
+			"、".join(cost_parts) if not cost_parts.is_empty() else "免费"]
 		row.add_child(label)
-		var recruit := Button.new()
-		recruit.text = "招募"
-		recruit.disabled = true
-		recruit.tooltip_text = "等待核心接入（T2-07）" if implemented else "目录标未实现（T3）"
-		row.add_child(recruit)
+		if not recruited:
+			if implemented:
+				var recruit := Button.new()
+				recruit.text = "招募"
+				recruit.pressed.connect(Callable(self, "_talent_action").bind("recruit", tid, ""))
+				row.add_child(recruit)
+			else:
+				var disabled := Button.new()
+				disabled.text = "未实现"
+				disabled.disabled = true
+				row.add_child(disabled)
+		else:
+			for assignment_id in talent.get("assignments", []):
+				var assign_button := Button.new()
+				assign_button.text = "委任：" + str(assignment_id)
+				assign_button.disabled = str(assignment_id) == assignment
+				assign_button.pressed.connect(Callable(self, "_talent_action").bind("assign", tid, str(assignment_id)))
+				row.add_child(assign_button)
+			if not assignment.is_empty():
+				var withdraw_button := Button.new()
+				withdraw_button.text = "撤职"
+				withdraw_button.pressed.connect(Callable(self, "_talent_action").bind("withdraw", tid, ""))
+				row.add_child(withdraw_button)
+
+func _talent_action(kind: String, talent_id: String, assignment_id: String) -> void:
+	var result: Dictionary
+	if kind == "recruit":
+		result = game.act("recruit_talent", {"candidate_id": talent_id})
+	elif kind == "assign":
+		result = game.act("assign_talent", {"talent_id": talent_id, "assignment_id": assignment_id})
+	else:
+		result = game.act("withdraw_talent", {"talent_id": talent_id})
+	message.text = str(result.get("message", ""))
+	_refresh()
+	_open_overlay("人才图鉴", _fill_talents)
 
 func _fill_events(parent: VBoxContainer) -> void:
 	var v: Dictionary = game.view()
@@ -912,13 +1019,28 @@ func _fill_journey(parent: VBoxContainer) -> void:
 	var v: Dictionary = game.view()
 	var journey: Dictionary = v.get("journey", {})
 	parent.add_child(_hint("目标：" + str(journey.get("goal", ""))))
+	var bonus_labels := {"market": "集市(额度+4,费率-8%)", "watermill": "水车(生长+8%)", "watchtower": "瞭望塔(攻击+1)", "barracks": "军营(攻击+1，训练未接)"}
+	var bonuses: Array = []
+	for bid in ["market", "watermill", "watchtower", "barracks"]:
+		if (v.get("buildings", []) as Array).has(bid):
+			bonuses.append(bonus_labels[bid])
+	if not bonuses.is_empty():
+		parent.add_child(_hint("已建效果：" + "、".join(bonuses)))
+	parent.add_child(_hint("粮仓 / 医馆效果未接，暂禁建（列入未完成）。"))
+	if bool(v.get("retire_pending", false)):
+		parent.add_child(_hint("已进入隐退交接预览（时间暂停）。确认后进入下一代；取消可继续经营。"))
+		_button(parent, "取消隐退", func():
+			_act("cancel_retire")
+			_open_overlay("目标与路线", _fill_journey))
 	if not str(v.get("summary", "")).is_empty():
 		parent.add_child(_hint("★ 阶段小结：" + str(v.summary)))
-		_button(parent, "继续经营", func():
-			_act("continue_after_summary")
-			_open_overlay("目标与路线", _fill_journey))
+	if bool(v.get("summary_done", false)) and not bool(v.get("ended", false)):
 		_button(parent, "隐退并交接", func():
 			_act("abdicate")
+			_open_overlay("目标与路线", _fill_journey))
+	if not str(v.get("summary", "")).is_empty():
+		_button(parent, "继续经营", func():
+			_act("continue_after_summary")
 			_open_overlay("目标与路线", _fill_journey))
 	parent.add_child(_hint("前哨驻军：%d/2（>=2 才产矿）｜连续产矿 %d/3" % [
 		int(v.get("outpost_garrison", 0)), int(journey.get("counters", {}).get("ore_streak", 0))]))
@@ -933,13 +1055,16 @@ func _fill_journey(parent: VBoxContainer) -> void:
 	_button(parent, "预览遗产", func():
 		_act("preview_inheritance")
 		_open_overlay("目标与路线", _fill_journey))
-	var preview: Dictionary = v.get("legacy_preview", {})
+	var preview: Dictionary = v.get("preview", {})
 	if not preview.is_empty():
-		parent.add_child(_hint("可带走：粮 %d、木 %d、矿 %d、研究点 %d" % [
+		parent.add_child(_hint("可带走：粮 %d、木 %d、矿 %d、研究点 %d（二代落地 30/20/0 + 增量）" % [
 			int(preview.food), int(preview.wood), int(preview.ore), int(preview.points)]))
-		_button(parent, "确认交接", func():
-			_act("confirm_inheritance")
-			_open_overlay("目标与路线", _fill_journey))
+		if bool(v.get("summary_done", false)) or bool(v.get("ended", false)):
+			_button(parent, "确认交接", func():
+				_act("confirm_inheritance")
+				_open_overlay("目标与路线", _fill_journey))
+		else:
+			parent.add_child(_hint("完成一条路线后才能确认交接。"))
 
 func _fill_history(parent: VBoxContainer) -> void:
 	var s: Dictionary = game.snapshot()

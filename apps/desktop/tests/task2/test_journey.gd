@@ -69,23 +69,25 @@ func _initialize() -> void:
 	_advance_clean(h, 3)
 	check(int(h.view().outpost_garrison) == 2, "驻军保留")
 	check(int(h.view().journey.counters.get("ore_streak", 0)) >= 3, "连续产矿 3 月")
-	check(h.act("assign_garrison", {"count": 1}).ok == false or true, "驻军命令可重复调用")
+	check(h.act("assign_garrison", {"count": 1}).ok and int(h.view().outpost_garrison) == 3, "可追加驻军 1 人")
 	check(h.act("withdraw_garrison").ok and int(h.view().outpost_garrison) == 0, "撤回驻军")
 
-	# 继承：357/87/96 -> 30/8/8
+	# 继承：357/87/96 -> 30/8/8，二代落地 30/20/0 + 30/8/8 = 60/28/8
 	var k = Kingdom.new()
 	k.act("new_game", {"enable_content_preview": true})
 	var s3: Dictionary = k.snapshot()
 	s3.food = 357
 	s3.wood = 87
 	s3.ore = 96
-	check(k.import_snapshot(s3), "导入库存样例")
+	s3.summary_done = true
+	check(k.import_snapshot(s3), "导入库存样例（已达成路线）")
 	check(k.act("preview_inheritance").ok, "生成遗产预览")
-	var preview: Dictionary = k.view().legacy_preview
+	var preview: Dictionary = k.view().preview
 	check(int(preview.food) == 30 and int(preview.wood) == 8 and int(preview.ore) == 8, "10% 封顶 30/8/8")
 	check(k.act("confirm_inheritance").ok, "确认交接")
 	check(int(k.view().generation) == 2, "进入第二代")
-	check(int(k.snapshot().food) == 30 and int(k.snapshot().wood) == 8 and int(k.snapshot().ore) == 8, "二代继承资源")
+	check(int(k.snapshot().food) == 60 and int(k.snapshot().wood) == 28 and int(k.snapshot().ore) == 8, "二代落地 60/28/8")
+	check(int(k.snapshot().carry_points) == 2, "携带 2 点基础研究点")
 	check(k.act("confirm_inheritance").ok == false, "不能重复领取")
 
 	print("T2-21 JOURNEY: %d checks, %d failures" % [checks, failures])

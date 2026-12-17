@@ -132,6 +132,17 @@ func _initialize() -> void:
 	check(farming.snapshot().food == 996, "manual collection deposits exactly three batches")
 	farming.act("assist_farm", {"source": "typing", "count": 1000})
 	check(farming.view().farm.activity_left == 0 and farming.view().farm.progress == 2000, "typing bounded by shared monthly quota")
+	for active in farming.view().events.active:
+		if bool(active.major):
+			var eid2 := str(active.id)
+			var choice2 := "emergency"
+			if not eid2.begins_with("threat_"):
+				var ev2: Dictionary = farming._events.by_id(eid2)
+				if not ev2.is_empty() and not (ev2.get("choices", []) as Array).is_empty():
+					choice2 = str(ev2.choices[0])
+			farming.act("resolve_event", {"event_id": eid2, "choice_id": choice2})
+	var p2: Dictionary = farming.snapshot().pending
+	if not p2.is_empty(): farming.act("reject_refugees", {"event_id": p2.id})
 	farming.act("advance_month")
 	check(farming.view().farm.activity_left == 2000, "calendar resets assist quota once")
 

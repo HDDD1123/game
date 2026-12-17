@@ -107,5 +107,17 @@ func _initialize() -> void:
 	check(em.ok, "无兵无物资也能紧急避险")
 	check(int(k.view().demon_level) == 1, "紧急避险使魔王等级 +1")
 
+	# 存读后事件目录恢复：新 Kingdom 读取含待决事件存档，未开面板直接提交合法选项
+	var g6 = Kingdom.new()
+	g6.act("new_game", {"enable_content_preview": true})
+	var snap6: Dictionary = g6.snapshot()
+	snap6.events_active = [{"id": "ev_trade_bridge", "month": int(snap6.months), "deadline_month": int(snap6.months) + 5, "major": false}]
+	g6.import_snapshot(snap6)
+	var g7 = Kingdom.new()
+	var snap7 = JSON.parse_string(JSON.stringify(g6.snapshot()))
+	check(g7.import_snapshot(snap7), "含待决事件存档跨对象载入")
+	var resolved: Dictionary = g7.act("resolve_event", {"event_id": "ev_trade_bridge", "choice_id": "repair"})
+	check(resolved.ok, "读档后无需打开面板即可提交合法选项")
+
 	print("T2-21 EVENTS: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

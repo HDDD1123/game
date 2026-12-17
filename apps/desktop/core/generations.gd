@@ -7,16 +7,17 @@ var path := "user://generations-v1.json"
 
 func load_all() -> Dictionary:
 	if not FileAccess.file_exists(path):
-		return {"version": VERSION, "records": []}
+		return {"version": VERSION, "records": [], "corrupt": false}
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		return {"version": VERSION, "records": []}
-	var parsed = JSON.parse_string(file.get_as_text())
+		return {"version": VERSION, "records": [], "corrupt": true, "error": "世代档无法打开"}
+	var raw := file.get_as_text()
 	file.close()
+	var parsed = JSON.parse_string(raw)
 	if not parsed is Dictionary:
-		return {"version": VERSION, "records": []}
+		return {"version": VERSION, "records": [], "corrupt": true, "error": "世代档不是合法 JSON"}
 	if not parsed.get("records") is Array:
-		parsed["records"] = []
+		return {"version": VERSION, "records": [], "corrupt": true, "error": "世代档缺少 records"}
 	return parsed
 
 func save_all(data: Dictionary) -> bool:
@@ -49,6 +50,8 @@ func find_parent(parent_id: String) -> Dictionary:
 
 func record_child(parent_id: String, child_id: String, receipt: String, child_initial: Dictionary) -> Dictionary:
 	var data: Dictionary = load_all()
+	if bool(data.get("corrupt", false)):
+		return {"ok": false, "error": "世代档损坏，不能当作空档重新发放"}
 	var existing: Dictionary = find_parent(parent_id)
 	if not existing.is_empty():
 		return {"ok": false, "existing": existing}

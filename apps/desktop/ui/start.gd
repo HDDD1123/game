@@ -69,12 +69,19 @@ func apply_report(report: Dictionary) -> void:
 	preview_button.disabled = false
 
 func _start_new(preview: bool) -> void:
-	# 新局由主场景创建；预览标记通过元数据传给主场景，不写存档。
-	var tree := get_tree()
-	tree.set_meta("content_preview", preview)
-	tree.change_scene_to_file("res://ui/main.tscn")
+	# 新局由主场景创建；动作通过元数据传给主场景，不写存档。
+	get_tree().set_meta("start_action", {"action": "new", "preview": preview})
+	get_tree().change_scene_to_file("res://ui/main.tscn")
 
 func _continue_game() -> void:
+	var report: Dictionary = _report
+	if report.is_empty():
+		report = _service.inspect_saves()
+		apply_report(report)
+	if not bool(report.get("can_continue", false)):
+		status_label.text = "继续失败：" + str(report.get("message", "没有可读取的存档")) + "（原存档保持不变）"
+		return
+	get_tree().set_meta("start_action", {"action": "continue"})
 	get_tree().change_scene_to_file("res://ui/main.tscn")
 
 func _legacy_hint() -> void:
