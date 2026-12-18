@@ -81,7 +81,7 @@ func _initialize() -> void:
 	raid.act("advance_month")
 	raid.act("accept_refugees", {"event_id": "refugee-m1"})
 	raid.act("harvest_farm")
-	check(raid.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 12}).ok, "dispatch 12")
+	check(raid.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 12}).ok, "dispatch 12 名成年人（2 名老人留守）")
 	raid.act("advance_month")
 	check(raid.snapshot().expedition.loot.ore == 3, "loot stays in expedition")
 	check(raid.snapshot().ore == 0, "granary ore not yet updated")

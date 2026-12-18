@@ -79,8 +79,9 @@ func _initialize() -> void:
 	ds.population = 10
 	check(d.import_snapshot(ds), "幼年样例导入")
 	check(int(d.snapshot().population) == 10, "队列和仍为 10")
-	var max_troops: int = int(d.snapshot().population) - 2 - 1
-	check(not d.act("dispatch", {"site": "ruins", "mode": "explore", "troops": max_troops + 1}).ok, "超过非幼年人口不能出征")
+	var max_troops: int = 6
+	check(not d.act("dispatch", {"site": "ruins", "mode": "explore", "troops": max_troops + 1}).ok, "第 7 人超出成年人数，不能出征")
+	check(d.act("dispatch", {"site": "ruins", "mode": "explore", "troops": max_troops}).ok, "6 名成年人可出征（儿童 2、老人 2 留守）")
 
 	# 对账：多个月后仍一致
 	var e = Kingdom.new()

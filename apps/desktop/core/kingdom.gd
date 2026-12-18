@@ -44,7 +44,7 @@ func _reset() -> void:
 		"cohorts": {"children": [], "adults": [240, 300, 360, 420, 480, 540, 600, 714], "elders": [800, 850]},
 		"outpost_garrison": 0, "summary": "", "summary_done": false,
 		"generation": 1, "legacy_receipt": "", "legacy_preview": {},
-		"retire_pending": false, "carry_points": 0,
+		"retire_pending": false, "carry_points": 0, "carry_total": 0, "carry_alloc": {"farm": 0, "housing": 0, "forge": 0},
 		"events_active": [], "event_meta": {},
 		"threats": {"ruins": {"months": 0, "cooldown": 0, "warning": false}, "mine": {"months": 0, "cooldown": 0, "warning": false}},
 		"demon_level": 0})
@@ -114,21 +114,23 @@ func emergency_points() -> Dictionary:
 func _skills_view() -> Dictionary:
 	var catalog: Dictionary = _skills.catalog()
 	var unlocked: Dictionary = _skills.snapshot().unlocked
+	var remaining: int = int(_state.get("carry_points", 0))
 	var result: Dictionary = {}
 	for tree_id in catalog:
 		var earned: int = _earned_points(tree_id)
-		var carry: int = int(_state.get("carry_points", 0))
-		var effective: int = earned + carry
+		# 继承点分两部分：已划给本树的额度 carry_alloc[tree]，与尚未分配的余额 carry_points。
+		var alloc: int = int((_state.get("carry_alloc", {}) as Dictionary).get(tree_id, 0))
+		var check_points: int = earned + alloc + remaining
 		var spent: int = unlocked[tree_id].size()
 		var nodes: Array = []
 		for node in catalog[tree_id].nodes:
-			var problem: String = _skills.unlock_problem(tree_id, node.id, effective)
+			var problem: String = _skills.unlock_problem(tree_id, node.id, check_points)
 			var is_unlocked: bool = node.id in unlocked[tree_id]
 			nodes.append({"id": node.id, "name": node.name, "description": node.description,
 				"requires": node.requires, "cost": node.cost, "unlocked": is_unlocked,
 				"available": (not is_unlocked) and problem.is_empty(), "problem": problem})
-		result[tree_id] = {"name": catalog[tree_id].name, "earned": earned, "carry": carry, "spent": spent,
-			"available": maxi(0, effective - spent), "nodes": nodes}
+		result[tree_id] = {"name": catalog[tree_id].name, "earned": earned, "carry": alloc, "carry_remaining": remaining,
+			"spent": spent, "available": maxi(0, check_points - spent), "nodes": nodes}
 	return result
 
 func view() -> Dictionary:
@@ -170,6 +172,8 @@ func view() -> Dictionary:
 		"preview": preview_inheritance(),
 		"retire_pending": bool(_state.retire_pending),
 		"carry_points": int(_state.carry_points),
+		"carry_total": int(_state.carry_total),
+		"carry_alloc": (_state.get("carry_alloc", {}) as Dictionary).duplicate(),
 		"generation": int(_state.generation),
 		"game_id": _state.game_id,
 		"legacy_receipt": _state.legacy_receipt}
@@ -305,17 +309,30 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			if not tree is String or not node is String:
 				return _reply(false, "参数无效。")
 			var earned: int = _earned_points(tree)
+			var alloc: int = int((_state.get("carry_alloc", {}) as Dictionary).get(tree, 0))
 			var carry: int = int(_state.get("carry_points", 0))
 			var spent: int = (_skills.snapshot().unlocked.get(tree, []) as Array).size()
-			var effective: int = earned + carry
-			var problem: String = _skills.unlock_problem(tree, node, effective)
+			var allowed: int = earned + alloc
+			var allocated_now := false
+			var problem: String = _skills.unlock_problem(tree, node, allowed)
+			if not problem.is_empty() and allowed - spent <= 0 and carry > 0:
+				# 本树自有/已分配点已用完：从尚未分配的继承点余额划 1 点到本树，并记入本树额度。
+				if _skills.unlock_problem(tree, node, allowed + 1).is_empty():
+					alloc += 1
+					carry -= 1
+					allowed += 1
+					allocated_now = true
+					problem = ""
 			if not problem.is_empty():
 				return _reply(false, problem)
-			var unlocked: Dictionary = _skills.unlock(tree, node, effective)
+			var unlocked: Dictionary = _skills.unlock(tree, node, allowed)
 			if not unlocked.ok:
 				return _reply(false, unlocked.message)
-			if spent >= earned and carry > 0:
-				_state.carry_points = carry - 1
+			if allocated_now:
+				if not _state.get("carry_alloc") is Dictionary:
+					_state["carry_alloc"] = {"farm": 0, "housing": 0, "forge": 0}
+				_state.carry_alloc[tree] = alloc
+				_state.carry_points = carry
 			_record("研究完成：" + str(unlocked.message))
 		"dispatch":
 			var problem: String = dispatch_problem(args)
@@ -415,8 +432,8 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 				return _reply(false, "驻军人数必须是 1-99 的整数。")
 			if not _state.buildings.has("outpost_camp"):
 				return _reply(false, "尚未建成前哨营地。")
-			if int(count) > _home_troops():
-				return _reply(false, "可派驻的城内成年人不足（需扣除外派与已驻军）。")
+			if int(count) > _max_deployable():
+				return _reply(false, "可派驻的成年人不足（儿童与老人不可驻军，且城内至少留 1 名居民）。")
 			_state.outpost_garrison += int(count)
 			_record("前哨驻军增至%d人。" % int(_state.outpost_garrison))
 		"withdraw_garrison":
@@ -474,7 +491,9 @@ func act(command: String, args: Dictionary = {}) -> Dictionary:
 			_state.food = int(B.INITIAL.food) + int(preview.food)
 			_state.wood = int(B.INITIAL.wood) + int(preview.wood)
 			_state.ore = int(B.INITIAL.ore) + int(preview.ore)
+			_state.carry_total = int(preview.points)
 			_state.carry_points = int(preview.points)
+			_state.carry_alloc = {"farm": 0, "housing": 0, "forge": 0}
 			_state.generation = int(preview.get("next_generation", 2))
 			_state.legacy_receipt = receipt
 			_state.retire_pending = false
@@ -530,8 +549,8 @@ func dispatch_problem(args: Dictionary) -> String:
 		return "任务类型无效。"
 	if args.mode == "clear" and _state.progress[site] < 1:
 		return "先探索通过入口，才能清理。"
-	if not _integer(args.get("troops"), 2, _home_troops() - 1):
-		return "至少出征2人，并留1名居民在城内（已扣除驻军与外派）。"
+	if not _integer(args.get("troops"), 2, _max_deployable()):
+		return "至少出征2名成年人（儿童与老人不可出征，已扣除驻军与外派），并留1名居民在城内。"
 	var quote: Dictionary = expedition_quote(int(args.troops))
 	if _state.food < quote.food or _state.wood < quote.wood:
 		return "出征粮食或木材不足。"
@@ -748,18 +767,25 @@ func _cohort_total() -> int:
 func _children_count() -> int:
 	return (_state.get("cohorts", {}).get("children", []) as Array).size()
 
+## 只有成年人可出征/驻军；儿童与老人不可参军。老人仍耗粮、可承担轻职。
 func _available_soldiers() -> int:
-	return maxi(0, int(_state.population) - _children_count())
+	return (_state.get("cohorts", {}).get("adults", []) as Array).size()
 
 func _field_troops() -> int:
 	return int(_state.expedition.get("troops", 0))
 
-## 城内可调动的队伍：成年人 - 外派 - 驻军。
+## 城内可调动的成年队伍：成年人 - 外派 - 驻军。
 func _home_troops() -> int:
 	return maxi(0, _available_soldiers() - int(_state.get("outpost_garrison", 0)) - _field_troops())
 
+## 还能再外派/驻军多少人：只能从成年人中抽调，且城内至少留 1 名居民（任何年龄段）。
+func _max_deployable() -> int:
+	var adults_home: int = _available_soldiers() - int(_state.get("outpost_garrison", 0)) - _field_troops()
+	var residents_left: int = int(_state.population) - _field_troops() - int(_state.get("outpost_garrison", 0)) - 1
+	return maxi(0, mini(adults_home, residents_left))
+
 func _clamp_garrison() -> void:
-	var max_garrison: int = maxi(0, _available_soldiers() - _field_troops())
+	var max_garrison: int = maxi(0, mini(_available_soldiers() - _field_troops(), int(_state.population) - _field_troops() - 1))
 	if int(_state.get("outpost_garrison", 0)) > max_garrison:
 		_state.outpost_garrison = max_garrison
 
@@ -1207,7 +1233,11 @@ func preview_inheritance() -> Dictionary:
 	var wood := mini(20, int(floor(int(_state.wood) * 0.1)))
 	var ore := mini(8, int(floor(int(_state.ore) * 0.1)))
 	var skills := _skills_view()
-	var points := mini(2, int(skills.farm.available) + int(skills.housing.available) + int(skills.forge.available))
+	var owned_left := 0
+	for tree_id in ["farm", "housing", "forge"]:
+		var tree_view: Dictionary = skills.get(tree_id, {})
+		owned_left += maxi(0, int(tree_view.get("earned", 0)) + int(tree_view.get("carry", 0)) - int(tree_view.get("spent", 0)))
+	var points := mini(2, owned_left + int(_state.get("carry_points", 0)))
 	return {"food": food, "wood": wood, "ore": ore, "points": points, "next_generation": int(_state.generation) + 1}
 
 func _valid_base(s: Dictionary, skills) -> bool:
@@ -1284,7 +1314,19 @@ func _valid_base(s: Dictionary, skills) -> bool:
 		return false
 	if not _integer(s.get("event_seed"), 0, 100000000):
 		return false
-	if not s.get("retire_pending") is bool or not _integer(s.get("carry_points"), 0, 2):
+	if not s.get("retire_pending") is bool:
+		return false
+	if not _integer(s.get("carry_total"), 0, 2) or not _integer(s.get("carry_points"), 0, 2):
+		return false
+	var carry_alloc = s.get("carry_alloc")
+	if not carry_alloc is Dictionary:
+		return false
+	var carry_alloc_sum := 0
+	for tree_key in ["farm", "housing", "forge"]:
+		if not _integer(carry_alloc.get(tree_key), 0, 2):
+			return false
+		carry_alloc_sum += int(carry_alloc[tree_key])
+	if carry_alloc_sum + int(s.get("carry_points")) != int(s.get("carry_total")):
 		return false
 	if not _valid_content(s):
 		return false
@@ -1310,6 +1352,8 @@ func _migrate_state(s: Dictionary) -> void:
 	if not s.has("legacy_preview"): s["legacy_preview"] = {}
 	if not s.has("retire_pending"): s["retire_pending"] = false
 	if not s.has("carry_points"): s["carry_points"] = 0
+	if not s.has("carry_total"): s["carry_total"] = int(s["carry_points"])
+	if not s.get("carry_alloc") is Dictionary: s["carry_alloc"] = {"farm": 0, "housing": 0, "forge": 0}
 	if not s.has("events_active"): s["events_active"] = []
 	if not s.has("event_meta"): s["event_meta"] = {}
 	if not s.has("threats"): s["threats"] = {"ruins": {"months": 0, "cooldown": 0, "warning": false}, "mine": {"months": 0, "cooldown": 0, "warning": false}}
@@ -1335,6 +1379,31 @@ func _normalize(value: Variant) -> Variant:
 		return int(value)
 	return value
 
+## 继承点三件套迁移：继承总额、每树已分配额度、可用余额。
+## 旧档（无 carry_total/carry_alloc）按已解锁节点与自有额度重建每树已用，不重领、不凭空加点。
+func _carry_info_for(value: Dictionary, earned: Dictionary) -> Dictionary:
+	var raw_total = value.get("carry_total")
+	var raw_remaining = value.get("carry_points")
+	var raw_alloc = value.get("carry_alloc")
+	var remaining_int: int = int(raw_remaining) if (raw_remaining is int or raw_remaining is float) else 0
+	if (raw_total is int or raw_total is float) and raw_alloc is Dictionary:
+		var alloc: Dictionary = {}
+		for tree_key in ["farm", "housing", "forge"]:
+			var item = raw_alloc.get(tree_key, 0)
+			alloc[tree_key] = int(item) if (item is int or item is float) else -1
+		return {"total": int(raw_total), "remaining": remaining_int, "alloc": alloc}
+	var unlocked: Dictionary = (value.get("skills", {}) as Dictionary).get("unlocked", {})
+	var rebuilt := {"farm": 0, "housing": 0, "forge": 0}
+	var used := 0
+	for tree_key in ["farm", "housing", "forge"]:
+		var nodes = unlocked.get(tree_key, [])
+		var spent_now: int = (nodes as Array).size() if nodes is Array else 0
+		var tree_used: int = maxi(0, spent_now - int(earned.get(tree_key, 0)))
+		rebuilt[tree_key] = tree_used
+		used += tree_used
+	var total: int = mini(2, remaining_int + used)
+	return {"total": total, "remaining": maxi(0, total - used), "alloc": rebuilt}
+
 func import_snapshot(value: Variant) -> bool:
 	if not value is Dictionary:
 		return false
@@ -1349,8 +1418,8 @@ func import_snapshot(value: Variant) -> bool:
 	var earned: Dictionary = {"farm": int(value.get("agriculture", 0)),
 		"housing": int(value.get("housing_level", 0)), "forge": int(value.get("forge", 0))}
 	var temp_skills = BuildingSkills.new()
-	var carry_for_restore := int(value.get("carry_points", 0)) if value.get("carry_points") is int or value.get("carry_points") is float else 0
-	if not temp_skills.restore(skills_snapshot, earned, carry_for_restore):
+	var carry_info: Dictionary = _carry_info_for(value, earned)
+	if not temp_skills.restore(skills_snapshot, earned, int(carry_info.total), carry_info.alloc):
 		return false
 	var temp_farm = FarmBuffer.new()
 	if not temp_farm.restore(farm_snapshot) or farm_snapshot.month != value.months:
@@ -1363,9 +1432,18 @@ func import_snapshot(value: Variant) -> bool:
 	base.erase("skills")
 	base.erase("clock")
 	base.erase("journey")
+	base["carry_total"] = int(carry_info.total)
+	base["carry_points"] = int(carry_info.remaining)
+	base["carry_alloc"] = (carry_info.alloc as Dictionary).duplicate()
 	_migrate_state(base)
 	if not _valid_base(base, temp_skills):
 		return false
+	# 已花掉的继承点必须落在该树已分配额度内（不重复扣减、不凭空加点）。
+	var unlocked_now: Dictionary = temp_skills.snapshot().unlocked
+	for tree_key in ["farm", "housing", "forge"]:
+		var spent_now: int = (unlocked_now.get(tree_key, []) as Array).size()
+		if maxi(0, spent_now - int(earned.get(tree_key, 0))) > int(carry_info.alloc.get(tree_key, 0)):
+			return false
 	_state = _normalize(base)
 	var journey_value = value.get("journey")
 	if journey_value is Dictionary:

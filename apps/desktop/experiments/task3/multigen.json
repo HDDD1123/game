@@ -1,5 +1,5 @@
 {
-  "fingerprint": "f970910e763a15617495946e61eb651254a48c2ec743ecfec9533345a897622d",
+  "fingerprint": "ac2e4fe1ea053a4b8a8e2d3cd621b0413b5f9907adf452ee3265496aa4f05f02",
   "gen1": {
     "checkpoint": {
       "final": {
@@ -115,7 +115,7 @@
       "wood": 20
     }
   },
-  "generated": "2026-12-17T12:02:11",
+  "generated": "2026-12-18T11:26:25",
   "legacy": {
     "food": 30,
     "ore": 0,

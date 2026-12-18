@@ -87,7 +87,7 @@ func _initialize() -> void:
 	check(game.snapshot().expedition.is_empty() and game.snapshot().ore == 117, "clear returns after one room")
 	if not game.snapshot().pending.is_empty():
 		game.act("reject_refugees", {"event_id": game.snapshot().pending.id})
-	check(game.act("dispatch", {"site": "mine", "mode": "explore", "troops": 8}).ok, "unlocked mine accepts expedition")
+	check(game.act("dispatch", {"site": "mine", "mode": "explore", "troops": 8}).ok, "unlocked mine accepts expedition (8 adults)")
 	for step in range(3): settle(game)
 	check(game.snapshot().progress.mine == 3 and game.snapshot().ore == 147, "mine three rooms return thirty ore exactly once")
 	check(game.snapshot().expedition.is_empty() and game.snapshot().population == 8, "mine casualties persist on return")
@@ -97,7 +97,7 @@ func _initialize() -> void:
 	weak.act("advance_month")
 	check(weak.snapshot().expedition.is_empty() and weak.snapshot().population == 8 and weak.snapshot().ore == 0, "wipeout removes troops and loses loot")
 	var starving = Kingdom.new()
-	starving.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 9})
+	starving.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 8})
 	var starved: Dictionary = starving.snapshot()
 	starved.food = 0
 	check(starving.import_snapshot(starved), "famine with expedition fixture")

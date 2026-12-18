@@ -100,17 +100,25 @@ func snapshot() -> Dictionary:
 func _integer(value: Variant, low: int, high: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value >= low and value <= high and float(value) == floor(float(value))
 
-func restore(value: Variant, earned_points: Dictionary, bonus_points: int = 0) -> bool:
+func restore(value: Variant, earned_points: Dictionary, bonus_total: int = 0, bonus_alloc: Dictionary = {}) -> bool:
 	if not value is Dictionary or value.get("version") != 1 or not value.get("unlocked") is Dictionary:
 		return false
 	if value.unlocked.size() != TREES.size():
 		return false
 	var total_extra := 0
+	var alloc_sum := 0
 	for tree_id in TREES:
 		var nodes = value.unlocked.get(tree_id)
 		if not nodes is Array or nodes.size() > TREES[tree_id].nodes.size():
 			return false
-		if not _integer(earned_points.get(tree_id), 0, 100000000) or nodes.size() > int(earned_points[tree_id]) + bonus_points:
+		var alloc_tree: int = 0
+		if bonus_alloc is Dictionary:
+			var raw_alloc = bonus_alloc.get(tree_id, 0)
+			if not (raw_alloc is int or raw_alloc is float) or float(raw_alloc) != floor(float(raw_alloc)) or raw_alloc < 0 or raw_alloc > 2:
+				return false
+			alloc_tree = int(raw_alloc)
+		alloc_sum += alloc_tree
+		if not _integer(earned_points.get(tree_id), 0, 100000000) or nodes.size() > int(earned_points[tree_id]) + alloc_tree:
 			return false
 		total_extra += maxi(0, nodes.size() - int(earned_points[tree_id]))
 		var seen: Array = []
@@ -124,7 +132,7 @@ func restore(value: Variant, earned_points: Dictionary, bonus_points: int = 0) -
 				if prerequisite not in nodes:
 					return false
 			seen.append(node_id)
-	if total_extra > bonus_points:
+	if total_extra > bonus_total or alloc_sum > bonus_total:
 		return false
 	_unlocked = value.unlocked.duplicate(true)
 	return true

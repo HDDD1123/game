@@ -44,7 +44,7 @@ func _initialize() -> void:
 	check(bool(g.view().features.content_mode), "新局启用 2.1 内容")
 	_advance(g, true)
 	check(int(g.snapshot().months) == 1 and int(g.snapshot().population) == 14, "第1月接纳 4 人")
-	check(g.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 12}).ok, "派 12 人探索废墟")
+	check(g.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 12}).ok, "派 12 名成年人探索废墟（老人留守）")
 	for i in range(3):
 		_advance(g, false)
 	check(int(g.snapshot().progress.ruins) == 3, "第4次月结后废墟三层已通")
@@ -79,7 +79,7 @@ func _initialize() -> void:
 	var h = Kingdom.new()
 	h.act("new_game", {"enable_content_preview": true})
 	_advance(h, true)
-	check(h.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 12}).ok, "边境局派 12 人探索废墟")
+	check(h.act("dispatch", {"site": "ruins", "mode": "explore", "troops": 12}).ok, "边境局派 12 名成年人探索废墟")
 	for i in range(3):
 		_advance(h, false)
 	check(int(h.snapshot().progress.ruins) == 3, "边境局废墟三层已通")

@@ -268,6 +268,10 @@ func _build_street() -> void:
 	street_reject_button = _button(street_events, "拒绝", func(): _act("reject_refugees", {"event_id": displayed_event_id}))
 	street_housing_button = _button(street_events, "扩建住房", func(): _open_detail("housing"))
 	street_notice = _label(street_root)
+	# 缺粮/来访提示可能很长：任意位置断行并铺满可用宽度，避免窄窗（720/960）越界。
+	street_notice.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	street_notice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	street_notice.clip_text = false
 	for slot in slots:
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(0, 84)
@@ -460,6 +464,8 @@ func _render_skills(v: Dictionary = {}) -> void:
 			continue
 		var view_tree: Dictionary = v.skills.get(tree_id, {})
 		var header_text := "%s（累计 %d / 可用 %d）" % [tree.get("name", tree_id), int(view_tree.get("earned", 0)), int(view_tree.get("available", 0))]
+		if int(v.get("carry_total", 0)) > 0 and tree_id in ["farm", "housing", "forge"]:
+			header_text += "，继承点 %d（余额 %d）" % [int(v.get("carry_total", 0)), int(v.get("carry_points", 0))]
 		if tree_id in ["trading_post", "outpost_camp"]:
 			header_text = "%s（预览内容，等待核心接线）" % tree.get("name", tree_id)
 		skill_headers[tree_id].text = header_text
