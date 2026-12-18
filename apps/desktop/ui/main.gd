@@ -15,6 +15,8 @@ var catalog = preload("res://core/content/content_catalog.gd").new()
 var history = preload("res://platform/narrative/history_renderer.gd").new()
 var guide = preload("res://ui/onboarding/onboarding_model.gd").new()
 var auto_button: Button
+var events_button: Button
+var journey_button: Button
 var game = Kingdom.new()
 var saves = SaveStore.new()
 var _save_wired := false
@@ -180,6 +182,10 @@ func _build_normal() -> void:
 	pin_check.toggled.connect(_on_pin_toggled)
 	toolbar.add_child(pin_check)
 	_button(toolbar, "收起街景", func(): _toggle_street())
+	journey_button = _button(toolbar, "目标", func(): _open_overlay("目标与路线", _fill_journey))
+	events_button = _button(toolbar, "事件", func(): _open_overlay("事件与威胁", _fill_events))
+	journey_button.tooltip_text = "路线目标、驻军、阶段小结与二代交接。"
+	events_button.tooltip_text = "随机事件与地下城威胁：重大事件需先在此处理，时间才会继续。"
 	stats = _label(normal_root)
 	economy = _label(normal_root)
 	forecast_label = _label(normal_root)
@@ -582,6 +588,19 @@ func _refresh(s: Dictionary = {}, v: Dictionary = {}) -> void:
 	event_label.text = "%d名流民等待决定，时间暂停。%s" % [s.pending.visitors, _refugee_text(v.refugees)] if not s.pending.is_empty() else "下次来访：%s，%d人。" % [game.date_label(v.next_refugees.month), v.next_refugees.visitors]
 	if s.ended:
 		event_label.text = "王国已无居民，请读档或重新开始。"
+	var active_events: Array = v.get("events", {}).get("active", [])
+	var major_pending := 0
+	for active in active_events:
+		if bool(active.get("major", false)):
+			major_pending += 1
+	if not s.ended and not active_events.is_empty():
+		event_label.text += " ｜ 有 %d 个待决事件%s，点「事件」处理。" % [active_events.size(), "（重大事件·时间暂停）" if major_pending > 0 else ""]
+	event_label.add_theme_color_override("font_color", Color("9e3228") if major_pending > 0 or s.ended else Color("263b31"))
+	if events_button != null:
+		events_button.text = ("事件(%d)" % active_events.size()) if not active_events.is_empty() else "事件"
+		events_button.add_theme_color_override("font_color", Color("9e3228") if major_pending > 0 else Color("263b31"))
+	if journey_button != null:
+		journey_button.text = "目标" + (" ★" if not str(v.get("summary", "")).is_empty() else "")
 	accept_button.disabled = s.ended or s.pending.is_empty() or s.population + s.pending.get("visitors", 0) > v.housing_capacity
 	reject_button.disabled = s.ended or s.pending.is_empty()
 	auto_button.text = "暂停走时" if v.clock.running else "自动走时"
