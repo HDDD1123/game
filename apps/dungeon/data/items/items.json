@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "item_id": "fragment_zeno",
+      "name": "芝诺的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「芝诺的乌龟」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_zeno",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "damage_cap_ratio",
+          "op": "add",
+          "value": 0.5,
+          "description": "碎片直接使用（本次远征临时生效）"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_zeno",
+      "name": "芝诺之壳",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由芝诺的碎片加工而成：单次受到的伤害不超过当前生命的一半（测试效果）。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_zeno",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "damage_cap_ratio",
+          "op": "add",
+          "value": 0.5,
+          "description": "加工后的悖论饰品（后续远征可装备）"
+        }
+      ]
+    },
+    {
+      "item_id": "fragment_theseus",
+      "name": "忒修斯的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「忒修斯之船」后获得。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_theseus",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "periodic_copy_power",
+          "op": "add",
+          "value": 1,
+          "description": "碎片直接使用（本次远征临时生效）"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_theseus",
+      "name": "忒修斯之舵",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由忒修斯的碎片加工而成：周期性复制部分增益（测试效果）。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_theseus",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "periodic_copy_power",
+          "op": "add",
+          "value": 1,
+          "description": "加工后的悖论饰品（后续远征可装备）"
+        }
+      ]
+    },
+    {
+      "item_id": "fragment_schrodinger",
+      "name": "薛定谔的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「薛定谔的猫」后获得。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_schrodinger",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "quantum_double_chance",
+          "op": "add",
+          "value": 0.25,
+          "description": "碎片直接使用（本次远征临时生效）"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_schrodinger",
+      "name": "薛定谔的盒",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由薛定谔的碎片加工而成：造成伤害有概率翻倍（测试效果）。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_schrodinger",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "quantum_double_chance",
+          "op": "add",
+          "value": 0.25,
+          "description": "加工后的悖论饰品（后续远征可装备）"
+        }
+      ]
+    },
+    {
+      "item_id": "fragment_observer",
+      "name": "观察者的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「观察者效应」后获得。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_observer",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "observed_damage_reduction",
+          "op": "add",
+          "value": 0.1,
+          "description": "碎片直接使用（本次远征临时生效）"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_observer",
+      "name": "观察者之镜",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由观察者的碎片加工而成：被集火时获得减伤（测试效果）。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_observer",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "observed_damage_reduction",
+          "op": "add",
+          "value": 0.1,
+          "description": "加工后的悖论饰品（后续远征可装备）"
+        }
+      ]
+    },
+    {
+      "item_id": "material_mana_dust",
+      "name": "魔力尘埃",
+      "kind": "material",
+      "rarity": "common",
+      "stackable": true,
+      "description": "测试用特殊材料。",
+      "effects": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "note": "战斗请求样例（由远征请求与关卡样例生成）",
+  "request": {
+    "battle_id": "battle_exp_sample_0001_s01",
+    "expedition_id": "exp_sample_0001",
+    "stage_id": "stage_forest_01",
+    "friendly_units": [
+      {
+        "unit_id": "squad_militia_a",
+        "squad_id": "squad_militia_a",
+        "profession_id": "unit_militia",
+        "count": 6,
+        "soldier_ids": [
+          "soldier_s_0001",
+          "soldier_s_0002",
+          "soldier_s_0003",
+          "soldier_s_0004",
+          "soldier_s_0005",
+          "soldier_s_0006"
+        ],
+        "stats": {
+          "hp": 30,
+          "attack": 5,
+          "defense": 2,
+          "speed": 4,
+          "attack_range": 1
+        }
+      },
+      {
+        "unit_id": "squad_archer_a",
+        "squad_id": "squad_archer_a",
+        "profession_id": "unit_archer",
+        "count": 2,
+        "soldier_ids": [
+          "soldier_s_0007",
+          "soldier_s_0008"
+        ],
+        "stats": {
+          "hp": 22,
+          "attack": 8,
+          "defense": 1,
+          "speed": 5,
+          "attack_range": 3
+        }
+      },
+      {
+        "unit_id": "squad_shield_a",
+        "squad_id": "squad_shield_a",
+        "profession_id": "unit_shield",
+        "count": 1,
+        "soldier_ids": [
+          "soldier_s_0009"
+        ],
+        "stats": {
+          "hp": 60,
+          "attack": 3,
+          "defense": 7,
+          "speed": 3,
+          "attack_range": 1
+        }
+      },
+      {
+        "unit_id": "squad_healer_a",
+        "squad_id": "squad_healer_a",
+        "profession_id": "unit_healer",
+        "count": 1,
+        "soldier_ids": [
+          "soldier_s_0010"
+        ],
+        "stats": {
+          "hp": 20,
+          "attack": 2,
+          "defense": 1,
+          "speed": 3,
+          "attack_range": 2
+        }
+      }
+    ],
+    "enemy_units": [
+      {
+        "unit_id": "enemy_goblin",
+        "count": 2,
+        "stats": {
+          "hp": 12,
+          "attack": 4,
+          "defense": 0
+        }
+      }
+    ],
+    "formation": {
+      "positions": {
+        "squad_militia_a": 4,
+        "squad_archer_a": 1,
+        "squad_shield_a": 3,
+        "squad_healer_a": 0
+      }
+    },
+    "battlefield_config": {
+      "width": 8,
+      "height": 4
+    },
+    "active_modifiers": [],
+    "random_seed": 20261228
+  }
+}

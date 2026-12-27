@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "note": "DSH6 临时占位；DSH2 的 data/talents 正式数据交付后替换。",
+  "talents": [
+    {
+      "talent_id": "talent_marshal",
+      "name": "元帅",
+      "level": 1,
+      "role": "command",
+      "traits": [],
+      "active_skills": [
+        "skill_rally"
+      ],
+      "passive_skills": [
+        "passive_marshal"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [
+        "auto_expedition"
+      ],
+      "battle_status": {
+        "present": false
+      }
+    },
+    {
+      "talent_id": "talent_ranger",
+      "name": "游侠",
+      "level": 1,
+      "role": "ranged",
+      "traits": [],
+      "active_skills": [
+        "skill_volley"
+      ],
+      "passive_skills": [
+        "passive_ranger"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      }
+    },
+    {
+      "talent_id": "talent_guardian",
+      "name": "守望者",
+      "level": 1,
+      "role": "defender",
+      "traits": [],
+      "active_skills": [
+        "skill_bulwark"
+      ],
+      "passive_skills": [
+        "passive_guardian"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      }
+    },
+    {
+      "talent_id": "talent_summoner",
+      "name": "唤灵者",
+      "level": 1,
+      "role": "summoner",
+      "traits": [],
+      "active_skills": [
+        "skill_raise"
+      ],
+      "passive_skills": [
+        "passive_summoner"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [
+        "auto_expedition"
+      ],
+      "battle_status": {
+        "present": false
+      }
+    },
+    {
+      "talent_id": "talent_banner",
+      "name": "掌旗官",
+      "level": 1,
+      "role": "support",
+      "traits": [],
+      "active_skills": [
+        "skill_banner"
+      ],
+      "passive_skills": [
+        "passive_banner"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      }
+    },
+    {
+      "talent_id": "talent_scholar",
+      "name": "学士",
+      "level": 1,
+      "role": "utility",
+      "traits": [],
+      "active_skills": [
+        "skill_analyze"
+      ],
+      "passive_skills": [
+        "passive_scholar"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [
+        "auto_expedition"
+      ],
+      "battle_status": {
+        "present": false
+      }
+    }
+  ]
+}

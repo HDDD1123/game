@@ -1,0 +1,30 @@
+{
+  "preset_id": "preset_high_level",
+  "label": "高等级测试队伍",
+  "description": "10 名 12 级剑士，资源充足。",
+  "provisional": true,
+  "warehouse_resources": {
+    "food": 200,
+    "wood": 150,
+    "ore": 60
+  },
+  "talents": [
+    "talent_marshal",
+    "talent_ranger"
+  ],
+  "barracks_experience": 0,
+  "soldier_specs": [
+    {
+      "profession_id": "unit_swordsman",
+      "count": 10,
+      "age_kind": "adult",
+      "level": 12
+    }
+  ],
+  "request_supplies": {
+    "food": 12
+  },
+  "dungeon_id": "dungeon_forest_ruins",
+  "start_stage": 1,
+  "random_seed": 20261227
+}

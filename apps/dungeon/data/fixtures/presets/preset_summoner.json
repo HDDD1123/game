@@ -1,0 +1,42 @@
+{
+  "preset_id": "preset_summoner",
+  "label": "召唤流队伍",
+  "description": "（占位）民兵 4、牧师 2、弓箭手 1；人才用唤灵者占位。",
+  "provisional": true,
+  "warehouse_resources": {
+    "food": 120,
+    "wood": 80,
+    "ore": 20
+  },
+  "talents": [
+    "talent_summoner",
+    "talent_banner"
+  ],
+  "barracks_experience": 0,
+  "soldier_specs": [
+    {
+      "profession_id": "unit_militia",
+      "count": 4,
+      "age_kind": "adult",
+      "level": 1
+    },
+    {
+      "profession_id": "unit_healer",
+      "count": 2,
+      "age_kind": "adult",
+      "level": 1
+    },
+    {
+      "profession_id": "unit_archer",
+      "count": 1,
+      "age_kind": "adult",
+      "level": 1
+    }
+  ],
+  "request_supplies": {
+    "food": 12
+  },
+  "dungeon_id": "dungeon_forest_ruins",
+  "start_stage": 1,
+  "random_seed": 20261227
+}

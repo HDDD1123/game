@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "save_kind": "normal_starter",
+  "kingdom_id": "kingdom_demo_001",
+  "generation_id": "generation_001",
+  "warehouse": {
+    "resources": {
+      "food": 60,
+      "wood": 40,
+      "ore": 10
+    },
+    "materials": {},
+    "fragments": {},
+    "equipment": {},
+    "accessories": {}
+  },
+  "soldiers": {
+    "soldier_ns_0001": {
+      "soldier_id": "soldier_ns_0001",
+      "age": 258,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0002": {
+      "soldier_id": "soldier_ns_0002",
+      "age": 276,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0003": {
+      "soldier_id": "soldier_ns_0003",
+      "age": 294,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0004": {
+      "soldier_id": "soldier_ns_0004",
+      "age": 312,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0005": {
+      "soldier_id": "soldier_ns_0005",
+      "age": 330,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0006": {
+      "soldier_id": "soldier_ns_0006",
+      "age": 348,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0007": {
+      "soldier_id": "soldier_ns_0007",
+      "age": 366,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0008": {
+      "soldier_id": "soldier_ns_0008",
+      "age": 384,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0009": {
+      "soldier_id": "soldier_ns_0009",
+      "age": 402,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    },
+    "soldier_ns_0010": {
+      "soldier_id": "soldier_ns_0010",
+      "age": 420,
+      "age_stage": "adult",
+      "profession_id": "unit_militia",
+      "level": 1,
+      "experience": 0,
+      "lifetime_experience": 0,
+      "health_status": "healthy",
+      "equipment_ids": [],
+      "traits": [],
+      "is_alive": true
+    }
+  },
+  "talents": {
+    "talent_marshal": {
+      "talent_id": "talent_marshal",
+      "name": "元帅",
+      "level": 1,
+      "role": "command",
+      "traits": [],
+      "active_skills": [
+        "skill_rally"
+      ],
+      "passive_skills": [
+        "passive_marshal"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [
+        "auto_expedition"
+      ],
+      "battle_status": {
+        "present": false
+      }
+    }
+  },
+  "barracks": {
+    "experience": 0
+  },
+  "dungeon_progress": {},
+  "permanent": {
+    "rewards": []
+  },
+  "equipped": {},
+  "expedition": {},
+  "settlements": {},
+  "history": []
+}

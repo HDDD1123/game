@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "note": "DSH6 临时样例关卡；DSH4 的 data/dungeons 正式数据交付后替换。数值为测试值。",
+  "dungeon_id": "dungeon_forest_ruins",
+  "name": "林间废墟（临时样例）",
+  "mode": "dungeon",
+  "description": "三关临时样例：普通、精英、首领。用于独立跑通远征流程。",
+  "stages": [
+    {
+      "stage_id": "stage_forest_01",
+      "name": "藤蔓入口",
+      "kind": "normal",
+      "checkpoint": false,
+      "enemy_units": [
+        {
+          "unit_id": "enemy_goblin",
+          "count": 2,
+          "stats": {
+            "hp": 12,
+            "attack": 4,
+            "defense": 0
+          }
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "fragment_chance": {
+        "manual": 0.12,
+        "auto": 0.03
+      },
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ],
+      "supply_cost": {
+        "food": 1
+      }
+    },
+    {
+      "stage_id": "stage_forest_02",
+      "name": "倒塌回廊",
+      "kind": "elite",
+      "checkpoint": true,
+      "enemy_units": [
+        {
+          "unit_id": "enemy_goblin",
+          "count": 2,
+          "stats": {
+            "hp": 12,
+            "attack": 4,
+            "defense": 0
+          }
+        },
+        {
+          "unit_id": "enemy_archer",
+          "count": 1,
+          "stats": {
+            "hp": 10,
+            "attack": 6,
+            "defense": 0
+          }
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "fragment_chance": {
+        "manual": 0.25,
+        "auto": 0.06
+      },
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 6
+        }
+      ],
+      "supply_cost": {
+        "food": 1
+      }
+    },
+    {
+      "stage_id": "stage_forest_03",
+      "name": "守门魔物",
+      "kind": "boss",
+      "checkpoint": false,
+      "enemy_units": [
+        {
+          "unit_id": "enemy_boss_treant",
+          "count": 1,
+          "stats": {
+            "hp": 40,
+            "attack": 5,
+            "defense": 2
+          }
+        }
+      ],
+      "reward_table": "tbl_forest_boss",
+      "fragment_chance": {
+        "manual": 0.5,
+        "auto": 0.1
+      },
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 10
+        }
+      ],
+      "supply_cost": {
+        "food": 1
+      }
+    }
+  ],
+  "infinite": {
+    "stage_id_prefix": "stage_infinite_",
+    "enemy_scaling": {
+      "hp": 0.08,
+      "attack": 0.05
+    },
+    "depth_reward_scale": 0.05
+  }
+}

@@ -1,0 +1,25 @@
+; 桌面王国 · 地下城独立测试版（Dungeon Prototype D0.9）
+; 独立工程：与 apps/desktop (2.1) 不共享场景、不共享 user:// 目录、不共享存档文件名。
+config_version=5
+
+[application]
+
+config/name="Dungeon Prototype D0.9"
+config/version="d0.9-dev"
+run/main_scene="res://ui/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=30
+config/description="桌面王国地下城独立原型：数据接口、战利品、远征结算、存档与整合（DSH6）。"
+
+[display]
+
+window/size/viewport_width=1000
+window/size/viewport_height=720
+window/size/window_width_override=1000
+window/size/window_height_override=720
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.94, 0.93, 0.88, 1)

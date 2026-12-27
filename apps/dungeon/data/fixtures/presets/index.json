@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "presets": [
+    {
+      "preset_id": "preset_novice",
+      "label": "基础新手队伍",
+      "description": "10 名成年民兵，普通资源。模拟正常开局。"
+    },
+    {
+      "preset_id": "preset_balanced",
+      "label": "均衡队伍",
+      "description": "民兵 4、盾兵 2、弓箭手 2、牧师 1。"
+    },
+    {
+      "preset_id": "preset_archer",
+      "label": "弓箭手队伍",
+      "description": "弓箭手 8、盾兵 2、牧师 1。"
+    },
+    {
+      "preset_id": "preset_armored",
+      "label": "高防御队伍",
+      "description": "盾兵 6、长枪兵 2、牧师 2。"
+    },
+    {
+      "preset_id": "preset_summoner",
+      "label": "召唤流队伍",
+      "description": "（占位）民兵 4、牧师 2、弓箭手 1；人才用唤灵者占位。"
+    },
+    {
+      "preset_id": "preset_high_level",
+      "label": "高等级测试队伍",
+      "description": "10 名 12 级剑士，资源充足。"
+    },
+    {
+      "preset_id": "preset_low_resource",
+      "label": "低资源濒临失败队伍",
+      "description": "3 名 1 级民兵，补给只够两关。"
+    },
+    {
+      "preset_id": "preset_population",
+      "label": "含儿童、成人、老人的人口验证队伍",
+      "description": "成年 6、儿童 2、老人 2；儿童与老人不得参战。"
+    }
+  ]
+}

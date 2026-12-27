@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "note": "合法远征请求样例",
+  "request": {
+    "schema_version": 1,
+    "expedition_id": "exp_sample_0001",
+    "kingdom_id": "kingdom_demo_001",
+    "generation_id": "generation_001",
+    "dungeon_id": "dungeon_forest_ruins",
+    "mode": "dungeon",
+    "control_mode": "manual",
+    "start_checkpoint_id": "",
+    "start_stage": 1,
+    "random_seed": 20261227,
+    "party": [
+      {
+        "squad_id": "squad_militia_a",
+        "profession_id": "unit_militia",
+        "soldier_ids": [
+          "soldier_s_0001",
+          "soldier_s_0002",
+          "soldier_s_0003",
+          "soldier_s_0004",
+          "soldier_s_0005",
+          "soldier_s_0006"
+        ],
+        "initial_count": 6,
+        "alive_count": 6,
+        "injured_count": 0,
+        "dead_count": 0,
+        "formation_position": 4,
+        "base_stats": {},
+        "modifiers": [],
+        "skill_ids": [],
+        "equipment_ids": []
+      },
+      {
+        "squad_id": "squad_archer_a",
+        "profession_id": "unit_archer",
+        "soldier_ids": [
+          "soldier_s_0007",
+          "soldier_s_0008"
+        ],
+        "initial_count": 2,
+        "alive_count": 2,
+        "injured_count": 0,
+        "dead_count": 0,
+        "formation_position": 1,
+        "base_stats": {},
+        "modifiers": [],
+        "skill_ids": [],
+        "equipment_ids": []
+      },
+      {
+        "squad_id": "squad_shield_a",
+        "profession_id": "unit_shield",
+        "soldier_ids": [
+          "soldier_s_0009"
+        ],
+        "initial_count": 1,
+        "alive_count": 1,
+        "injured_count": 0,
+        "dead_count": 0,
+        "formation_position": 3,
+        "base_stats": {},
+        "modifiers": [],
+        "skill_ids": [],
+        "equipment_ids": []
+      },
+      {
+        "squad_id": "squad_healer_a",
+        "profession_id": "unit_healer",
+        "soldier_ids": [
+          "soldier_s_0010"
+        ],
+        "initial_count": 1,
+        "alive_count": 1,
+        "injured_count": 0,
+        "dead_count": 0,
+        "formation_position": 0,
+        "base_stats": {},
+        "modifiers": [],
+        "skill_ids": [],
+        "equipment_ids": []
+      }
+    ],
+    "talents": [
+      "talent_marshal"
+    ],
+    "equipment": [],
+    "accessories": [],
+    "supplies": {
+      "food": 20
+    },
+    "building_modifiers": [],
+    "research_modifiers": [],
+    "permanent_modifiers": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "recipe_id": "recipe_zeno",
+      "fragment_id": "fragment_zeno",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_zeno"
+    },
+    {
+      "recipe_id": "recipe_theseus",
+      "fragment_id": "fragment_theseus",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_theseus"
+    },
+    {
+      "recipe_id": "recipe_schrodinger",
+      "fragment_id": "fragment_schrodinger",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_schrodinger"
+    },
+    {
+      "recipe_id": "recipe_observer",
+      "fragment_id": "fragment_observer",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_observer"
+    }
+  ]
+}

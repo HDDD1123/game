@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "note": "战斗结果样例（模拟，非真实战斗）",
+  "result": {
+    "battle_id": "battle_exp_sample_0001_s01",
+    "result": "win",
+    "duration": 12,
+    "surviving_units": [
+      {
+        "squad_id": "squad_militia_a",
+        "alive_count": 5,
+        "injured_count": 1
+      },
+      {
+        "squad_id": "squad_archer_a",
+        "alive_count": 2,
+        "injured_count": 0
+      },
+      {
+        "squad_id": "squad_shield_a",
+        "alive_count": 1,
+        "injured_count": 0
+      },
+      {
+        "squad_id": "squad_healer_a",
+        "alive_count": 1,
+        "injured_count": 0
+      }
+    ],
+    "dead_soldier_ids": [
+      "soldier_s_0006"
+    ],
+    "injured_soldier_ids": [
+      "soldier_s_0001"
+    ],
+    "talent_status": {
+      "talent_marshal": {
+        "alive": true
+      }
+    },
+    "remaining_health": {
+      "squad_militia_a": 21
+    },
+    "damage_statistics": {
+      "dealt": 120,
+      "taken": 45
+    },
+    "defeated_enemies": [
+      {
+        "unit_id": "enemy_goblin",
+        "count": 2
+      }
+    ],
+    "triggered_effects": [],
+    "event_log": [
+      "样例：第 1 回合，友军接战。",
+      "样例：第 12 回合，敌方全灭。"
+    ],
+    "reward_facts": {
+      "stage_cleared": true,
+      "defeated_enemy_ids": [
+        "enemy_goblin"
+      ],
+      "first_clear": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "note": "暂定测试数值；集中配置，不写死在业务文件。负责人可调。",
+  "carry_ratios": {
+    "cleared": 1.0,
+    "ended": 1.0,
+    "retreated": 0.7,
+    "defeated": 0.3,
+    "wiped": 0.3
+  },
+  "experience": {
+    "win_per_battle": 10,
+    "loss_per_battle": 3,
+    "manual_ratio": 1.0,
+    "auto_ratio": 0.5,
+    "barracks_win_per_battle": 2,
+    "auto_barracks_experience_ratio": 0.0,
+    "level_experience_step": 100
+  },
+  "auto_first_clear_enabled": false,
+  "auto_checkpoint_unlock_enabled": false,
+  "auto_exclusive_rewards_enabled": false,
+  "reward_rounding": "round_half_up",
+  "infinite_depth_scale": 0.05
+}

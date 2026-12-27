@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "note": "模拟奖励（RewardData 列表）",
+  "rewards": [
+    {
+      "reward_id": "rw_sample_food",
+      "kind": "resource",
+      "target_id": "food",
+      "amount": 10,
+      "source": "stage"
+    },
+    {
+      "reward_id": "rw_sample_frag",
+      "kind": "fragment",
+      "target_id": "fragment_zeno",
+      "amount": 1,
+      "source": "stage"
+    },
+    {
+      "reward_id": "rw_sample_exp",
+      "kind": "soldier_experience",
+      "target_id": "soldier_s_0001",
+      "amount": 10,
+      "source": "stage"
+    }
+  ]
+}

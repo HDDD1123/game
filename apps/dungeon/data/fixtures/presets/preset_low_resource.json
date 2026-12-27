@@ -1,0 +1,29 @@
+{
+  "preset_id": "preset_low_resource",
+  "label": "低资源濒临失败队伍",
+  "description": "3 名 1 级民兵，补给只够两关。",
+  "provisional": true,
+  "warehouse_resources": {
+    "food": 5,
+    "wood": 2,
+    "ore": 0
+  },
+  "talents": [
+    "talent_marshal"
+  ],
+  "barracks_experience": 0,
+  "soldier_specs": [
+    {
+      "profession_id": "unit_militia",
+      "count": 3,
+      "age_kind": "adult",
+      "level": 1
+    }
+  ],
+  "request_supplies": {
+    "food": 2
+  },
+  "dungeon_id": "dungeon_forest_ruins",
+  "start_stage": 1,
+  "random_seed": 20261227
+}

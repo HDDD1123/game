@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "note": "测试数值，集中配置。",
+  "fragment_pool": [
+    "fragment_zeno",
+    "fragment_theseus",
+    "fragment_schrodinger",
+    "fragment_observer"
+  ],
+  "tables": {
+    "tbl_forest_normal": [
+      {
+        "kind": "resource",
+        "target_id": "food",
+        "min": 8,
+        "max": 12,
+        "chance": 1.0
+      },
+      {
+        "kind": "resource",
+        "target_id": "wood",
+        "min": 4,
+        "max": 6,
+        "chance": 1.0
+      },
+      {
+        "kind": "resource",
+        "target_id": "ore",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ],
+    "tbl_forest_elite": [
+      {
+        "kind": "resource",
+        "target_id": "food",
+        "min": 10,
+        "max": 15,
+        "chance": 1.0
+      },
+      {
+        "kind": "resource",
+        "target_id": "wood",
+        "min": 6,
+        "max": 9,
+        "chance": 1.0
+      },
+      {
+        "kind": "resource",
+        "target_id": "ore",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "kind": "material",
+        "target_id": "material_mana_dust",
+        "min": 1,
+        "max": 2,
+        "chance": 0.6
+      }
+    ],
+    "tbl_forest_boss": [
+      {
+        "kind": "resource",
+        "target_id": "food",
+        "min": 16,
+        "max": 22,
+        "chance": 1.0
+      },
+      {
+        "kind": "resource",
+        "target_id": "wood",
+        "min": 10,
+        "max": 14,
+        "chance": 1.0
+      },
+      {
+        "kind": "resource",
+        "target_id": "ore",
+        "min": 5,
+        "max": 8,
+        "chance": 1.0
+      },
+      {
+        "kind": "material",
+        "target_id": "material_mana_dust",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      }
+    ]
+  }
+}

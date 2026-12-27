@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "note": "模拟资源仓库",
+  "warehouse": {
+    "resources": {
+      "food": 80,
+      "wood": 50,
+      "ore": 20
+    },
+    "materials": {
+      "material_mana_dust": 2
+    },
+    "fragments": {
+      "fragment_zeno": 1
+    },
+    "equipment": {},
+    "accessories": {
+      "accessory_zeno": 1
+    }
+  }
+}

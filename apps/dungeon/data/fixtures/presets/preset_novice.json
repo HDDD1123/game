@@ -1,0 +1,29 @@
+{
+  "preset_id": "preset_novice",
+  "label": "基础新手队伍",
+  "description": "10 名成年民兵，普通资源。模拟正常开局。",
+  "provisional": true,
+  "warehouse_resources": {
+    "food": 60,
+    "wood": 40,
+    "ore": 10
+  },
+  "talents": [
+    "talent_marshal"
+  ],
+  "barracks_experience": 0,
+  "soldier_specs": [
+    {
+      "profession_id": "unit_militia",
+      "count": 10,
+      "age_kind": "adult",
+      "level": 1
+    }
+  ],
+  "request_supplies": {
+    "food": 12
+  },
+  "dungeon_id": "dungeon_forest_ruins",
+  "start_stage": 1,
+  "random_seed": 20261227
+}

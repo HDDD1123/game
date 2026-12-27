@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "note": "DSH6 临时占位；DSH2 的 data/units 正式数据交付后替换。",
+  "professions": [
+    {
+      "profession_id": "unit_militia",
+      "name": "民兵",
+      "max_hp": 30,
+      "attack": 5,
+      "defense": 2,
+      "speed": 4,
+      "attack_range": 1,
+      "role": "melee"
+    },
+    {
+      "profession_id": "unit_shield",
+      "name": "盾兵",
+      "max_hp": 60,
+      "attack": 3,
+      "defense": 7,
+      "speed": 3,
+      "attack_range": 1,
+      "role": "tank"
+    },
+    {
+      "profession_id": "unit_archer",
+      "name": "弓箭手",
+      "max_hp": 22,
+      "attack": 8,
+      "defense": 1,
+      "speed": 5,
+      "attack_range": 3,
+      "role": "ranged"
+    },
+    {
+      "profession_id": "unit_swordsman",
+      "name": "剑士",
+      "max_hp": 34,
+      "attack": 7,
+      "defense": 3,
+      "speed": 4,
+      "attack_range": 1,
+      "role": "melee"
+    },
+    {
+      "profession_id": "unit_spearman",
+      "name": "长枪兵",
+      "max_hp": 28,
+      "attack": 6,
+      "defense": 2,
+      "speed": 4,
+      "attack_range": 2,
+      "role": "melee"
+    },
+    {
+      "profession_id": "unit_healer",
+      "name": "牧师",
+      "max_hp": 20,
+      "attack": 2,
+      "defense": 1,
+      "speed": 3,
+      "attack_range": 2,
+      "role": "support",
+      "heal": 5
+    }
+  ]
+}
