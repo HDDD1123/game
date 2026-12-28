@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "note": "DSH2 正式兵种数据（6 基础职业）；稳定 ID 沿用 unit_*。",
+  "professions": [
+    {
+      "profession_id": "unit_militia", "name": "民兵", "role": "melee",
+      "max_hp": 30, "attack": 5, "defense": 2, "speed": 4, "attack_range": 1, "attack_interval": 1.2,
+      "skills": ["skill_militia_brace"], "promotable_to": ["unit_shield", "unit_swordsman", "unit_archer", "unit_spearman", "unit_healer"],
+      "description": "普通士兵，可转职为任意基础职业；转职不可逆。"
+    },
+    {
+      "profession_id": "unit_shield", "name": "盾兵", "role": "tank",
+      "max_hp": 60, "attack": 3, "defense": 7, "speed": 3, "attack_range": 1, "attack_interval": 1.4,
+      "skills": ["skill_shield_wall"], "promotable_to": [],
+      "description": "高防御前排，替身后单位承受攻击。"
+    },
+    {
+      "profession_id": "unit_swordsman", "name": "剑士", "role": "melee",
+      "max_hp": 34, "attack": 7, "defense": 3, "speed": 4, "attack_range": 1, "attack_interval": 1.1,
+      "skills": ["skill_sword_double"], "promotable_to": [],
+      "description": "均衡近战，概率追加一次攻击。"
+    },
+    {
+      "profession_id": "unit_archer", "name": "弓箭手", "role": "ranged",
+      "max_hp": 22, "attack": 8, "defense": 1, "speed": 5, "attack_range": 3, "attack_interval": 1.3,
+      "skills": ["skill_volley_shot"], "promotable_to": [],
+      "description": "远程单体输出，射程 3。"
+    },
+    {
+      "profession_id": "unit_spearman", "name": "长枪兵", "role": "melee",
+      "max_hp": 28, "attack": 6, "defense": 2, "speed": 4, "attack_range": 2, "attack_interval": 1.2,
+      "skills": ["skill_spear_wall"], "promotable_to": [],
+      "description": "射程 2 的近战，对高防目标有穿透。"
+    },
+    {
+      "profession_id": "unit_healer", "name": "牧师", "role": "support",
+      "max_hp": 24, "attack": 2, "defense": 2, "speed": 4, "attack_range": 2, "attack_interval": 1.6,
+      "skills": ["skill_heal_light"], "promotable_to": [],
+      "description": "治疗受伤友军，不擅长输出。"
+    }
+  ]
+}

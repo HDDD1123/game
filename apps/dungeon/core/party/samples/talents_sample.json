@@ -1,0 +1,285 @@
+{
+  "note": "DSH2 人才样例（含 ability 与 command_modifiers）",
+  "talents": [
+    {
+      "talent_id": "talent_marshal",
+      "name": "元帅",
+      "level": 1,
+      "role": "command",
+      "traits": [
+        "commander"
+      ],
+      "active_skills": [
+        "skill_rally"
+      ],
+      "passive_skills": [
+        "passive_marshal"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_marshal_attack",
+          "source": "talent_marshal",
+          "scope": "this_expedition",
+          "stat": "attack",
+          "op": "add",
+          "value": 1,
+          "description": "元帅随队：全军攻击 +1。"
+        }
+      ],
+      "automation_capabilities": [
+        "auto_expedition"
+      ],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_battle_start",
+        "type": "team_buff",
+        "stat": "attack",
+        "op": "add",
+        "value": 1,
+        "scope": "this_battle",
+        "description": "开场全军攻击 +1。"
+      }
+    },
+    {
+      "talent_id": "talent_ranger",
+      "name": "神射手",
+      "level": 1,
+      "role": "ranged",
+      "traits": [
+        "sharpshooter"
+      ],
+      "active_skills": [
+        "skill_volley"
+      ],
+      "passive_skills": [
+        "passive_ranger"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_ranger_range",
+          "source": "talent_ranger",
+          "scope": "this_expedition",
+          "stat": "attack_range",
+          "op": "add",
+          "value": 1,
+          "description": "神射手随队：远程单位射程 +1。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_attack",
+        "type": "extra_attacks",
+        "count": 2,
+        "scope": "this_battle",
+        "description": "每场战斗前两次攻击额外追射。",
+        "max_triggers": 2
+      }
+    },
+    {
+      "talent_id": "talent_guardian",
+      "name": "重甲统领",
+      "level": 1,
+      "role": "defender",
+      "traits": [
+        "ironclad"
+      ],
+      "active_skills": [
+        "skill_bulwark"
+      ],
+      "passive_skills": [
+        "passive_guardian"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_guardian_defense",
+          "source": "talent_guardian",
+          "scope": "this_expedition",
+          "stat": "defense",
+          "op": "add",
+          "value": 2,
+          "description": "重甲统领随队：全军防御 +2。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_battle_start",
+        "type": "team_buff",
+        "stat": "defense",
+        "op": "add",
+        "value": 2,
+        "scope": "this_battle",
+        "description": "开场全军防御 +2。"
+      }
+    },
+    {
+      "talent_id": "talent_summoner",
+      "name": "亡灵法师",
+      "level": 1,
+      "role": "summoner",
+      "traits": [
+        "necromancer"
+      ],
+      "active_skills": [
+        "skill_raise"
+      ],
+      "passive_skills": [
+        "passive_summoner"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_ally_death",
+        "type": "summon",
+        "unit": {
+          "unit_id": "summon_skeleton",
+          "count": 1,
+          "stats": {
+            "hp": 12,
+            "attack": 3,
+            "defense": 1,
+            "speed": 3,
+            "attack_range": 1
+          }
+        },
+        "max_triggers": 3,
+        "scope": "this_battle",
+        "description": "友军阵亡时召唤 1 只骷髅（每场最多 3 次）。"
+      }
+    },
+    {
+      "talent_id": "talent_banner",
+      "name": "圣职者",
+      "level": 1,
+      "role": "support",
+      "traits": [
+        "banner"
+      ],
+      "active_skills": [
+        "skill_banner"
+      ],
+      "passive_skills": [
+        "passive_banner"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_banner_heal",
+          "source": "talent_banner",
+          "scope": "this_expedition",
+          "stat": "heal",
+          "op": "mul",
+          "value": 1.2,
+          "description": "圣职者随队：治疗效果 +20%。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_turn_start",
+        "type": "heal",
+        "value": 3,
+        "scope": "this_battle",
+        "description": "每回合开始全队回复 3 点生命。"
+      }
+    },
+    {
+      "talent_id": "talent_scholar",
+      "name": "学士",
+      "level": 1,
+      "role": "utility",
+      "traits": [
+        "analyst"
+      ],
+      "active_skills": [
+        "skill_analyze"
+      ],
+      "passive_skills": [
+        "passive_scholar"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_scholar_xp",
+          "source": "talent_scholar",
+          "scope": "this_expedition",
+          "stat": "experience_gain",
+          "op": "mul",
+          "value": 1.1,
+          "description": "学士随队：经验获取 +10%。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_battle_start",
+        "type": "armor_pierce",
+        "value": 15,
+        "scope": "this_battle",
+        "description": "开场标示弱点：全队无视 15% 防御。"
+      }
+    },
+    {
+      "talent_id": "talent_berserker",
+      "name": "狂战领主",
+      "level": 1,
+      "role": "berserker",
+      "traits": [
+        "berserk"
+      ],
+      "active_skills": [
+        "skill_rampage"
+      ],
+      "passive_skills": [
+        "passive_berserker"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_berserker_attack",
+          "source": "talent_berserker",
+          "scope": "this_expedition",
+          "stat": "attack",
+          "op": "add",
+          "value": 2,
+          "description": "狂战领主随队：全军攻击 +2，防御 -1。"
+        },
+        {
+          "modifier_id": "mod_berserker_defense",
+          "source": "talent_berserker",
+          "scope": "this_expedition",
+          "stat": "defense",
+          "op": "add",
+          "value": -1,
+          "description": "狂战领主随队：全军防御 -1。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_hp_below",
+        "threshold": 0.5,
+        "type": "team_buff",
+        "stat": "attack",
+        "op": "add",
+        "value": 3,
+        "scope": "this_battle",
+        "description": "任何友军生命低于 50% 时全体攻击 +3（每场一次）。",
+        "max_triggers": 1
+      }
+    }
+  ]
+}

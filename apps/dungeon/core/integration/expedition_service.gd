@@ -7,6 +7,7 @@ const Contracts = preload("res://core/contracts/contracts.gd")
 const Data = preload("res://core/integration/data_loader.gd")
 const SimBattle = preload("res://core/integration/sim_battle.gd")
 const Battle = preload("res://core/combat/battle_runner.gd")
+const Party = preload("res://core/party/party_rules.gd")
 const RewardGenerator = preload("res://core/rewards/reward_generator.gd")
 const Settlement = preload("res://core/rewards/settlement.gd")
 
@@ -107,42 +108,25 @@ static func stage_for(exp: Dictionary, stage_number: int) -> Dictionary:
 	return base
 
 static func _battle_request(state: Dictionary, exp: Dictionary, stage: Dictionary) -> Dictionary:
-	var units := Data.units()
-	var friendly: Array = []
-	for squad in exp.current_party:
-		if int(squad.alive_count) <= 0:
-			continue
-		var defn: Dictionary = units.get(str(squad.profession_id), {})
-		var alive_ids: Array = []
-		var total_level := 0
-		for sid in squad.soldier_ids:
-			if not exp.dead_soldier_ids.has(sid):
-				alive_ids.append(sid)
-				total_level += int(state.soldiers.get(sid, {}).get("level", 1))
-		if alive_ids.is_empty():
-			continue
-		var avg_level := float(total_level) / float(alive_ids.size())
-		var scale: float = 1.0 + 0.10 * (avg_level - 1.0)
-		# DSH1 战斗内核约定（core/combat/README.md）：单位级 HP = 整支小队血量总和；attack 为小队每次攻击伤害。
-		# 职业表的 max_hp/attack 是单兵值：HP 乘 alive 人数（再乘等级成长），attack 仍按单兵值传入（DSH1 一次普攻一支部队）。
-		var squad_hp := int(round(float(defn.get("max_hp", 30)) * float(alive_ids.size()) * scale))
-		friendly.append({"unit_id": str(squad.squad_id), "squad_id": str(squad.squad_id), "profession_id": str(squad.profession_id),
-			"count": alive_ids.size(), "soldier_ids": alive_ids,
-			"stats": {"hp": squad_hp, "attack": int(round(float(defn.get("attack", 5)) * scale)),
-				"defense": int(defn.get("defense", 1)), "speed": int(defn.get("speed", 4)), "attack_range": int(defn.get("attack_range", 1))}})
-	if friendly.is_empty():
-		return {}
-	var positions := {}
-	for squad in exp.current_party:
-		positions[str(squad.squad_id)] = int(squad.formation_position)
-	return {"battle_id": "battle_%s_s%02d" % [str(exp.expedition_id), int(exp.current_stage)],
-		"expedition_id": str(exp.expedition_id), "stage_id": str(stage.stage_id),
-		"friendly_units": friendly, "enemy_units": (stage.get("enemy_units", []) as Array).duplicate(true),
-		"formation": {"positions": positions},
+	# DSH2 Phase2（2026-12-28）：用 Party.build_battle_request 生成 BattleRequest。
+	# 它负责：单兵 max_hp→小队血量聚合（× 存活人数 × 等级成长）、attack 按等级成长、
+	# 人才指挥修正烘焙进 stats、职业技能 + 人才主动技能写入 skills[]。
+	var party_rules = Party.new()
+	var talents: Array = exp.get("talents", [])
+	var talent_id := str(talents[0]) if not talents.is_empty() else ""
+	var meta := {
+		"battle_id": "battle_%s_s%02d" % [str(exp.expedition_id), int(exp.current_stage)],
+		"expedition_id": str(exp.expedition_id),
+		"stage_id": str(stage.stage_id),
 		"battlefield_config": {"width": 8, "height": 4},
 		"active_modifiers": (exp.get("temporary_modifiers", []) as Array).duplicate(true),
-		"random_seed": int(exp.random_state.seed) + int(exp.current_stage) * 7919}
-
+		"random_seed": int(exp.random_state.seed) + int(exp.current_stage) * 7919,
+	}
+	var battle: Dictionary = party_rules.build_battle_request(exp.current_party, state.soldiers, talent_id,
+		(stage.get("enemy_units", []) as Array).duplicate(true), meta)
+	if not battle.get("friendly_units") is Array or (battle.friendly_units as Array).is_empty():
+		return {}
+	return battle
 static func _battle_summary(result: Dictionary) -> String:
 	return "%s；阵亡 %d 人，负伤 %d 人。" % ["胜利" if str(result.get("result", "")) == "win" else "失败",
 		(result.get("dead_soldier_ids", []) as Array).size(), (result.get("injured_soldier_ids", []) as Array).size()]

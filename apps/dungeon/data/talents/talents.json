@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "note": "DSH2 正式军事人才数据（7 名：6 名设计目标 + 临时占位 talent_scholar 保留稳定 ID）。",
+  "talents": [
+    {
+      "talent_id": "talent_marshal",
+      "name": "元帅",
+      "level": 1,
+      "role": "command",
+      "traits": [
+        "commander"
+      ],
+      "active_skills": [
+        "skill_rally"
+      ],
+      "passive_skills": [
+        "passive_marshal"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_marshal_attack",
+          "source": "talent_marshal",
+          "scope": "this_expedition",
+          "stat": "attack",
+          "op": "add",
+          "value": 1,
+          "description": "元帅随队：全军攻击 +1。"
+        }
+      ],
+      "automation_capabilities": [
+        "auto_expedition"
+      ],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_battle_start",
+        "type": "team_buff",
+        "stat": "attack",
+        "op": "add",
+        "value": 1,
+        "scope": "this_battle",
+        "description": "开场全军攻击 +1。"
+      }
+    },
+    {
+      "talent_id": "talent_ranger",
+      "name": "神射手",
+      "level": 1,
+      "role": "ranged",
+      "traits": [
+        "sharpshooter"
+      ],
+      "active_skills": [
+        "skill_volley"
+      ],
+      "passive_skills": [
+        "passive_ranger"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_ranger_range",
+          "source": "talent_ranger",
+          "scope": "this_expedition",
+          "stat": "attack_range",
+          "op": "add",
+          "value": 1,
+          "description": "神射手随队：远程单位射程 +1。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_attack",
+        "type": "extra_attacks",
+        "count": 2,
+        "scope": "this_battle",
+        "description": "每场战斗前两次攻击额外追射。",
+        "max_triggers": 2
+      }
+    },
+    {
+      "talent_id": "talent_guardian",
+      "name": "重甲统领",
+      "level": 1,
+      "role": "defender",
+      "traits": [
+        "ironclad"
+      ],
+      "active_skills": [
+        "skill_bulwark"
+      ],
+      "passive_skills": [
+        "passive_guardian"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_guardian_defense",
+          "source": "talent_guardian",
+          "scope": "this_expedition",
+          "stat": "defense",
+          "op": "add",
+          "value": 2,
+          "description": "重甲统领随队：全军防御 +2。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_battle_start",
+        "type": "team_buff",
+        "stat": "defense",
+        "op": "add",
+        "value": 2,
+        "scope": "this_battle",
+        "description": "开场全军防御 +2。"
+      }
+    },
+    {
+      "talent_id": "talent_summoner",
+      "name": "亡灵法师",
+      "level": 1,
+      "role": "summoner",
+      "traits": [
+        "necromancer"
+      ],
+      "active_skills": [
+        "skill_raise"
+      ],
+      "passive_skills": [
+        "passive_summoner"
+      ],
+      "command_modifiers": [],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_ally_death",
+        "type": "summon",
+        "unit": {
+          "unit_id": "summon_skeleton",
+          "count": 1,
+          "stats": {
+            "hp": 12,
+            "attack": 3,
+            "defense": 1,
+            "speed": 3,
+            "attack_range": 1
+          }
+        },
+        "max_triggers": 3,
+        "scope": "this_battle",
+        "description": "友军阵亡时召唤 1 只骷髅（每场最多 3 次）。"
+      }
+    },
+    {
+      "talent_id": "talent_banner",
+      "name": "圣职者",
+      "level": 1,
+      "role": "support",
+      "traits": [
+        "banner"
+      ],
+      "active_skills": [
+        "skill_banner"
+      ],
+      "passive_skills": [
+        "passive_banner"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_banner_heal",
+          "source": "talent_banner",
+          "scope": "this_expedition",
+          "stat": "heal",
+          "op": "mul",
+          "value": 1.2,
+          "description": "圣职者随队：治疗效果 +20%。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_turn_start",
+        "type": "heal",
+        "value": 3,
+        "scope": "this_battle",
+        "description": "每回合开始全队回复 3 点生命。"
+      }
+    },
+    {
+      "talent_id": "talent_scholar",
+      "name": "学士",
+      "level": 1,
+      "role": "utility",
+      "traits": [
+        "analyst"
+      ],
+      "active_skills": [
+        "skill_analyze"
+      ],
+      "passive_skills": [
+        "passive_scholar"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_scholar_xp",
+          "source": "talent_scholar",
+          "scope": "this_expedition",
+          "stat": "experience_gain",
+          "op": "mul",
+          "value": 1.1,
+          "description": "学士随队：经验获取 +10%。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_battle_start",
+        "type": "armor_pierce",
+        "value": 15,
+        "scope": "this_battle",
+        "description": "开场标示弱点：全队无视 15% 防御。"
+      }
+    },
+    {
+      "talent_id": "talent_berserker",
+      "name": "狂战领主",
+      "level": 1,
+      "role": "berserker",
+      "traits": [
+        "berserk"
+      ],
+      "active_skills": [
+        "skill_rampage"
+      ],
+      "passive_skills": [
+        "passive_berserker"
+      ],
+      "command_modifiers": [
+        {
+          "modifier_id": "mod_berserker_attack",
+          "source": "talent_berserker",
+          "scope": "this_expedition",
+          "stat": "attack",
+          "op": "add",
+          "value": 2,
+          "description": "狂战领主随队：全军攻击 +2，防御 -1。"
+        },
+        {
+          "modifier_id": "mod_berserker_defense",
+          "source": "talent_berserker",
+          "scope": "this_expedition",
+          "stat": "defense",
+          "op": "add",
+          "value": -1,
+          "description": "狂战领主随队：全军防御 -1。"
+        }
+      ],
+      "automation_capabilities": [],
+      "battle_status": {
+        "present": false
+      },
+      "ability": {
+        "trigger": "on_hp_below",
+        "threshold": 0.5,
+        "type": "team_buff",
+        "stat": "attack",
+        "op": "add",
+        "value": 3,
+        "scope": "this_battle",
+        "description": "任何友军生命低于 50% 时全体攻击 +3（每场一次）。",
+        "max_triggers": 1
+      }
+    }
+  ],
+  "talent_skills": [
+    {
+      "skill_id": "skill_rally",
+      "name": "全军集结",
+      "cooldown": 4,
+      "targeting": "all_allies",
+      "description": "全军攻击 +1 持续 2 回合（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 6000,
+        "targeting": "all_allies",
+        "effects": [
+          {
+            "type": "status",
+            "id": "rally",
+            "kind": "buff",
+            "duration_ms": 4000,
+            "mods": {
+              "attack": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_volley",
+      "name": "箭雨",
+      "cooldown": 3,
+      "targeting": "all_enemies",
+      "description": "神射手额外攻击（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 5000,
+        "targeting": "all_enemies",
+        "effects": [
+          {
+            "type": "damage",
+            "ratio": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_bulwark",
+      "name": "铁壁",
+      "cooldown": 4,
+      "targeting": "all_allies",
+      "description": "全军防御 +2（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 5000,
+        "targeting": "all_allies",
+        "effects": [
+          {
+            "type": "status",
+            "id": "bulwark",
+            "kind": "buff",
+            "duration_ms": 4000,
+            "mods": {
+              "defense": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_raise",
+      "name": "亡者低语",
+      "cooldown": 3,
+      "targeting": "dead_ally",
+      "description": "召唤骷髅（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 8000,
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "summon",
+            "count": 1,
+            "template": {
+              "unit_id": "summon_skeleton",
+              "stats": {
+                "hp": 12,
+                "attack": 3,
+                "defense": 1,
+                "speed": 3,
+                "attack_range": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_banner",
+      "name": "圣旗",
+      "cooldown": 2,
+      "targeting": "all_allies",
+      "description": "每回合回复 3 点（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 2000,
+        "targeting": "all_allies",
+        "effects": [
+          {
+            "type": "heal",
+            "amount": 3
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_analyze",
+      "name": "弱点解析",
+      "cooldown": 4,
+      "targeting": "all_allies",
+      "description": "无视 15% 防御（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 6000,
+        "targeting": "enemy_lowest_hp",
+        "effects": [
+          {
+            "type": "damage",
+            "ratio": 1.2,
+            "ignore_defense": true
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_rampage",
+      "name": "狂怒",
+      "cooldown": 0,
+      "targeting": "all_allies",
+      "description": "低于 50% 时狂怒（由 ability 实现）。",
+      "combat": {
+        "cooldown_ms": 8000,
+        "targeting": "all_allies",
+        "effects": [
+          {
+            "type": "status",
+            "id": "rampage",
+            "kind": "buff",
+            "duration_ms": 3000,
+            "mods": {
+              "attack": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "passive_marshal",
+      "name": "被动-passive_marshal",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_ranger",
+      "name": "被动-passive_ranger",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_guardian",
+      "name": "被动-passive_guardian",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_summoner",
+      "name": "被动-passive_summoner",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_banner",
+      "name": "被动-passive_banner",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_scholar",
+      "name": "被动-passive_scholar",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_berserker",
+      "name": "被动-passive_berserker",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    }
+  ]
+}

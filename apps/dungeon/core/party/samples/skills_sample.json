@@ -1,0 +1,201 @@
+{
+  "note": "DSH2 兵种技能样例（DSH1 执行）",
+  "skills": [
+    {
+      "skill_id": "skill_militia_brace",
+      "name": "民兵架势",
+      "cooldown": 0,
+      "targeting": "self",
+      "trigger": "on_damaged",
+      "effects": [
+        {
+          "stat": "defense",
+          "op": "add",
+          "value": 1,
+          "duration": 1
+        }
+      ],
+      "description": "受击后本回合防御 +1。"
+    },
+    {
+      "skill_id": "skill_shield_wall",
+      "name": "盾墙",
+      "cooldown": 3,
+      "targeting": "self",
+      "trigger": "on_battle_start",
+      "effects": [
+        {
+          "stat": "defense",
+          "op": "add",
+          "value": 3,
+          "duration": 2
+        }
+      ],
+      "description": "开场 2 回合防御 +3。"
+    },
+    {
+      "skill_id": "skill_sword_double",
+      "name": "快剑",
+      "cooldown": 2,
+      "targeting": "single_enemy",
+      "trigger": "on_attack",
+      "effects": [
+        {
+          "stat": "extra_attack",
+          "op": "add",
+          "value": 1,
+          "duration": 0
+        }
+      ],
+      "description": "攻击时概率追加一次攻击。"
+    },
+    {
+      "skill_id": "skill_volley_shot",
+      "name": "齐射",
+      "cooldown": 3,
+      "targeting": "single_enemy",
+      "trigger": "on_attack",
+      "effects": [
+        {
+          "stat": "attack",
+          "op": "mul",
+          "value": 1.5,
+          "duration": 0
+        }
+      ],
+      "description": "每 3 回合一次 1.5 倍伤害射击。"
+    },
+    {
+      "skill_id": "skill_spear_wall",
+      "name": "枪阵",
+      "cooldown": 0,
+      "targeting": "self",
+      "trigger": "on_attack",
+      "effects": [
+        {
+          "stat": "armor_pierce",
+          "op": "add",
+          "value": 20,
+          "duration": 0
+        }
+      ],
+      "description": "攻击无视 20% 防御。"
+    },
+    {
+      "skill_id": "skill_heal_light",
+      "name": "微光治疗",
+      "cooldown": 2,
+      "targeting": "lowest_hp_ally",
+      "trigger": "on_turn_start",
+      "effects": [
+        {
+          "stat": "heal",
+          "op": "add",
+          "value": 12,
+          "duration": 0
+        }
+      ],
+      "description": "每 2 回合治疗最危险的友军 12 点生命。"
+    }
+  ],
+  "talent_skills": [
+    {
+      "skill_id": "skill_rally",
+      "name": "全军集结",
+      "cooldown": 4,
+      "targeting": "all_allies",
+      "description": "全军攻击 +1 持续 2 回合（由 ability 实现）。"
+    },
+    {
+      "skill_id": "skill_volley",
+      "name": "箭雨",
+      "cooldown": 3,
+      "targeting": "all_enemies",
+      "description": "神射手额外攻击（由 ability 实现）。"
+    },
+    {
+      "skill_id": "skill_bulwark",
+      "name": "铁壁",
+      "cooldown": 4,
+      "targeting": "all_allies",
+      "description": "全军防御 +2（由 ability 实现）。"
+    },
+    {
+      "skill_id": "skill_raise",
+      "name": "亡者低语",
+      "cooldown": 3,
+      "targeting": "dead_ally",
+      "description": "召唤骷髅（由 ability 实现）。"
+    },
+    {
+      "skill_id": "skill_banner",
+      "name": "圣旗",
+      "cooldown": 2,
+      "targeting": "all_allies",
+      "description": "每回合回复 3 点（由 ability 实现）。"
+    },
+    {
+      "skill_id": "skill_analyze",
+      "name": "弱点解析",
+      "cooldown": 4,
+      "targeting": "all_allies",
+      "description": "无视 15% 防御（由 ability 实现）。"
+    },
+    {
+      "skill_id": "skill_rampage",
+      "name": "狂怒",
+      "cooldown": 0,
+      "targeting": "all_allies",
+      "description": "低于 50% 时狂怒（由 ability 实现）。"
+    },
+    {
+      "skill_id": "passive_marshal",
+      "name": "被动-passive_marshal",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_ranger",
+      "name": "被动-passive_ranger",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_guardian",
+      "name": "被动-passive_guardian",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_summoner",
+      "name": "被动-passive_summoner",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_banner",
+      "name": "被动-passive_banner",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_scholar",
+      "name": "被动-passive_scholar",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    },
+    {
+      "skill_id": "passive_berserker",
+      "name": "被动-passive_berserker",
+      "cooldown": 0,
+      "targeting": "self",
+      "description": "人才被动（占位标识，具体效果见 ability/command_modifiers）。"
+    }
+  ]
+}

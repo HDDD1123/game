@@ -4,6 +4,9 @@ extends RefCounted
 ## 标记 provisional=true，待正式数据交付后替换（见 docs/05_文件归属与合并约定.md）。
 
 const PROVISIONAL_UNITS := "data/fixtures/provisional_units.json"
+## 2026-12-28 DSH2 Phase2 交付后：优先读正式数据 data/units、data/talents；缺失时回退 provisional 占位。
+const UNITS := "data/units/professions.json"
+const TALENTS := "data/talents/talents.json"
 const PROVISIONAL_TALENTS := "data/fixtures/provisional_talents.json"
 const PROVISIONAL_DUNGEON := "data/fixtures/provisional_dungeon.json"
 const LOOT_TABLES := "data/rewards/loot_tables.json"
@@ -27,7 +30,10 @@ static func read_json(rel: String) -> Dictionary:
 
 static func units() -> Dictionary:
 	var out: Dictionary = {}
-	for entry in read_json(PROVISIONAL_UNITS).get("professions", []):
+	var source := read_json(UNITS)
+	if source.is_empty():
+		source = read_json(PROVISIONAL_UNITS)
+	for entry in source.get("professions", []):
 		out[str(entry.get("profession_id", ""))] = entry
 	return out
 
@@ -36,7 +42,10 @@ static func profession_ids() -> Array:
 
 static func talent_defs() -> Dictionary:
 	var out: Dictionary = {}
-	for entry in read_json(PROVISIONAL_TALENTS).get("talents", []):
+	var source := read_json(TALENTS)
+	if source.is_empty():
+		source = read_json(PROVISIONAL_TALENTS)
+	for entry in source.get("talents", []):
 		out[str(entry.get("talent_id", ""))] = entry
 	return out
 

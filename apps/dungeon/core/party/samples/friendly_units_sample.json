@@ -1,0 +1,112 @@
+{
+  "note": "DSH2 友军单位样例（供 DSH1 BattleRequest 使用）：小队作棋子，count=alive_count，soldier_ids 为真实身份。",
+  "squads": [
+    {
+      "squad_id": "sq_militia_1",
+      "profession_id": "unit_militia",
+      "initial_count": 4,
+      "alive_count": 4,
+      "injured_count": 0,
+      "dead_count": 0,
+      "formation_position": 0,
+      "soldier_ids": [
+        "soldier_s_0001",
+        "soldier_s_0002",
+        "soldier_s_0003",
+        "soldier_s_0004"
+      ],
+      "base_stats": {
+        "profession_id": "unit_militia",
+        "name": "民兵",
+        "role": "melee",
+        "max_hp": 30,
+        "attack": 5,
+        "defense": 2,
+        "speed": 4,
+        "attack_range": 1,
+        "attack_interval": 1.2,
+        "skills": [
+          "skill_militia_brace"
+        ],
+        "promotable_to": [
+          "unit_shield",
+          "unit_swordsman",
+          "unit_archer",
+          "unit_spearman",
+          "unit_healer"
+        ],
+        "description": "普通士兵，可转职为任意基础职业；转职不可逆。"
+      },
+      "skill_ids": [
+        "skill_militia_brace"
+      ],
+      "modifiers": []
+    },
+    {
+      "squad_id": "sq_shield_1",
+      "profession_id": "unit_shield",
+      "initial_count": 2,
+      "alive_count": 2,
+      "injured_count": 0,
+      "dead_count": 0,
+      "formation_position": 1,
+      "soldier_ids": [
+        "soldier_s_0005",
+        "soldier_s_0006"
+      ],
+      "base_stats": {
+        "profession_id": "unit_shield",
+        "name": "盾兵",
+        "role": "tank",
+        "max_hp": 60,
+        "attack": 3,
+        "defense": 7,
+        "speed": 3,
+        "attack_range": 1,
+        "attack_interval": 1.4,
+        "skills": [
+          "skill_shield_wall"
+        ],
+        "promotable_to": [],
+        "description": "高防御前排，替身后单位承受攻击。"
+      },
+      "skill_ids": [
+        "skill_shield_wall"
+      ],
+      "modifiers": []
+    },
+    {
+      "squad_id": "sq_archer_1",
+      "profession_id": "unit_archer",
+      "initial_count": 2,
+      "alive_count": 2,
+      "injured_count": 0,
+      "dead_count": 0,
+      "formation_position": 2,
+      "soldier_ids": [
+        "soldier_s_0007",
+        "soldier_s_0008"
+      ],
+      "base_stats": {
+        "profession_id": "unit_archer",
+        "name": "弓箭手",
+        "role": "ranged",
+        "max_hp": 22,
+        "attack": 8,
+        "defense": 1,
+        "speed": 5,
+        "attack_range": 3,
+        "attack_interval": 1.3,
+        "skills": [
+          "skill_volley_shot"
+        ],
+        "promotable_to": [],
+        "description": "远程单体输出，射程 3。"
+      },
+      "skill_ids": [
+        "skill_volley_shot"
+      ],
+      "modifiers": []
+    }
+  ]
+}

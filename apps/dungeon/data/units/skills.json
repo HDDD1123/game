@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "note": "DSH2 兵种技能规则。效果字段由 DSH1 战斗内核执行，这里只给数据。",
+  "skills": [
+    {
+      "skill_id": "skill_militia_brace",
+      "name": "民兵架势",
+      "cooldown": 0,
+      "targeting": "self",
+      "trigger": "on_damaged",
+      "effects": [
+        {
+          "stat": "defense",
+          "op": "add",
+          "value": 1,
+          "duration": 1
+        }
+      ],
+      "description": "受击后本回合防御 +1。",
+      "combat": {
+        "cooldown_ms": 0,
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "status",
+            "id": "militia_brace",
+            "kind": "buff",
+            "duration_ms": 3000,
+            "mods": {
+              "defense": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_shield_wall",
+      "name": "盾墙",
+      "cooldown": 3,
+      "targeting": "self",
+      "trigger": "on_battle_start",
+      "effects": [
+        {
+          "stat": "defense",
+          "op": "add",
+          "value": 3,
+          "duration": 2
+        }
+      ],
+      "description": "开场 2 回合防御 +3。",
+      "combat": {
+        "cooldown_ms": 3000,
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "status",
+            "id": "shield_wall",
+            "kind": "buff",
+            "duration_ms": 5000,
+            "mods": {
+              "defense": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_sword_double",
+      "name": "快剑",
+      "cooldown": 2,
+      "targeting": "single_enemy",
+      "trigger": "on_attack",
+      "effects": [
+        {
+          "stat": "extra_attack",
+          "op": "add",
+          "value": 1,
+          "duration": 0
+        }
+      ],
+      "description": "攻击时概率追加一次攻击。",
+      "combat": {
+        "cooldown_ms": 2000,
+        "targeting": "enemy_nearest",
+        "effects": [
+          {
+            "type": "damage",
+            "ratio": 1
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_volley_shot",
+      "name": "齐射",
+      "cooldown": 3,
+      "targeting": "single_enemy",
+      "trigger": "on_attack",
+      "effects": [
+        {
+          "stat": "attack",
+          "op": "mul",
+          "value": 1.5,
+          "duration": 0
+        }
+      ],
+      "description": "每 3 回合一次 1.5 倍伤害射击。",
+      "combat": {
+        "cooldown_ms": 3000,
+        "targeting": "enemy_nearest",
+        "effects": [
+          {
+            "type": "damage",
+            "ratio": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_spear_wall",
+      "name": "枪阵",
+      "cooldown": 0,
+      "targeting": "self",
+      "trigger": "on_attack",
+      "effects": [
+        {
+          "stat": "armor_pierce",
+          "op": "add",
+          "value": 20,
+          "duration": 0
+        }
+      ],
+      "description": "攻击无视 20% 防御。",
+      "combat": {
+        "cooldown_ms": 0,
+        "targeting": "enemy_nearest",
+        "effects": [
+          {
+            "type": "damage",
+            "ratio": 1,
+            "ignore_defense": true
+          }
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_heal_light",
+      "name": "微光治疗",
+      "cooldown": 2,
+      "targeting": "lowest_hp_ally",
+      "trigger": "on_turn_start",
+      "effects": [
+        {
+          "stat": "heal",
+          "op": "add",
+          "value": 12,
+          "duration": 0
+        }
+      ],
+      "description": "每 2 回合治疗最危险的友军 12 点生命。",
+      "combat": {
+        "cooldown_ms": 2000,
+        "targeting": "lowest_hp_ally",
+        "effects": [
+          {
+            "type": "heal",
+            "amount": 12
+          }
+        ]
+      }
+    }
+  ]
+}

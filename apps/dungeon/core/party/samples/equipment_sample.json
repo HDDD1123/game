@@ -1,0 +1,44 @@
+{
+  "note": "DSH2 装备/饰品槽位与效果样例",
+  "accessories": [
+    {
+      "item_id": "accessory_zeno",
+      "name": "芝诺之壳",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由芝诺的碎片加工而成：单次受到的伤害不超过当前生命的一半（测试效果）。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_zeno",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "damage_cap_ratio",
+          "op": "add",
+          "value": 0.5,
+          "description": "加工后的悖论饰品（后续远征可装备）"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_theseus",
+      "name": "忒修斯之舵",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由忒修斯的碎片加工而成：周期性复制部分增益（测试效果）。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_theseus",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "periodic_copy_power",
+          "op": "add",
+          "value": 1,
+          "description": "加工后的悖论饰品（后续远征可装备）"
+        }
+      ]
+    }
+  ],
+  "fragments_note": "碎片不可装备，只能使用或加工"
+}

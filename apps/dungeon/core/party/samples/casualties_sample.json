@@ -1,0 +1,34 @@
+{
+  "note": "DSH2 战果样例（apply_battle_result 的输入/输出结构）",
+  "battle_result": {
+    "result": "win",
+    "duration": 32,
+    "xp_per_soldier": 12,
+    "dead_soldier_ids": [
+      "soldier_s_0001"
+    ],
+    "injured_soldier_ids": [
+      "soldier_s_0002"
+    ],
+    "surviving_units": [],
+    "defeated_enemies": [
+      "enemy_goblin_1"
+    ],
+    "triggered_effects": [
+      "skill_volley_shot@3"
+    ],
+    "event_log": [],
+    "talent_status": {},
+    "remaining_health": {},
+    "damage_statistics": {},
+    "reward_facts": {}
+  },
+  "expected": {
+    "soldier_s_0001_health": "dead",
+    "soldier_s_0002_health": "injured",
+    "soldier_s_0003_experience_gain": 32,
+    "squad_alive": 3,
+    "squad_dead": 1,
+    "squad_injured": 1
+  }
+}
