@@ -6,6 +6,7 @@ extends RefCounted
 const Contracts = preload("res://core/contracts/contracts.gd")
 const Data = preload("res://core/integration/data_loader.gd")
 const SimBattle = preload("res://core/integration/sim_battle.gd")
+const Battle = preload("res://core/combat/battle_runner.gd")
 const RewardGenerator = preload("res://core/rewards/reward_generator.gd")
 const Settlement = preload("res://core/rewards/settlement.gd")
 
@@ -122,9 +123,12 @@ static func _battle_request(state: Dictionary, exp: Dictionary, stage: Dictionar
 			continue
 		var avg_level := float(total_level) / float(alive_ids.size())
 		var scale: float = 1.0 + 0.10 * (avg_level - 1.0)
+		# DSH1 战斗内核约定（core/combat/README.md）：单位级 HP = 整支小队血量总和；attack 为小队每次攻击伤害。
+		# 职业表的 max_hp/attack 是单兵值：HP 乘 alive 人数（再乘等级成长），attack 仍按单兵值传入（DSH1 一次普攻一支部队）。
+		var squad_hp := int(round(float(defn.get("max_hp", 30)) * float(alive_ids.size()) * scale))
 		friendly.append({"unit_id": str(squad.squad_id), "squad_id": str(squad.squad_id), "profession_id": str(squad.profession_id),
 			"count": alive_ids.size(), "soldier_ids": alive_ids,
-			"stats": {"hp": int(round(float(defn.get("max_hp", 30)) * scale)), "attack": int(round(float(defn.get("attack", 5)) * scale)),
+			"stats": {"hp": squad_hp, "attack": int(round(float(defn.get("attack", 5)) * scale)),
 				"defense": int(defn.get("defense", 1)), "speed": int(defn.get("speed", 4)), "attack_range": int(defn.get("attack_range", 1))}})
 	if friendly.is_empty():
 		return {}
@@ -165,14 +169,20 @@ static func run_stage(state: Dictionary) -> Dictionary:
 	var battle := _battle_request(state, exp, stage)
 	if battle.is_empty():
 		return {"ok": false, "message": "没有可出战的存活小队。"}
-	var result: Dictionary = SimBattle.simulate(battle)
+	var result: Dictionary = Battle.simulate_battle(battle)
 	if result.is_empty():
 		return {"ok": false, "message": "战斗模拟失败（请求非法）。"}
+	var result_check := Contracts.validate_battle_result(result)
+	if not bool(result_check.get("ok", false)):
+		return {"ok": false, "message": "战斗结果不符合契约：" + Contracts.summary(result_check)}
 	var dead: Array = result.dead_soldier_ids
 	var injured: Array = result.injured_soldier_ids
 	for sid in dead:
 		if not exp.dead_soldier_ids.has(sid):
 			exp.dead_soldier_ids.append(sid)
+		# 之前负伤、这一战阵亡的士兵：从负伤名单移除（负伤与阵亡互斥，不留重复计数）
+		if exp.injured_soldier_ids.has(sid):
+			exp.injured_soldier_ids.erase(sid)
 		if state.soldiers.has(sid):
 			state.soldiers[sid].is_alive = false
 			state.soldiers[sid].health_status = "dead"

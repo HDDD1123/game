@@ -48,7 +48,15 @@ func _initialize() -> void:
 	var raw_soldier: Dictionary = state.expedition.raw_soldier_experience.duplicate(true)
 	var raw_barracks := int(state.expedition.raw_barracks_experience)
 	var dead_before: Array = state.expedition.dead_soldier_ids.duplicate()
-	check(dead_before.size() >= 1, "模拟战斗有伤亡（至少 1 人阵亡）")
+	# 真实战斗内核（DSH1）下正常开局可能零阵亡：不再强制“至少 1 人阵亡”，改为校验伤亡名单合法。
+	var harm_ok := true
+	for sid in dead_before:
+		if not (state.expedition.started_soldier_ids as Array).has(sid):
+			harm_ok = false
+	for sid in state.expedition.injured_soldier_ids:
+		if dead_before.has(sid):
+			harm_ok = false
+	check(harm_ok, "伤亡名单 ⊆ 出征名单且 dead/injured 互斥")
 	var settled: Dictionary = ExpeditionService.settle(state)
 	check(bool(settled.get("ok", false)), "首次结算成功")
 	var result: Dictionary = settled.get("result", {})
