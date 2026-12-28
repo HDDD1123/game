@@ -1,5 +1,8 @@
-﻿# data/enemies
+# data/enemies（DSH3 正式数据）
 
-DSH3 负责：敌人正式数据。尚未交付。
+- `enemies.json`：12 种普通怪物 + 2 种仅召唤用单位（不进入普通池）。
+- `bosses.json`：3 个机制不同的首领及阶段。
+- `growth.json`：按深度/普通/精英/首领的数值成长与封顶。
+- `pools.json`：三个副本的普通怪池，用于确定性加权阵容生成。
 
-归属见 docs/05_文件归属与合并约定.md。
+数值全部是可调测试值。中文只用于显示，判断只用稳定 ID。归属 DSH3；DSH1/DSH4 通过 `core/enemies/enemy_catalog.gd` 读取。

@@ -32,6 +32,38 @@
         "ore": 5
       },
       "output_item_id": "accessory_observer"
+    },
+    {
+      "recipe_id": "recipe_grandfather",
+      "fragment_id": "fragment_grandfather",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_grandfather"
+    },
+    {
+      "recipe_id": "recipe_sorites",
+      "fragment_id": "fragment_sorites",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_sorites"
+    },
+    {
+      "recipe_id": "recipe_red_queen",
+      "fragment_id": "fragment_red_queen",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_red_queen"
+    },
+    {
+      "recipe_id": "recipe_survivor_bias",
+      "fragment_id": "fragment_survivor_bias",
+      "cost_resources": {
+        "ore": 5
+      },
+      "output_item_id": "accessory_survivor_bias"
     }
   ]
 }

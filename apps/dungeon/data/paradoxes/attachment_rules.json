@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "test_values",
+  "note": "悖论附着与组合限制。普通怪物与精英最多附着 1 个悖论；首领最多 2 个且必须是白名单中的组合；召唤物不可附着。名单外一律拒绝。",
+  "max_paradoxes_by_rank": {"normal": 1, "elite": 1, "summon": 0, "boss": 2},
+  "allowed_boss_pairs": [
+    ["paradox_grandfather", "paradox_theseus"],
+    ["paradox_grandfather", "paradox_red_queen"],
+    ["paradox_red_queen", "paradox_sorites"]
+  ],
+  "always_forbidden_pairs": [
+    ["paradox_zeno", "paradox_observer"],
+    ["paradox_zeno", "paradox_schrodinger"],
+    ["paradox_theseus", "paradox_survivor_bias"],
+    ["paradox_observer", "paradox_red_queen"]
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "status": "test_values",
+  "module": "DSH3",
+  "content_version": "dsh3-1.0.0",
+  "note": "12 种普通怪物与 2 种召唤专用单位。所有数值均为集中、可调的测试值；中文名仅用于显示，业务判断只用稳定 ID。",
+  "enemies": [
+    {
+      "enemy_id": "enemy_goblin",
+      "name": "哥布林斥候",
+      "rank": "normal",
+      "role": "melee",
+      "role_label": "近战突击",
+      "description": "身手敏捷的哥布林斥候，会绕过前排优先背刺残血目标。",
+      "tags": ["goblin", "melee"],
+      "attack_type": "physical",
+      "stats": {"hp": 26, "attack": 6, "defense": 1, "magic_resist": 0, "speed": 6, "attack_range": 1, "attack_speed": 1.1},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_goblin_ambush",
+          "name": "伏击",
+          "cooldown": 3,
+          "targeting": "enemy_lowest_hp",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.5, "flat": 0, "tags": ["melee"]}
+          ],
+          "description": "对当前生命最低的敌人造成 150% 攻击的物理伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_archer",
+      "name": "骸骨弓手",
+      "rank": "normal",
+      "role": "ranged",
+      "role_label": "远程点射",
+      "description": "保持距离的骷髅弓手，会用贯骨箭压制攻击最高的敌人。",
+      "tags": ["undead", "skeleton", "ranged"],
+      "attack_type": "physical",
+      "stats": {"hp": 18, "attack": 8, "defense": 0, "magic_resist": 0, "speed": 5, "attack_range": 3, "attack_speed": 0.9},
+      "behavior": {"target_preference": "enemy_highest_attack", "preferred_range": 3},
+      "skills": [
+        {
+          "skill_id": "skill_archer_piercing_arrow",
+          "name": "贯骨箭",
+          "cooldown": 3,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.5, "flat": 0, "tags": ["ranged", "piercing"]}
+          ],
+          "description": "对攻击最高的敌人造成 150% 攻击的物理伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_ironback",
+      "name": "铁背岩龟",
+      "rank": "normal",
+      "role": "tank",
+      "role_label": "高防御护盾",
+      "description": "背甲坚硬的高防御怪物，会周期性缩壳获得按最大生命计算的护盾。",
+      "tags": ["beast", "armored", "slow"],
+      "attack_type": "physical",
+      "stats": {"hp": 92, "attack": 4, "defense": 12, "magic_resist": 6, "speed": 2, "attack_range": 1, "attack_speed": 0.7},
+      "behavior": {"target_preference": "nearest", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_ironback_stone_shell",
+          "name": "磐石甲壳",
+          "cooldown": 3,
+          "targeting": "self",
+          "effects": [
+            {"type": "shield", "target": "self", "scaling_stat": "max_hp", "ratio": 0.22, "flat": 0}
+          ],
+          "description": "为自身获得相当于最大生命 22% 的护盾，可吸收后续伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_cultist_healer",
+      "name": "腐根祭司",
+      "rank": "normal",
+      "role": "healer",
+      "role_label": "治疗支援",
+      "description": "使用腐蚀性生命力治疗同伴；没有受伤同伴时会用魔法普攻。",
+      "tags": ["cultist", "healer", "magic"],
+      "attack_type": "magic",
+      "stats": {"hp": 28, "attack": 4, "defense": 1, "magic_resist": 4, "speed": 4, "attack_range": 2, "attack_speed": 0.9},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 2},
+      "skills": [
+        {
+          "skill_id": "skill_cultist_rotten_mend",
+          "name": "腐殖愈合",
+          "cooldown": 2,
+          "targeting": "ally_lowest_hp",
+          "effects": [
+            {"type": "heal", "target": "ally_lowest_hp", "scaling_stat": "attack", "ratio": 1.4, "flat": 4}
+          ],
+          "description": "为生命比例最低的友方恢复 4 + 140% 攻击的生命，不会超过其最大生命。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_necromancer",
+      "name": "唤骨术士",
+      "rank": "normal",
+      "role": "summoner",
+      "role_label": "召唤增援",
+      "description": "周期唤起骸骨仆从；每名术士同时最多保留 2 个、整场最多召唤 3 个，达到上限后改为普攻。",
+      "tags": ["undead", "summoner", "magic"],
+      "attack_type": "magic",
+      "stats": {"hp": 32, "attack": 5, "defense": 1, "magic_resist": 5, "speed": 4, "attack_range": 3, "attack_speed": 0.85},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 3},
+      "skills": [
+        {
+          "skill_id": "skill_necromancer_call_bones",
+          "name": "唤骨",
+          "cooldown": 3,
+          "targeting": "self",
+          "effects": [
+            {"type": "summon", "enemy_id": "enemy_skeleton_familiar", "count": 1, "max_active": 2, "max_total": 3, "group": "necro_acolytes"}
+          ],
+          "description": "召唤 1 个骸骨仆从；活跃上限 2，累计上限 3。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_gravebound",
+      "name": "复生尸傀",
+      "rank": "normal",
+      "role": "reviver",
+      "role_label": "自我复生",
+      "description": "被击败后会以 40% 最大生命复生一次，清除自身负面状态；第二次致命伤害不会再次复生。",
+      "tags": ["undead", "melee", "reviver"],
+      "attack_type": "physical",
+      "stats": {"hp": 34, "attack": 6, "defense": 2, "magic_resist": 1, "speed": 3, "attack_range": 1, "attack_speed": 0.9},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_gravebound_grave_grip",
+          "name": "墓土之握",
+          "cooldown": 3,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.3, "flat": 0, "tags": ["melee"]}
+          ],
+          "description": "对攻击最高的敌人造成 130% 攻击的物理伤害。"
+        }
+      ],
+      "passives": [
+        {
+          "passive_id": "passive_gravebound_rebirth",
+          "name": "残骸重铸",
+          "trigger": "on_fatal",
+          "effects": [
+            {"type": "revive", "max_revives": 1, "hp_ratio": 0.4, "cleanse": true}
+          ],
+          "description": "首次受到致命伤害时免于死亡，恢复 40% 最大生命并清除负面状态。每场战斗最多触发 1 次。"
+        }
+      ],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_venom_spitter",
+      "name": "毒囊蛛",
+      "rank": "normal",
+      "role": "poisoner",
+      "role_label": "中毒持续伤害",
+      "description": "远程喷射腐毒，毒层会叠加、刷新持续时间并逐层提高每回合伤害，最多 5 层。",
+      "tags": ["beast", "poison", "ranged"],
+      "attack_type": "magic",
+      "stats": {"hp": 24, "attack": 5, "defense": 1, "magic_resist": 2, "speed": 5, "attack_range": 2, "attack_speed": 1.0},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 2},
+      "skills": [
+        {
+          "skill_id": "skill_venom_spit_blight",
+          "name": "腐毒喷吐",
+          "cooldown": 2,
+          "targeting": "enemy_lowest_hp",
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "primary",
+              "status": {
+                "effect_id": "status_venom_blight",
+                "name": "腐毒",
+                "kind": "dot",
+                "duration": 3,
+                "stacks": 1,
+                "max_stacks": 5,
+                "source": "enemy_venom_spitter",
+                "modifiers": [
+                  {"modifier_id": "mod_venom_blight_tick", "source": "enemy:enemy_venom_spitter", "scope": "this_battle", "stat": "damage_over_time", "op": "add", "value": 3, "description": "每层腐毒每回合造成 3 点魔法伤害"}
+                ],
+                "tick_damage": {"flat": 3, "damage_type": "magic"},
+                "description": "每回合结束时受到每层 3 点魔法伤害，持续 3 回合；最多叠加 5 层。"
+              }
+            }
+          ],
+          "description": "对当前生命最低的敌人叠加 1 层腐毒并刷新持续 3 回合，最多 5 层。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_bomber",
+      "name": "爆裂菌人",
+      "rank": "normal",
+      "role": "aoe",
+      "role_label": "范围爆发",
+      "description": "积蓄孢子后引爆，对全部敌人造成范围魔法伤害。",
+      "tags": ["fungus", "aoe", "magic"],
+      "attack_type": "physical",
+      "stats": {"hp": 30, "attack": 6, "defense": 1, "magic_resist": 1, "speed": 3, "attack_range": 1, "attack_speed": 0.8},
+      "behavior": {"target_preference": "nearest", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_bomber_spore_burst",
+          "name": "孢子爆裂",
+          "cooldown": 3,
+          "targeting": "all_enemies",
+          "effects": [
+            {"type": "damage", "target": "all_enemies", "damage_type": "magic", "scaling_stat": "attack", "ratio": 0.75, "flat": 0, "tags": ["aoe", "spore"]}
+          ],
+          "description": "对全部敌人造成 75% 攻击的魔法伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_wraith",
+      "name": "哀嚎幽魂",
+      "rank": "normal",
+      "role": "controller",
+      "role_label": "恐惧控制",
+      "description": "以魔法远程攻击，并用哀嚎使攻击最高的敌人恐惧 1 回合，跳过下一次行动。",
+      "tags": ["undead", "wraith", "control", "magic"],
+      "attack_type": "magic",
+      "stats": {"hp": 24, "attack": 7, "defense": 0, "magic_resist": 6, "speed": 7, "attack_range": 3, "attack_speed": 1.0},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 3},
+      "skills": [
+        {
+          "skill_id": "skill_wraith_terror_wail",
+          "name": "哀嚎",
+          "cooldown": 4,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "primary",
+              "status": {
+                "effect_id": "status_terror_stun",
+                "name": "恐惧",
+                "kind": "control",
+                "duration": 1,
+                "stacks": 1,
+                "max_stacks": 1,
+                "source": "enemy_wraith",
+                "modifiers": [],
+                "description": "跳过下一次行动，持续 1 回合。"
+              }
+            }
+          ],
+          "description": "使攻击最高的敌人恐惧 1 回合，跳过其下一次行动。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_brute",
+      "name": "岩甲蛮兵",
+      "rank": "normal",
+      "role": "bruiser",
+      "role_label": "重击破阵",
+      "description": "攻防均衡的重装蛮兵，会以碎骨重击打击攻击最高的敌人。",
+      "tags": ["brute", "melee", "armored"],
+      "attack_type": "physical",
+      "stats": {"hp": 44, "attack": 9, "defense": 4, "magic_resist": 2, "speed": 3, "attack_range": 1, "attack_speed": 0.85},
+      "behavior": {"target_preference": "enemy_highest_attack", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_brute_bone_crusher",
+          "name": "碎骨重击",
+          "cooldown": 3,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.7, "flat": 0, "tags": ["melee"]}
+          ],
+          "description": "对攻击最高的敌人造成 170% 攻击的物理伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_shieldbearer",
+      "name": "黑铁盾卫",
+      "rank": "normal",
+      "role": "protector",
+      "role_label": "护盾保护",
+      "description": "防御出众的护卫，会为生命比例最低的友方（包括自己）施加按目标最大生命计算的护盾。",
+      "tags": ["armored", "protector", "melee"],
+      "attack_type": "physical",
+      "stats": {"hp": 40, "attack": 4, "defense": 7, "magic_resist": 2, "speed": 3, "attack_range": 1, "attack_speed": 0.9},
+      "behavior": {"target_preference": "nearest", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_shieldbearer_black_guard",
+          "name": "黑铁庇护",
+          "cooldown": 3,
+          "targeting": "ally_lowest_hp",
+          "effects": [
+            {"type": "shield", "target": "ally_lowest_hp", "scaling_stat": "max_hp", "ratio": 0.18, "flat": 0}
+          ],
+          "description": "为生命比例最低的友方施加其最大生命 18% 的护盾。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_assassin",
+      "name": "影刃刺客",
+      "rank": "normal",
+      "role": "assassin",
+      "role_label": "高速斩杀",
+      "description": "速度与攻击最高、身板脆弱；会优先锁定并处决当前生命最低的敌人。",
+      "tags": ["assassin", "melee", "fast"],
+      "attack_type": "physical",
+      "stats": {"hp": 22, "attack": 10, "defense": 0, "magic_resist": 0, "speed": 8, "attack_range": 1, "attack_speed": 1.2},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_assassin_execute",
+          "name": "影袭处决",
+          "cooldown": 3,
+          "targeting": "enemy_lowest_hp",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.6, "flat": 0, "tags": ["melee", "execute"]}
+          ],
+          "description": "对当前生命最低的敌人造成 160% 攻击的物理伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": []
+    },
+    {
+      "enemy_id": "enemy_skeleton_familiar",
+      "name": "骸骨仆从",
+      "rank": "summon",
+      "role": "summon",
+      "role_label": "召唤单位",
+      "description": "由唤骨术士或墓冠之主召唤的临时近战单位，不进入普通怪物池，也不会被单独附着悖论。",
+      "tags": ["undead", "skeleton", "summon"],
+      "attack_type": "physical",
+      "stats": {"hp": 16, "attack": 4, "defense": 0, "magic_resist": 0, "speed": 4, "attack_range": 1, "attack_speed": 1.0},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 1},
+      "skills": [],
+      "passives": [],
+      "phases": [],
+      "summon_only": true
+    },
+    {
+      "enemy_id": "enemy_treant_sapling",
+      "name": "古木幼体",
+      "rank": "summon",
+      "role": "summon",
+      "role_label": "召唤单位",
+      "description": "守林古木在第二阶段唤出的幼体。只要至少一个幼体存活，古木就会得到再生；幼体本身只进行近战普攻。",
+      "tags": ["plant", "summon", "treant_sapling"],
+      "attack_type": "physical",
+      "stats": {"hp": 22, "attack": 5, "defense": 2, "magic_resist": 1, "speed": 3, "attack_range": 1, "attack_speed": 1.0},
+      "behavior": {"target_preference": "lowest_hp", "preferred_range": 1},
+      "skills": [],
+      "passives": [],
+      "phases": [],
+      "summon_only": true
+    }
+  ]
+}

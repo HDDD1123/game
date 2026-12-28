@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "status": "handoff_proposal",
+  "module": "DSH3",
+  "note": "交给 DSH6 的碎片/饰品/配方数据提案，本文件位于 DSH3 归属目录，不修改 data/items。前 4 组与现有 DSH6 items.json / recipes.json 的 ID、数值、来源保持一致；后 4 组为新增提案，待 DSH6 合入公共 data/items 并扩充 fragment_pool。",
+  "fragment_pool_proposal": [
+    "fragment_zeno",
+    "fragment_theseus",
+    "fragment_schrodinger",
+    "fragment_observer",
+    "fragment_grandfather",
+    "fragment_sorites",
+    "fragment_red_queen",
+    "fragment_survivor_bias"
+  ],
+  "items": [
+    {
+      "item_id": "fragment_zeno",
+      "name": "芝诺的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「芝诺的乌龟」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {"modifier_id": "mod_fragment_zeno", "source": "paradox_fragment", "scope": "this_expedition", "stat": "damage_cap_ratio", "op": "add", "value": 0.5, "description": "单次受到的直接物理或魔法伤害不超过当前生命的一半（本次远征生效）"},
+        {"modifier_id": "mod_fragment_zeno_min_cap", "source": "paradox_fragment", "scope": "this_expedition", "stat": "damage_cap_min", "op": "add", "value": 8, "description": "芝诺伤害上限的固定最低值 8；只托底上限，不抬高较低伤害"}
+      ]
+    },
+    {
+      "item_id": "accessory_zeno",
+      "name": "芝诺之壳",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由芝诺的碎片加工而成：单次受到的伤害不超过当前生命的一半（测试效果）。",
+      "effects": [
+        {"modifier_id": "mod_accessory_zeno", "source": "accessory", "scope": "this_battle", "stat": "damage_cap_ratio", "op": "add", "value": 0.5, "description": "单次受到的直接物理或魔法伤害不超过当前生命的一半"},
+        {"modifier_id": "mod_accessory_zeno_min_cap", "source": "accessory", "scope": "this_battle", "stat": "damage_cap_min", "op": "add", "value": 8, "description": "芝诺伤害上限的固定最低值 8；只托底上限，不抬高较低伤害"}
+      ]
+    },
+    {
+      "item_id": "fragment_theseus",
+      "name": "忒修斯的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「忒修斯之船」后获得。",
+      "effects": [
+        {"modifier_id": "mod_fragment_theseus", "source": "paradox_fragment", "scope": "this_expedition", "stat": "periodic_copy_power", "op": "add", "value": 1, "description": "碎片直接使用（本次远征临时生效）"}
+      ]
+    },
+    {
+      "item_id": "accessory_theseus",
+      "name": "忒修斯之舵",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由忒修斯的碎片加工而成：周期性复制部分增益（测试效果）。",
+      "effects": [
+        {"modifier_id": "mod_accessory_theseus", "source": "accessory", "scope": "this_battle", "stat": "periodic_copy_power", "op": "add", "value": 1, "description": "加工后的悖论饰品（后续远征可装备）"}
+      ]
+    },
+    {
+      "item_id": "fragment_schrodinger",
+      "name": "薛定谔的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「薛定谔的猫」后获得。",
+      "effects": [
+        {"modifier_id": "mod_fragment_schrodinger", "source": "paradox_fragment", "scope": "this_expedition", "stat": "schrodinger_boon", "op": "add", "value": 0.25, "description": "纯增益量子态：造成伤害 25% 概率翻倍，受到伤害 25% 概率只受 1 点（本次远征生效）"}
+      ]
+    },
+    {
+      "item_id": "accessory_schrodinger",
+      "name": "薛定谔的盒",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由薛定谔的碎片加工而成：造成伤害有概率翻倍（测试效果）。",
+      "effects": [
+        {"modifier_id": "mod_accessory_schrodinger", "source": "accessory", "scope": "this_battle", "stat": "schrodinger_boon", "op": "add", "value": 0.25, "description": "纯增益量子态：造成伤害 25% 概率翻倍，受到伤害 25% 概率只受 1 点"}
+      ]
+    },
+    {
+      "item_id": "fragment_observer",
+      "name": "观察者的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「观察者效应」后获得。",
+      "effects": [
+        {"modifier_id": "mod_fragment_observer", "source": "paradox_fragment", "scope": "this_expedition", "stat": "observer_reduction", "op": "add", "value": 0.1, "description": "每被一名存活敌方棋子实际锁定，受到的伤害减免提高 10%（本次远征生效）"},
+        {"modifier_id": "mod_fragment_observer_max", "source": "paradox_fragment", "scope": "this_expedition", "stat": "observer_reduction_max", "op": "add", "value": 0.4, "description": "观察者效应的减伤最高 40%"}
+      ]
+    },
+    {
+      "item_id": "accessory_observer",
+      "name": "观察者之镜",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由观察者的碎片加工而成：被集火时获得减伤（测试效果）。",
+      "effects": [
+        {"modifier_id": "mod_accessory_observer", "source": "accessory", "scope": "this_battle", "stat": "observer_reduction", "op": "add", "value": 0.1, "description": "每被一名存活敌方棋子实际锁定，受到的伤害减免提高 10%"},
+        {"modifier_id": "mod_accessory_observer_max", "source": "accessory", "scope": "this_battle", "stat": "observer_reduction_max", "op": "add", "value": 0.4, "description": "观察者效应的减伤最高 40%"}
+      ]
+    },
+    {
+      "item_id": "fragment_grandfather",
+      "name": "祖父的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「祖父悖论」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {"modifier_id": "mod_fragment_grandfather", "source": "paradox_fragment", "scope": "this_expedition", "stat": "rewind_hp_ratio", "op": "add", "value": 0.25, "description": "本次远征中，每场战斗首次致命伤害时回溯到 25% 最大生命（纯增益，每场 1 次）"}
+      ]
+    },
+    {
+      "item_id": "accessory_grandfather",
+      "name": "回溯怀表",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由祖父的碎片加工而成：每场战斗首次受到致命伤害时回溯到 25% 最大生命并清除自身负面状态。",
+      "effects": [
+        {"modifier_id": "mod_accessory_grandfather", "source": "accessory", "scope": "this_battle", "stat": "rewind_hp_ratio", "op": "add", "value": 0.25, "description": "每场战斗首次致命伤害时回溯到 25% 最大生命（每场 1 次）"}
+      ]
+    },
+    {
+      "item_id": "fragment_sorites",
+      "name": "堆垛的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「堆垛悖论」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {"modifier_id": "mod_fragment_sorites", "source": "paradox_fragment", "scope": "this_expedition", "stat": "heap_threshold_bonus", "op": "add", "value": 0.25, "description": "本次远征中，每 5 次主动进攻实际造成伤害后对全部敌人追加 25% 攻击的魔法伤害并清零层数"}
+      ]
+    },
+    {
+      "item_id": "accessory_sorites",
+      "name": "千粒之秤",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由堆垛的碎片加工而成：每 5 次主动进攻实际造成伤害后，对全部敌人追加一次 25% 攻击的魔法伤害并清零层数。",
+      "effects": [
+        {"modifier_id": "mod_accessory_sorites", "source": "accessory", "scope": "this_battle", "stat": "heap_threshold_bonus", "op": "add", "value": 0.25, "description": "每 5 粒谷粒触发一次 25% 攻击的全体魔法追加伤害（仅伤害敌人）"}
+      ]
+    },
+    {
+      "item_id": "fragment_red_queen",
+      "name": "红皇后的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「红皇后效应」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {"modifier_id": "mod_fragment_red_queen", "source": "paradox_fragment", "scope": "this_expedition", "stat": "red_queen_attack_per_stack", "op": "add", "value": 0.06, "description": "本次远征中，每个回合开始获得 1 层竞逐，每层提高自身攻击 6%，最多 10 层"}
+      ]
+    },
+    {
+      "item_id": "accessory_red_queen",
+      "name": "竞逐之冠",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由红皇后的碎片加工而成：每个回合开始获得 1 层竞逐，每层提高自身攻击 6%，最多 10 层。",
+      "effects": [
+        {"modifier_id": "mod_accessory_red_queen", "source": "accessory", "scope": "this_battle", "stat": "red_queen_attack_per_stack", "op": "add", "value": 0.06, "description": "每回合开始获得 1 层竞逐，每层提高自身攻击 6%，最多 10 层"}
+      ]
+    },
+    {
+      "item_id": "fragment_survivor_bias",
+      "name": "幸存者的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「幸存者偏差」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {"modifier_id": "mod_fragment_survivor_bias", "source": "paradox_fragment", "scope": "this_expedition", "stat": "survivor_bias_per_stack", "op": "add", "value": 0.08, "description": "本次远征中，每个敌方单位阵亡使存活的持有者获得 1 层幸存，每层提高攻击与防御 8%，最多 4 层"}
+      ]
+    },
+    {
+      "item_id": "accessory_survivor_bias",
+      "name": "生还者之盾",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由幸存者的碎片加工而成：每个敌方单位阵亡时，存活的持有者获得 1 层幸存，每层提高攻击与防御 8%，最多 4 层。",
+      "effects": [
+        {"modifier_id": "mod_accessory_survivor_bias", "source": "accessory", "scope": "this_battle", "stat": "survivor_bias_per_stack", "op": "add", "value": 0.08, "description": "每个敌方单位阵亡时获得 1 层幸存，每层提高攻击与防御 8%，最多 4 层"}
+      ]
+    }
+  ],
+  "recipes": [
+    {"recipe_id": "recipe_zeno", "fragment_id": "fragment_zeno", "cost_resources": {"ore": 5}, "output_item_id": "accessory_zeno"},
+    {"recipe_id": "recipe_theseus", "fragment_id": "fragment_theseus", "cost_resources": {"ore": 5}, "output_item_id": "accessory_theseus"},
+    {"recipe_id": "recipe_schrodinger", "fragment_id": "fragment_schrodinger", "cost_resources": {"ore": 5}, "output_item_id": "accessory_schrodinger"},
+    {"recipe_id": "recipe_observer", "fragment_id": "fragment_observer", "cost_resources": {"ore": 5}, "output_item_id": "accessory_observer"},
+    {"recipe_id": "recipe_grandfather", "fragment_id": "fragment_grandfather", "cost_resources": {"ore": 5}, "output_item_id": "accessory_grandfather"},
+    {"recipe_id": "recipe_sorites", "fragment_id": "fragment_sorites", "cost_resources": {"ore": 5}, "output_item_id": "accessory_sorites"},
+    {"recipe_id": "recipe_red_queen", "fragment_id": "fragment_red_queen", "cost_resources": {"ore": 5}, "output_item_id": "accessory_red_queen"},
+    {"recipe_id": "recipe_survivor_bias", "fragment_id": "fragment_survivor_bias", "cost_resources": {"ore": 5}, "output_item_id": "accessory_survivor_bias"}
+  ]
+}

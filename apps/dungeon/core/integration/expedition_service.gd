@@ -8,6 +8,8 @@ const Data = preload("res://core/integration/data_loader.gd")
 const SimBattle = preload("res://core/integration/sim_battle.gd")
 const Battle = preload("res://core/combat/battle_runner.gd")
 const Party = preload("res://core/party/party_rules.gd")
+## DSH3 桥（2026-12-28 整合）：真实 DSH1 CombatEngine + 八条悖论钩子 + DSH3 丰富敌人自动适配。
+const Dsh1Bridge = preload("res://core/enemies/dsh1_bridge.gd")
 const RewardGenerator = preload("res://core/rewards/reward_generator.gd")
 const Settlement = preload("res://core/rewards/settlement.gd")
 
@@ -153,7 +155,7 @@ static func run_stage(state: Dictionary) -> Dictionary:
 	var battle := _battle_request(state, exp, stage)
 	if battle.is_empty():
 		return {"ok": false, "message": "没有可出战的存活小队。"}
-	var result: Dictionary = Battle.simulate_battle(battle)
+	var result: Dictionary = Dsh1Bridge.simulate_battle(battle)
 	if result.is_empty():
 		return {"ok": false, "message": "战斗模拟失败（请求非法）。"}
 	var result_check := Contracts.validate_battle_result(result)
@@ -217,6 +219,10 @@ static func run_stage(state: Dictionary) -> Dictionary:
 			"control_mode": control, "mode": str(exp.mode), "depth": int(exp.current_stage),
 			"first_clear": first_clear, "seed": int(exp.random_state.seed)})
 		for r in rewards:
+			exp.pending_rewards.append(r)
+		# DSH3：击败带悖论的敌人（复合 unit_id）→ 对应悖论碎片（静态表；与随机碎片池并存）
+		var defeated_ids: Array = (result.get("reward_facts", {}) as Dictionary).get("defeated_enemy_ids", []) if result.get("reward_facts") is Dictionary else []
+		for r in RewardGenerator.fragments_for_defeated(defeated_ids):
 			exp.pending_rewards.append(r)
 		if not exp.cleared_stage_ids.has(stage_id):
 			exp.cleared_stage_ids.append(stage_id)

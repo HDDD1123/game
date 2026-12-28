@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "note": "DSH3 item_proposals 合入（2026-12-28）：前4组按 DSH1 b042046 stat 名同步，追加后4组。",
   "items": [
     {
       "item_id": "fragment_zeno",
@@ -16,7 +17,16 @@
           "stat": "damage_cap_ratio",
           "op": "add",
           "value": 0.5,
-          "description": "碎片直接使用（本次远征临时生效）"
+          "description": "单次受到的直接物理或魔法伤害不超过当前生命的一半（本次远征生效）"
+        },
+        {
+          "modifier_id": "mod_fragment_zeno_min_cap",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "damage_cap_min",
+          "op": "add",
+          "value": 8,
+          "description": "芝诺伤害上限的固定最低值 8；只托底上限，不抬高较低伤害"
         }
       ]
     },
@@ -35,7 +45,16 @@
           "stat": "damage_cap_ratio",
           "op": "add",
           "value": 0.5,
-          "description": "加工后的悖论饰品（后续远征可装备）"
+          "description": "单次受到的直接物理或魔法伤害不超过当前生命的一半"
+        },
+        {
+          "modifier_id": "mod_accessory_zeno_min_cap",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "damage_cap_min",
+          "op": "add",
+          "value": 8,
+          "description": "芝诺伤害上限的固定最低值 8；只托底上限，不抬高较低伤害"
         }
       ]
     },
@@ -89,10 +108,10 @@
           "modifier_id": "mod_fragment_schrodinger",
           "source": "paradox_fragment",
           "scope": "this_expedition",
-          "stat": "quantum_double_chance",
+          "stat": "schrodinger_boon",
           "op": "add",
           "value": 0.25,
-          "description": "碎片直接使用（本次远征临时生效）"
+          "description": "纯增益量子态：造成伤害 25% 概率翻倍，受到伤害 25% 概率只受 1 点（本次远征生效）"
         }
       ]
     },
@@ -108,10 +127,10 @@
           "modifier_id": "mod_accessory_schrodinger",
           "source": "accessory",
           "scope": "this_battle",
-          "stat": "quantum_double_chance",
+          "stat": "schrodinger_boon",
           "op": "add",
           "value": 0.25,
-          "description": "加工后的悖论饰品（后续远征可装备）"
+          "description": "纯增益量子态：造成伤害 25% 概率翻倍，受到伤害 25% 概率只受 1 点"
         }
       ]
     },
@@ -127,10 +146,19 @@
           "modifier_id": "mod_fragment_observer",
           "source": "paradox_fragment",
           "scope": "this_expedition",
-          "stat": "observed_damage_reduction",
+          "stat": "observer_reduction",
           "op": "add",
           "value": 0.1,
-          "description": "碎片直接使用（本次远征临时生效）"
+          "description": "每被一名存活敌方棋子实际锁定，受到的伤害减免提高 10%（本次远征生效）"
+        },
+        {
+          "modifier_id": "mod_fragment_observer_max",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "observer_reduction_max",
+          "op": "add",
+          "value": 0.4,
+          "description": "观察者效应的减伤最高 40%"
         }
       ]
     },
@@ -146,21 +174,173 @@
           "modifier_id": "mod_accessory_observer",
           "source": "accessory",
           "scope": "this_battle",
-          "stat": "observed_damage_reduction",
+          "stat": "observer_reduction",
           "op": "add",
           "value": 0.1,
-          "description": "加工后的悖论饰品（后续远征可装备）"
+          "description": "每被一名存活敌方棋子实际锁定，受到的伤害减免提高 10%"
+        },
+        {
+          "modifier_id": "mod_accessory_observer_max",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "observer_reduction_max",
+          "op": "add",
+          "value": 0.4,
+          "description": "观察者效应的减伤最高 40%"
         }
       ]
     },
     {
-      "item_id": "material_mana_dust",
-      "name": "魔力尘埃",
-      "kind": "material",
-      "rarity": "common",
+      "item_id": "fragment_grandfather",
+      "name": "祖父的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
       "stackable": true,
-      "description": "测试用特殊材料。",
-      "effects": []
+      "description": "击败「祖父悖论」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_grandfather",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "rewind_hp_ratio",
+          "op": "add",
+          "value": 0.25,
+          "description": "本次远征中，每场战斗首次致命伤害时回溯到 25% 最大生命（纯增益，每场 1 次）"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_grandfather",
+      "name": "回溯怀表",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由祖父的碎片加工而成：每场战斗首次受到致命伤害时回溯到 25% 最大生命并清除自身负面状态。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_grandfather",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "rewind_hp_ratio",
+          "op": "add",
+          "value": 0.25,
+          "description": "每场战斗首次致命伤害时回溯到 25% 最大生命（每场 1 次）"
+        }
+      ]
+    },
+    {
+      "item_id": "fragment_sorites",
+      "name": "堆垛的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「堆垛悖论」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_sorites",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "heap_threshold_bonus",
+          "op": "add",
+          "value": 0.25,
+          "description": "本次远征中，每 5 次主动进攻实际造成伤害后对全部敌人追加 25% 攻击的魔法伤害并清零层数"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_sorites",
+      "name": "千粒之秤",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由堆垛的碎片加工而成：每 5 次主动进攻实际造成伤害后，对全部敌人追加一次 25% 攻击的魔法伤害并清零层数。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_sorites",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "heap_threshold_bonus",
+          "op": "add",
+          "value": 0.25,
+          "description": "每 5 粒谷粒触发一次 25% 攻击的全体魔法追加伤害（仅伤害敌人）"
+        }
+      ]
+    },
+    {
+      "item_id": "fragment_red_queen",
+      "name": "红皇后的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「红皇后效应」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_red_queen",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "red_queen_attack_per_stack",
+          "op": "add",
+          "value": 0.06,
+          "description": "本次远征中，每个回合开始获得 1 层竞逐，每层提高自身攻击 6%，最多 10 层"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_red_queen",
+      "name": "竞逐之冠",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由红皇后的碎片加工而成：每个回合开始获得 1 层竞逐，每层提高自身攻击 6%，最多 10 层。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_red_queen",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "red_queen_attack_per_stack",
+          "op": "add",
+          "value": 0.06,
+          "description": "每回合开始获得 1 层竞逐，每层提高自身攻击 6%，最多 10 层"
+        }
+      ]
+    },
+    {
+      "item_id": "fragment_survivor_bias",
+      "name": "幸存者的碎片",
+      "kind": "fragment",
+      "rarity": "rare",
+      "stackable": true,
+      "description": "击败「幸存者偏差」后获得。可当场使用，或带回铁匠铺加工成饰品。",
+      "effects": [
+        {
+          "modifier_id": "mod_fragment_survivor_bias",
+          "source": "paradox_fragment",
+          "scope": "this_expedition",
+          "stat": "survivor_bias_per_stack",
+          "op": "add",
+          "value": 0.08,
+          "description": "本次远征中，每个敌方单位阵亡使存活的持有者获得 1 层幸存，每层提高攻击与防御 8%，最多 4 层"
+        }
+      ]
+    },
+    {
+      "item_id": "accessory_survivor_bias",
+      "name": "生还者之盾",
+      "kind": "accessory",
+      "rarity": "rare",
+      "stackable": false,
+      "description": "由幸存者的碎片加工而成：每个敌方单位阵亡时，存活的持有者获得 1 层幸存，每层提高攻击与防御 8%，最多 4 层。",
+      "effects": [
+        {
+          "modifier_id": "mod_accessory_survivor_bias",
+          "source": "accessory",
+          "scope": "this_battle",
+          "stat": "survivor_bias_per_stack",
+          "op": "add",
+          "value": 0.08,
+          "description": "每个敌方单位阵亡时获得 1 层幸存，每层提高攻击与防御 8%，最多 4 层"
+        }
+      ]
     }
   ]
 }

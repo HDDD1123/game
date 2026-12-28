@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "test_values",
+  "note": "DSH3 普通怪物池。cost/weight/max_count 均为可调测试值；首领和召唤物不进入普通池。",
+  "pools": {
+    "pool_forest_ruins": {
+      "name": "林间废墟怪物池",
+      "max_units": 5,
+      "entries": [
+        {"enemy_id": "enemy_goblin", "cost": 2, "weight": 30, "min_depth": 1, "max_depth": 20, "max_count": 4},
+        {"enemy_id": "enemy_archer", "cost": 3, "weight": 24, "min_depth": 1, "max_depth": 20, "max_count": 3},
+        {"enemy_id": "enemy_venom_spitter", "cost": 3, "weight": 16, "min_depth": 2, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_bomber", "cost": 4, "weight": 12, "min_depth": 2, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_cultist_healer", "cost": 4, "weight": 12, "min_depth": 3, "max_depth": 20, "max_count": 1},
+        {"enemy_id": "enemy_ironback", "cost": 4, "weight": 10, "min_depth": 3, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_assassin", "cost": 4, "weight": 14, "min_depth": 3, "max_depth": 20, "max_count": 1}
+      ]
+    },
+    "pool_abandoned_mine": {
+      "name": "荒废矿井怪物池",
+      "max_units": 5,
+      "entries": [
+        {"enemy_id": "enemy_goblin", "cost": 2, "weight": 18, "min_depth": 1, "max_depth": 20, "max_count": 3},
+        {"enemy_id": "enemy_ironback", "cost": 4, "weight": 20, "min_depth": 1, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_brute", "cost": 4, "weight": 20, "min_depth": 2, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_shieldbearer", "cost": 4, "weight": 16, "min_depth": 2, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_bomber", "cost": 4, "weight": 16, "min_depth": 2, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_archer", "cost": 3, "weight": 10, "min_depth": 1, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_assassin", "cost": 4, "weight": 12, "min_depth": 3, "max_depth": 20, "max_count": 1}
+      ]
+    },
+    "pool_undead_graveyard": {
+      "name": "亡灵墓园怪物池",
+      "max_units": 5,
+      "entries": [
+        {"enemy_id": "enemy_gravebound", "cost": 3, "weight": 26, "min_depth": 1, "max_depth": 20, "max_count": 3},
+        {"enemy_id": "enemy_necromancer", "cost": 5, "weight": 18, "min_depth": 2, "max_depth": 20, "max_count": 1},
+        {"enemy_id": "enemy_wraith", "cost": 4, "weight": 20, "min_depth": 2, "max_depth": 20, "max_count": 2},
+        {"enemy_id": "enemy_archer", "cost": 3, "weight": 18, "min_depth": 1, "max_depth": 20, "max_count": 3},
+        {"enemy_id": "enemy_cultist_healer", "cost": 4, "weight": 10, "min_depth": 1, "max_depth": 20, "max_count": 1}
+      ]
+    }
+  }
+}

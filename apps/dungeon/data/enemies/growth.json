@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "test_values",
+  "note": "DSH3 可调测试数值。depth 从 1 开始；普通/精英/首领使用各自成长率。深度成长系数封顶，精英倍率在封顶后应用，避免无限模式数值溢出。",
+  "depth_base": 1,
+  "max_growth_multiplier": 25.0,
+  "scalable_stats": ["hp", "attack", "defense", "magic_resist"],
+  "per_depth_rates": {
+    "normal": {"hp": 0.075, "attack": 0.05, "defense": 0.035, "magic_resist": 0.035},
+    "elite": {"hp": 0.085, "attack": 0.058, "defense": 0.04, "magic_resist": 0.04},
+    "boss": {"hp": 0.09, "attack": 0.055, "defense": 0.04, "magic_resist": 0.04}
+  },
+  "elite_bonus_multiplier": {"hp": 1.5, "attack": 1.2, "defense": 1.2, "magic_resist": 1.15},
+  "integer_rounding": "half_up"
+}

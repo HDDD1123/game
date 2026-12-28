@@ -1,0 +1,1725 @@
+{
+  "schema_version": 1,
+  "status": "handoff",
+  "module": "DSH3",
+  "note": "DSH3 生成的稳定映射：普通怪/首领 + 悖论 = 复合 enemy unit_id；fragment_ids 为击败后对应的碎片稳定 ID。未附着悖论的敌人不在此表，由 DSH6 奖励表处理。召唤物不可附着、不映射碎片。首领白名单双悖论返回两个碎片。",
+  "by_paradox": {
+    "paradox_zeno": "fragment_zeno",
+    "paradox_theseus": "fragment_theseus",
+    "paradox_schrodinger": "fragment_schrodinger",
+    "paradox_observer": "fragment_observer",
+    "paradox_grandfather": "fragment_grandfather",
+    "paradox_sorites": "fragment_sorites",
+    "paradox_red_queen": "fragment_red_queen",
+    "paradox_survivor_bias": "fragment_survivor_bias"
+  },
+  "entry_count": 129,
+  "entries": [
+    {
+      "unit_id": "enemy_goblin__paradox_zeno",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_theseus",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_schrodinger",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_observer",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_grandfather",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_sorites",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_red_queen",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_goblin__paradox_survivor_bias",
+      "base_enemy_id": "enemy_goblin",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_zeno",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_theseus",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_schrodinger",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_observer",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_grandfather",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_sorites",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_red_queen",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_archer__paradox_survivor_bias",
+      "base_enemy_id": "enemy_archer",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_zeno",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_theseus",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_schrodinger",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_observer",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_grandfather",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_sorites",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_red_queen",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_ironback__paradox_survivor_bias",
+      "base_enemy_id": "enemy_ironback",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_zeno",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_theseus",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_schrodinger",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_observer",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_grandfather",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_sorites",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_red_queen",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_cultist_healer__paradox_survivor_bias",
+      "base_enemy_id": "enemy_cultist_healer",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_zeno",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_theseus",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_schrodinger",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_observer",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_grandfather",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_sorites",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_red_queen",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_necromancer__paradox_survivor_bias",
+      "base_enemy_id": "enemy_necromancer",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_zeno",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_theseus",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_schrodinger",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_observer",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_grandfather",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_sorites",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_red_queen",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_gravebound__paradox_survivor_bias",
+      "base_enemy_id": "enemy_gravebound",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_zeno",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_theseus",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_schrodinger",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_observer",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_grandfather",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_sorites",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_red_queen",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_venom_spitter__paradox_survivor_bias",
+      "base_enemy_id": "enemy_venom_spitter",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_zeno",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_theseus",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_schrodinger",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_observer",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_grandfather",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_sorites",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_red_queen",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_bomber__paradox_survivor_bias",
+      "base_enemy_id": "enemy_bomber",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_zeno",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_theseus",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_schrodinger",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_observer",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_grandfather",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_sorites",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_red_queen",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_wraith__paradox_survivor_bias",
+      "base_enemy_id": "enemy_wraith",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_zeno",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_theseus",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_schrodinger",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_observer",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_grandfather",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_sorites",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_red_queen",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_brute__paradox_survivor_bias",
+      "base_enemy_id": "enemy_brute",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_zeno",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_theseus",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_schrodinger",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_observer",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_grandfather",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_sorites",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_red_queen",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_shieldbearer__paradox_survivor_bias",
+      "base_enemy_id": "enemy_shieldbearer",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_zeno",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_theseus",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_schrodinger",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_observer",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_grandfather",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_sorites",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_red_queen",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_assassin__paradox_survivor_bias",
+      "base_enemy_id": "enemy_assassin",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_zeno",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_theseus",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_schrodinger",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_observer",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_grandfather",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_sorites",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_red_queen",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_survivor_bias",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_zeno",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_theseus",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_schrodinger",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_observer",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_grandfather",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_sorites",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_red_queen",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_survivor_bias",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_zeno",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_zeno"
+      ],
+      "fragment_ids": [
+        "fragment_zeno"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_theseus",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_schrodinger",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_schrodinger"
+      ],
+      "fragment_ids": [
+        "fragment_schrodinger"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_observer",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_observer"
+      ],
+      "fragment_ids": [
+        "fragment_observer"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_grandfather",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_grandfather"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_sorites",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_red_queen",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_survivor_bias",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_survivor_bias"
+      ],
+      "fragment_ids": [
+        "fragment_survivor_bias"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_grandfather__paradox_theseus",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_grandfather",
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather",
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_grandfather__paradox_red_queen",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_grandfather",
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather",
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_treant__paradox_red_queen__paradox_sorites",
+      "base_enemy_id": "enemy_boss_treant",
+      "paradox_ids": [
+        "paradox_red_queen",
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen",
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_grandfather__paradox_theseus",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_grandfather",
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather",
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_grandfather__paradox_red_queen",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_grandfather",
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather",
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_forgemaw__paradox_red_queen__paradox_sorites",
+      "base_enemy_id": "enemy_boss_forgemaw",
+      "paradox_ids": [
+        "paradox_red_queen",
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen",
+        "fragment_sorites"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_grandfather__paradox_theseus",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_grandfather",
+        "paradox_theseus"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather",
+        "fragment_theseus"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_grandfather__paradox_red_queen",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_grandfather",
+        "paradox_red_queen"
+      ],
+      "fragment_ids": [
+        "fragment_grandfather",
+        "fragment_red_queen"
+      ]
+    },
+    {
+      "unit_id": "enemy_boss_necrolord__paradox_red_queen__paradox_sorites",
+      "base_enemy_id": "enemy_boss_necrolord",
+      "paradox_ids": [
+        "paradox_red_queen",
+        "paradox_sorites"
+      ],
+      "fragment_ids": [
+        "fragment_red_queen",
+        "fragment_sorites"
+      ]
+    }
+  ],
+  "drops": {
+    "enemy_goblin__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_goblin__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_goblin__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_goblin__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_goblin__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_goblin__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_goblin__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_goblin__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_archer__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_archer__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_archer__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_archer__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_archer__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_archer__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_archer__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_archer__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_ironback__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_ironback__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_ironback__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_ironback__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_ironback__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_ironback__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_ironback__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_ironback__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_cultist_healer__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_cultist_healer__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_cultist_healer__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_cultist_healer__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_cultist_healer__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_cultist_healer__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_cultist_healer__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_cultist_healer__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_necromancer__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_necromancer__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_necromancer__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_necromancer__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_necromancer__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_necromancer__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_necromancer__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_necromancer__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_gravebound__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_gravebound__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_gravebound__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_gravebound__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_gravebound__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_gravebound__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_gravebound__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_gravebound__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_venom_spitter__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_venom_spitter__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_venom_spitter__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_venom_spitter__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_venom_spitter__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_venom_spitter__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_venom_spitter__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_venom_spitter__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_bomber__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_bomber__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_bomber__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_bomber__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_bomber__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_bomber__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_bomber__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_bomber__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_wraith__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_wraith__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_wraith__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_wraith__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_wraith__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_wraith__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_wraith__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_wraith__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_brute__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_brute__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_brute__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_brute__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_brute__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_brute__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_brute__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_brute__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_shieldbearer__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_shieldbearer__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_shieldbearer__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_shieldbearer__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_shieldbearer__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_shieldbearer__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_shieldbearer__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_shieldbearer__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_assassin__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_assassin__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_assassin__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_assassin__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_assassin__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_assassin__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_assassin__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_assassin__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_boss_treant__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_boss_treant__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_boss_treant__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_boss_treant__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_boss_treant__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_boss_treant__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_boss_treant__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_boss_treant__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_boss_forgemaw__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_boss_forgemaw__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_boss_forgemaw__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_boss_forgemaw__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_boss_forgemaw__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_boss_forgemaw__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_boss_forgemaw__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_boss_forgemaw__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_boss_necrolord__paradox_zeno": [
+      "fragment_zeno"
+    ],
+    "enemy_boss_necrolord__paradox_theseus": [
+      "fragment_theseus"
+    ],
+    "enemy_boss_necrolord__paradox_schrodinger": [
+      "fragment_schrodinger"
+    ],
+    "enemy_boss_necrolord__paradox_observer": [
+      "fragment_observer"
+    ],
+    "enemy_boss_necrolord__paradox_grandfather": [
+      "fragment_grandfather"
+    ],
+    "enemy_boss_necrolord__paradox_sorites": [
+      "fragment_sorites"
+    ],
+    "enemy_boss_necrolord__paradox_red_queen": [
+      "fragment_red_queen"
+    ],
+    "enemy_boss_necrolord__paradox_survivor_bias": [
+      "fragment_survivor_bias"
+    ],
+    "enemy_boss_treant__paradox_grandfather__paradox_theseus": [
+      "fragment_grandfather",
+      "fragment_theseus"
+    ],
+    "enemy_boss_treant__paradox_grandfather__paradox_red_queen": [
+      "fragment_grandfather",
+      "fragment_red_queen"
+    ],
+    "enemy_boss_treant__paradox_red_queen__paradox_sorites": [
+      "fragment_red_queen",
+      "fragment_sorites"
+    ],
+    "enemy_boss_forgemaw__paradox_grandfather__paradox_theseus": [
+      "fragment_grandfather",
+      "fragment_theseus"
+    ],
+    "enemy_boss_forgemaw__paradox_grandfather__paradox_red_queen": [
+      "fragment_grandfather",
+      "fragment_red_queen"
+    ],
+    "enemy_boss_forgemaw__paradox_red_queen__paradox_sorites": [
+      "fragment_red_queen",
+      "fragment_sorites"
+    ],
+    "enemy_boss_necrolord__paradox_grandfather__paradox_theseus": [
+      "fragment_grandfather",
+      "fragment_theseus"
+    ],
+    "enemy_boss_necrolord__paradox_grandfather__paradox_red_queen": [
+      "fragment_grandfather",
+      "fragment_red_queen"
+    ],
+    "enemy_boss_necrolord__paradox_red_queen__paradox_sorites": [
+      "fragment_red_queen",
+      "fragment_sorites"
+    ]
+  }
+}

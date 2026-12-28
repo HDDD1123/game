@@ -5,7 +5,11 @@
     "fragment_zeno",
     "fragment_theseus",
     "fragment_schrodinger",
-    "fragment_observer"
+    "fragment_observer",
+    "fragment_grandfather",
+    "fragment_sorites",
+    "fragment_red_queen",
+    "fragment_survivor_bias"
   ],
   "tables": {
     "tbl_forest_normal": [

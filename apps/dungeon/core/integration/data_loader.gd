@@ -67,6 +67,10 @@ static func items() -> Dictionary:
 		out[str(entry.get("item_id", ""))] = entry
 	return out
 
+static func fragment_drops() -> Dictionary:
+	var raw := read_json("data/paradoxes/fragment_drops.json")
+	return raw.get("drops", {}) if raw.get("drops", {}) is Dictionary else {}
+
 static func recipes() -> Dictionary:
 	var out: Dictionary = {}
 	for entry in read_json(RECIPES).get("recipes", []):

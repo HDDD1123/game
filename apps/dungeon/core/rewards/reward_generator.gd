@@ -84,6 +84,22 @@ static func aggregate(rewards: Array, ratio: float) -> Dictionary:
 				out.accessories[target] = int(out.accessories.get(target, 0)) + amount
 	return out
 
+## DSH3（2026-12-28）：击败黑暗悖论体 → 对应碎片（静态表 data/paradoxes/fragment_drops.json）。
+## defeated_ids 来自 BattleResult.reward_facts.defeated_enemy_ids（可能是复合 unit_id，如 enemy_goblin__paradox_zeno）。
+static func fragments_for_defeated(defeated_ids: Array) -> Array:
+	var rewards: Array = []
+	var drops: Dictionary = Data.fragment_drops()
+	var seen := {}
+	for raw_id in defeated_ids:
+		var unit_id := str(raw_id)
+		if not drops.has(unit_id) or seen.has(unit_id):
+			continue
+		seen[unit_id] = true
+		for fragment_id in (drops[unit_id] as Array):
+			rewards.append({"reward_id": "rw_paradox_%s" % str(fragment_id), "kind": "fragment",
+				"target_id": str(fragment_id), "amount": 1, "source": "stage", "stage_id": unit_id})
+	return rewards
+
 static func _apply_ratio(amount: int, ratio: float) -> int:
 	if amount <= 0 or ratio <= 0.0:
 		return 0

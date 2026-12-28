@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "status": "test_values",
+  "module": "DSH3",
+  "content_version": "dsh3-1.0.0",
+  "note": "3 个机制不同的副本首领：古木（控制+召唤+条件再生）、熔炉暴君（形态转换+范围灼烧+护盾）、墓冠之主（召唤+吸血+亡者回馈）。阶段阈值在受伤后检查，每个阶段每场只进入一次。",
+  "enemies": [
+    {
+      "enemy_id": "enemy_boss_treant",
+      "name": "栎心·守林古木",
+      "rank": "boss",
+      "role": "boss_controller",
+      "role_label": "首领·根须与控制",
+      "description": "林间废墟的守门首领。第一阶段以范围横扫和盘根控制消耗队伍；70% 生命进入疯长，召唤两只古木幼体并获得攻击强化，只要幼体存活就会持续再生；35% 生命进入焚林之怒，习得更强的范围技能。",
+      "tags": ["boss", "plant", "forest", "controller", "summoner"],
+      "attack_type": "physical",
+      "stats": {"hp": 320, "attack": 12, "defense": 8, "magic_resist": 6, "speed": 3, "attack_range": 1, "attack_speed": 0.7},
+      "behavior": {"target_preference": "enemy_highest_attack", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_treant_thorn_sweep",
+          "name": "荆棘扫击",
+          "cooldown": 3,
+          "targeting": "all_enemies",
+          "effects": [
+            {"type": "damage", "target": "all_enemies", "damage_type": "physical", "scaling_stat": "attack", "ratio": 0.75, "flat": 0, "tags": ["aoe", "melee"]}
+          ],
+          "description": "对所有敌人造成 75% 攻击的物理范围伤害。"
+        },
+        {
+          "skill_id": "skill_treant_root_bind",
+          "name": "盘根禁锢",
+          "cooldown": 4,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "magic", "scaling_stat": "attack", "ratio": 0.5, "flat": 0, "tags": ["root"]},
+            {
+              "type": "apply_status",
+              "target": "primary",
+              "status": {
+                "effect_id": "status_treant_rooted",
+                "name": "根须缠绕",
+                "kind": "control",
+                "duration": 1,
+                "stacks": 1,
+                "max_stacks": 1,
+                "source": "enemy_boss_treant",
+                "modifiers": [],
+                "description": "被根须困住，跳过下一次行动，持续 1 回合。"
+              }
+            }
+          ],
+          "description": "对攻击最高的敌人造成 50% 攻击的魔法伤害，并使其跳过下一次行动。"
+        },
+        {
+          "skill_id": "skill_treant_thorn_storm",
+          "name": "万棘怒涛",
+          "cooldown": 2,
+          "targeting": "all_enemies",
+          "effects": [
+            {"type": "damage", "target": "all_enemies", "damage_type": "magic", "scaling_stat": "attack", "ratio": 0.95, "flat": 0, "tags": ["aoe"]}
+          ],
+          "description": "第三阶段习得：对所有敌人造成 95% 攻击的魔法范围伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": [
+        {
+          "phase_id": "phase_treant_roots",
+          "name": "盘根试探",
+          "enter_at_hp_ratio": 1.0,
+          "skill_ids": ["skill_treant_thorn_sweep", "skill_treant_root_bind"],
+          "enter_effects": [],
+          "rules": {},
+          "description": "使用荆棘扫击与盘根禁锢。"
+        },
+        {
+          "phase_id": "phase_treant_overgrowth",
+          "name": "疯长",
+          "enter_at_hp_ratio": 0.7,
+          "skill_ids": ["skill_treant_thorn_sweep", "skill_treant_root_bind"],
+          "enter_effects": [
+            {"type": "summon", "enemy_id": "enemy_treant_sapling", "count": 2, "max_active": 2, "max_total": 2, "group": "treant_overgrowth"},
+            {
+              "type": "apply_status",
+              "target": "self",
+              "status": {
+                "effect_id": "status_treant_awakened",
+                "name": "古木苏醒",
+                "kind": "buff",
+                "duration": 999,
+                "stacks": 1,
+                "max_stacks": 1,
+                "permanent": true,
+                "source": "enemy_boss_treant",
+                "modifiers": [
+                  {"modifier_id": "mod_treant_awakened_attack", "source": "boss_phase:phase_treant_overgrowth", "scope": "this_battle", "stat": "attack", "op": "mul", "value": 1.15, "description": "攻击提高 15%"}
+                ],
+                "description": "第二阶段攻击提高 15%，直到战斗结束。"
+              }
+            }
+          ],
+          "rules": {"regeneration": {"hp_ratio_per_turn": 0.04, "requires_ally_tag": "treant_sapling"}},
+          "description": "进入时召唤 2 个古木幼体（每场仅此一次）并使攻击提高 15%；每个自身回合开始时，若至少一个友方古木幼体存活，恢复 4% 最大生命。"
+        },
+        {
+          "phase_id": "phase_treant_wrath",
+          "name": "焚林之怒",
+          "enter_at_hp_ratio": 0.35,
+          "skill_ids": ["skill_treant_thorn_sweep", "skill_treant_root_bind", "skill_treant_thorn_storm"],
+          "enter_effects": [
+            {
+              "type": "apply_status",
+              "target": "self",
+              "status": {
+                "effect_id": "status_treant_wrath",
+                "name": "焚林之怒",
+                "kind": "buff",
+                "duration": 999,
+                "stacks": 1,
+                "max_stacks": 1,
+                "permanent": true,
+                "source": "enemy_boss_treant",
+                "modifiers": [
+                  {"modifier_id": "mod_treant_wrath_attack", "source": "boss_phase:phase_treant_wrath", "scope": "this_battle", "stat": "attack", "op": "mul", "value": 1.35, "description": "攻击提高 35%"}
+                ],
+                "description": "第三阶段攻击提高 35%，直到战斗结束。"
+              }
+            }
+          ],
+          "rules": {"regeneration": {"hp_ratio_per_turn": 0.04, "requires_ally_tag": "treant_sapling"}},
+          "description": "进入时攻击提高 35% 并习得万棘怒涛；幼体仍在场时保留再生。"
+        }
+      ]
+    },
+    {
+      "enemy_id": "enemy_boss_forgemaw",
+      "name": "铁颚·熔炉暴君",
+      "rank": "boss",
+      "role": "boss_bruiser",
+      "role_label": "首领·形态转换与范围灼烧",
+      "description": "荒废矿井的首领。炉壳完整时只会沉重劈砍；65% 生命炉心过载，牺牲部分防御换取攻击提升并开始喷涌熔岩与灼烧；30% 生命进入熔毁，获得护盾、再次强化攻击并开始处决残血目标。",
+      "tags": ["boss", "construct", "mine", "fire"],
+      "attack_type": "physical",
+      "stats": {"hp": 380, "attack": 15, "defense": 11, "magic_resist": 4, "speed": 3, "attack_range": 1, "attack_speed": 0.75},
+      "behavior": {"target_preference": "enemy_highest_attack", "preferred_range": 1},
+      "skills": [
+        {
+          "skill_id": "skill_forgemaw_cleave",
+          "name": "熔铁重劈",
+          "cooldown": 2,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.5, "flat": 0, "tags": ["melee"]}
+          ],
+          "description": "对攻击最高的敌人造成 150% 攻击的物理伤害。"
+        },
+        {
+          "skill_id": "skill_forgemaw_molten_eruption",
+          "name": "熔岩喷涌",
+          "cooldown": 3,
+          "targeting": "all_enemies",
+          "effects": [
+            {"type": "damage", "target": "all_enemies", "damage_type": "magic", "scaling_stat": "attack", "ratio": 0.65, "flat": 0, "tags": ["aoe", "fire"]},
+            {
+              "type": "apply_status",
+              "target": "all_enemies",
+              "status": {
+                "effect_id": "status_forgemaw_burn",
+                "name": "炉渣灼烧",
+                "kind": "dot",
+                "duration": 4,
+                "stacks": 1,
+                "max_stacks": 3,
+                "source": "enemy_boss_forgemaw",
+                "modifiers": [
+                  {"modifier_id": "mod_forgemaw_burn_tick", "source": "enemy:enemy_boss_forgemaw", "scope": "this_battle", "stat": "damage_over_time", "op": "add", "value": 3, "description": "每层灼烧每回合造成 3 点魔法伤害"}
+                ],
+                "tick_damage": {"flat": 3, "damage_type": "magic"},
+                "description": "每回合受到每层 3 点魔法伤害，持续 4 回合，最多叠加 3 层。"
+              }
+            }
+          ],
+          "description": "第二阶段习得：对全部敌人造成 65% 攻击的魔法范围伤害，并叠加 1 层炉渣灼烧。"
+        },
+        {
+          "skill_id": "skill_forgemaw_meltdown_execute",
+          "name": "熔毁碾压",
+          "cooldown": 2,
+          "targeting": "enemy_lowest_hp",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "physical", "scaling_stat": "attack", "ratio": 1.35, "flat": 0, "tags": ["melee", "execute"]}
+          ],
+          "description": "第三阶段习得：对当前生命最低的敌人造成 135% 攻击的物理伤害。"
+        }
+      ],
+      "passives": [],
+      "phases": [
+        {
+          "phase_id": "phase_forgemaw_armored",
+          "name": "炉壳装甲",
+          "enter_at_hp_ratio": 1.0,
+          "skill_ids": ["skill_forgemaw_cleave"],
+          "enter_effects": [],
+          "rules": {},
+          "description": "防御较高，只使用熔铁重劈。"
+        },
+        {
+          "phase_id": "phase_forgemaw_overheat",
+          "name": "炉心过载",
+          "enter_at_hp_ratio": 0.65,
+          "skill_ids": ["skill_forgemaw_molten_eruption", "skill_forgemaw_cleave"],
+          "enter_effects": [
+            {
+              "type": "apply_status",
+              "target": "self",
+              "status": {
+                "effect_id": "status_forgemaw_overheat",
+                "name": "炉心过载",
+                "kind": "buff",
+                "duration": 999,
+                "stacks": 1,
+                "max_stacks": 1,
+                "permanent": true,
+                "source": "enemy_boss_forgemaw",
+                "modifiers": [
+                  {"modifier_id": "mod_forgemaw_overheat_attack", "source": "boss_phase:phase_forgemaw_overheat", "scope": "this_battle", "stat": "attack", "op": "mul", "value": 1.3, "description": "攻击提高 30%"},
+                  {"modifier_id": "mod_forgemaw_overheat_defense", "source": "boss_phase:phase_forgemaw_overheat", "scope": "this_battle", "stat": "defense", "op": "mul", "value": 0.7, "description": "防御降低 30%"},
+                  {"modifier_id": "mod_forgemaw_overheat_magic_resist", "source": "boss_phase:phase_forgemaw_overheat", "scope": "this_battle", "stat": "magic_resist", "op": "mul", "value": 0.8, "description": "魔抗降低 20%"}
+                ],
+                "description": "炉心过载：攻击提高 30%，防御降低 30%，魔抗降低 20%，直到战斗结束。"
+              }
+            }
+          ],
+          "rules": {},
+          "description": "牺牲护甲换取攻击，开始使用熔岩喷涌叠加灼烧。"
+        },
+        {
+          "phase_id": "phase_forgemaw_meltdown",
+          "name": "熔毁",
+          "enter_at_hp_ratio": 0.3,
+          "skill_ids": ["skill_forgemaw_molten_eruption", "skill_forgemaw_meltdown_execute", "skill_forgemaw_cleave"],
+          "enter_effects": [
+            {
+              "type": "apply_status",
+              "target": "self",
+              "status": {
+                "effect_id": "status_forgemaw_meltdown",
+                "name": "炉心熔毁",
+                "kind": "buff",
+                "duration": 999,
+                "stacks": 1,
+                "max_stacks": 1,
+                "permanent": true,
+                "source": "enemy_boss_forgemaw",
+                "modifiers": [
+                  {"modifier_id": "mod_forgemaw_meltdown_attack", "source": "boss_phase:phase_forgemaw_meltdown", "scope": "this_battle", "stat": "attack", "op": "mul", "value": 1.35, "description": "攻击再提高 35%"}
+                ],
+                "description": "炉心熔毁：攻击再提高 35%，直到战斗结束。"
+              }
+            },
+            {"type": "shield", "target": "self", "scaling_stat": "max_hp", "ratio": 0.25, "flat": 0}
+          ],
+          "rules": {},
+          "description": "获得相当于最大生命 25% 的护盾并再次提高攻击，开始使用熔毁碾压。"
+        }
+      ]
+    },
+    {
+      "enemy_id": "enemy_boss_necrolord",
+      "name": "莫尔·墓冠之主",
+      "rank": "boss",
+      "role": "boss_summoner",
+      "role_label": "首领·召唤与吸取",
+      "description": "亡灵墓园的首领。周期性召唤骸骨仆从并吸取目标生命；60% 生命进入亡者回响，攻击提高，且每个骸骨仆从死亡时都会为主复活；30% 生命进入永夜仪典，再次强化攻击并开始范围诅咒与枯萎。",
+      "tags": ["boss", "undead", "graveyard", "summoner", "magic"],
+      "attack_type": "magic",
+      "stats": {"hp": 300, "attack": 14, "defense": 5, "magic_resist": 9, "speed": 4, "attack_range": 2, "attack_speed": 0.85},
+      "behavior": {"target_preference": "enemy_highest_attack", "preferred_range": 2},
+      "skills": [
+        {
+          "skill_id": "skill_necrolord_soul_drain",
+          "name": "汲魂",
+          "cooldown": 2,
+          "targeting": "enemy_highest_attack",
+          "effects": [
+            {"type": "damage", "target": "primary", "damage_type": "magic", "scaling_stat": "attack", "ratio": 0.9, "flat": 0, "lifesteal_ratio": 0.5, "tags": ["drain"]}
+          ],
+          "description": "对攻击最高的敌人造成 90% 攻击的魔法伤害，并恢复实际造成生命伤害的 50%。"
+        },
+        {
+          "skill_id": "skill_necrolord_call_skeletons",
+          "name": "骸骨号令",
+          "cooldown": 3,
+          "targeting": "self",
+          "effects": [
+            {"type": "summon", "enemy_id": "enemy_skeleton_familiar", "count": 1, "max_active": 3, "max_total": 4, "group": "necrolord_skeletons"}
+          ],
+          "description": "召唤 1 个骸骨仆从；活跃上限 3，整场累计上限 4。"
+        },
+        {
+          "skill_id": "skill_necrolord_grave_curse",
+          "name": "墓冠诅咒",
+          "cooldown": 3,
+          "targeting": "all_enemies",
+          "effects": [
+            {"type": "damage", "target": "all_enemies", "damage_type": "magic", "scaling_stat": "attack", "ratio": 0.55, "flat": 0, "tags": ["aoe", "curse"]},
+            {
+              "type": "apply_status",
+              "target": "all_enemies",
+              "status": {
+                "effect_id": "status_necrolord_wither",
+                "name": "枯萎",
+                "kind": "dot",
+                "duration": 4,
+                "stacks": 1,
+                "max_stacks": 3,
+                "source": "enemy_boss_necrolord",
+                "modifiers": [
+                  {"modifier_id": "mod_necrolord_wither_tick", "source": "enemy:enemy_boss_necrolord", "scope": "this_battle", "stat": "damage_over_time", "op": "add", "value": 4, "description": "每层枯萎每回合造成 4 点魔法伤害"}
+                ],
+                "tick_damage": {"flat": 4, "damage_type": "magic"},
+                "description": "每回合受到每层 4 点魔法伤害，持续 4 回合，最多叠加 3 层。"
+              }
+            }
+          ],
+          "description": "第三阶段习得：对全部敌人造成 55% 攻击的魔法伤害，并叠加 1 层枯萎，持续 4 回合。"
+        }
+      ],
+      "passives": [],
+      "phases": [
+        {
+          "phase_id": "phase_necrolord_summoning",
+          "name": "招魂",
+          "enter_at_hp_ratio": 1.0,
+          "skill_ids": ["skill_necrolord_call_skeletons", "skill_necrolord_soul_drain"],
+          "enter_effects": [],
+          "rules": {},
+          "description": "优先召唤骸骨仆从，冷却时使用汲魂。"
+        },
+        {
+          "phase_id": "phase_necrolord_echo",
+          "name": "亡者回响",
+          "enter_at_hp_ratio": 0.6,
+          "skill_ids": ["skill_necrolord_call_skeletons", "skill_necrolord_soul_drain"],
+          "enter_effects": [
+            {
+              "type": "apply_status",
+              "target": "self",
+              "status": {
+                "effect_id": "status_necrolord_covenant",
+                "name": "亡者回响",
+                "kind": "buff",
+                "duration": 999,
+                "stacks": 1,
+                "max_stacks": 1,
+                "permanent": true,
+                "source": "enemy_boss_necrolord",
+                "modifiers": [
+                  {"modifier_id": "mod_necrolord_covenant_attack", "source": "boss_phase:phase_necrolord_echo", "scope": "this_battle", "stat": "attack", "op": "mul", "value": 1.2, "description": "攻击提高 20%"}
+                ],
+                "description": "攻击提高 20%。每个骸骨仆从死亡时，为墓冠之主恢复其 6% 最大生命。"
+              }
+            }
+          ],
+          "rules": {"soul_harvest_ratio": 0.06, "soul_harvest_tag": "skeleton"},
+          "description": "攻击提高 20%；每个带 skeleton 标签的友方召唤物死亡时，为墓冠之主恢复 6% 最大生命。"
+        },
+        {
+          "phase_id": "phase_necrolord_nightfall",
+          "name": "永夜仪典",
+          "enter_at_hp_ratio": 0.3,
+          "skill_ids": ["skill_necrolord_grave_curse", "skill_necrolord_call_skeletons", "skill_necrolord_soul_drain"],
+          "enter_effects": [
+            {
+              "type": "apply_status",
+              "target": "self",
+              "status": {
+                "effect_id": "status_necrolord_nightfall",
+                "name": "永夜仪典",
+                "kind": "buff",
+                "duration": 999,
+                "stacks": 1,
+                "max_stacks": 1,
+                "permanent": true,
+                "source": "enemy_boss_necrolord",
+                "modifiers": [
+                  {"modifier_id": "mod_necrolord_nightfall_attack", "source": "boss_phase:phase_necrolord_nightfall", "scope": "this_battle", "stat": "attack", "op": "mul", "value": 1.3, "description": "攻击再提高 30%"}
+                ],
+                "description": "攻击再提高 30%，并开始使用墓冠诅咒。"
+              }
+            }
+          ],
+          "rules": {"soul_harvest_ratio": 0.06, "soul_harvest_tag": "skeleton"},
+          "description": "攻击再提高 30%，习得范围伤害与枯萎的墓冠诅咒；保留亡者回响的亡者回馈。"
+        }
+      ]
+    }
+  ]
+}
