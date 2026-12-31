@@ -1,0 +1,11 @@
+test_contracts         exit=0 checks=80 script_errors=0 summary=80 checks, 0 failures
+test_expedition        exit=0 checks=55 script_errors=0 summary=55 checks, 0 failures
+test_rewards           exit=0 checks=17 script_errors=0 summary=17 checks, 0 failures
+test_progression       exit=0 checks=36 script_errors=0 summary=36 checks, 0 failures
+test_save              exit=0 checks=34 script_errors=0 summary=34 checks, 0 failures
+test_ui_smoke          exit=0 checks=17 script_errors=0 summary=17 checks, 0 failures
+test_dsh3_flow         exit=0 checks=16 script_errors=0 summary=16 checks, 0 failures
+test_dsh4_catalog      exit=0 checks=179 script_errors=0 summary=179 checks, 0 failures
+test_dsh4_exploration  exit=0 checks=149 script_errors=0 summary=149 checks, 0 failures
+test_dsh4_threat       exit=0 checks=48 script_errors=0 summary=48 checks, 0 failures
+TOTAL checks=631

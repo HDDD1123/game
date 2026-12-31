@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "status": "phase1_test_values",
+  "module": "DSH4",
+  "dungeon_id": "dungeon_abandoned_mine",
+  "name": "荒废矿井",
+  "description": "炉火早已熄灭的旧矿井，矿道里只剩下熔炉造物与游荡的矿工亡魂。",
+  "mode": "dungeon",
+  "stage_count": 20,
+  "backgrounds": [
+    "bg_mine_shaft",
+    "bg_mine_tunnel",
+    "bg_mine_foundry",
+    "bg_mine_core"
+  ],
+  "stages": [
+    {
+      "stage_id": "stage_mine_01",
+      "name": "矿井竖梯",
+      "kind": "normal",
+      "depth": 1,
+      "background": "bg_mine_shaft",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_brute",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_ironback",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_02",
+      "name": "塌方矿道",
+      "kind": "normal",
+      "depth": 2,
+      "background": "bg_mine_shaft",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_bomber",
+          "count": 4
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_03",
+      "name": "铁背岩龟",
+      "kind": "elite",
+      "depth": 3,
+      "background": "bg_mine_shaft",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_cultist_healer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_04",
+      "name": "废弃泵房",
+      "kind": "event",
+      "depth": 4,
+      "background": "bg_mine_shaft",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_collapsed_tunnel"
+    },
+    {
+      "stage_id": "stage_mine_05",
+      "name": "第一层栈桥（哨站）",
+      "kind": "elite",
+      "depth": 5,
+      "background": "bg_mine_shaft",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_shieldbearer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_bomber",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_06",
+      "name": "熔渣巷",
+      "kind": "normal",
+      "depth": 6,
+      "background": "bg_mine_tunnel",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_bomber",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_07",
+      "name": "黑铁矿脉",
+      "kind": "normal",
+      "depth": 7,
+      "background": "bg_mine_tunnel",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_ironback",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_brute",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_08",
+      "name": "旧工具架",
+      "kind": "reward",
+      "depth": 8,
+      "background": "bg_mine_tunnel",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "stage_reward": {
+        "kind": "resource",
+        "target_id": "ore",
+        "amount": 4
+      }
+    },
+    {
+      "stage_id": "stage_mine_09",
+      "name": "铁甲守卫",
+      "kind": "elite",
+      "depth": 9,
+      "background": "bg_mine_tunnel",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_ironback",
+          "count": 2,
+          "elite": true,
+          "paradox_ids": [
+            "paradox_theseus"
+          ]
+        },
+        {
+          "enemy_id": "enemy_bomber",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_10",
+      "name": "熔炉前厅（哨站）",
+      "kind": "elite",
+      "depth": 10,
+      "background": "bg_mine_tunnel",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_shieldbearer",
+          "count": 1,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_ironback",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_11",
+      "name": "回风坑道",
+      "kind": "normal",
+      "depth": 11,
+      "background": "bg_mine_foundry",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_ironback",
+          "count": 4
+        },
+        {
+          "enemy_id": "enemy_brute",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_12",
+      "name": "矿车残骸",
+      "kind": "normal",
+      "depth": 12,
+      "background": "bg_mine_foundry",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_bomber",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_13",
+      "name": "停工日志",
+      "kind": "event",
+      "depth": 13,
+      "background": "bg_mine_foundry",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_trapped_miners"
+    },
+    {
+      "stage_id": "stage_mine_14",
+      "name": "熔火淬炼",
+      "kind": "upgrade",
+      "depth": 14,
+      "background": "bg_mine_foundry",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "upgrade_pool": [
+        "rogue_burning_shot",
+        "rogue_blast_on_kill",
+        "rogue_thorns",
+        "rogue_attack_speed"
+      ]
+    },
+    {
+      "stage_id": "stage_mine_15",
+      "name": "深井吊桥（哨站）",
+      "kind": "elite",
+      "depth": 15,
+      "background": "bg_mine_foundry",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_shieldbearer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_brute",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_16",
+      "name": "地火裂隙",
+      "kind": "normal",
+      "depth": 16,
+      "background": "bg_mine_core",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_bomber",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_17",
+      "name": "掌灯矿工",
+      "kind": "event",
+      "depth": 17,
+      "background": "bg_mine_core",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_lost_blueprint"
+    },
+    {
+      "stage_id": "stage_mine_18",
+      "name": "备用补给箱",
+      "kind": "reward",
+      "depth": 18,
+      "background": "bg_mine_core",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "stage_reward": {
+        "kind": "resource",
+        "target_id": "food",
+        "amount": 8
+      }
+    },
+    {
+      "stage_id": "stage_mine_19",
+      "name": "熔炉禁卫",
+      "kind": "elite",
+      "depth": 19,
+      "background": "bg_mine_core",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_ironback",
+          "count": 2,
+          "elite": true,
+          "paradox_ids": [
+            "paradox_observer"
+          ]
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_brute",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_mine_20",
+      "name": "铁颚·熔炉暴君",
+      "kind": "boss",
+      "depth": 20,
+      "background": "bg_mine_core",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 2
+      },
+      "fragment_chance": {
+        "manual": 0.45,
+        "auto": 0.12
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_boss_forgemaw",
+          "count": 1
+        },
+        {
+          "enemy_id": "enemy_shieldbearer",
+          "count": 2,
+          "elite": false
+        }
+      ],
+      "reward_table": "tbl_forest_boss",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 8
+        }
+      ]
+    }
+  ],
+  "infinite": {
+    "enabled": true,
+    "stage_id_prefix": "stage_mine_inf_",
+    "cycle_length": 20,
+    "checkpoints_enabled": false,
+    "enemy_scaling_source": "core/enemies/enemy_catalog.gd to_battle_unit(depth=stage_number)",
+    "note": "无限模式：每 20 层循环阶段模板（精英/首领照常出现），敌人成长委托 DSH3 的 depth 缩放；不触发通关，只能主动结束。"
+  },
+  "note": "Phase 1 由 DSH4 生成，数值为可配置测试值；reward_table 暂复用 DSH6 现有三张资源表（tbl_forest_*），DSH6 补专用表后替换。"
+}

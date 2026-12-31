@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "phase1_test_values",
+  "module": "DSH4",
+  "note": "临时强化（本次远征有效；远征结束清除）。Phase 1 自带：肉鸽强化联合模块由全员后续共建。",
+  "upgrades": [
+    {
+      "modifier_id": "rogue_extra_arrow",
+      "name": "额外箭矢",
+      "description": "本次远征：弓箭手每轮多射一支箭。",
+      "stat": "arrow_count",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_pierce",
+      "name": "箭矢穿透",
+      "description": "本次远征：箭矢可穿透一名额外目标。",
+      "stat": "pierce",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_arrow_rain",
+      "name": "箭雨强化",
+      "description": "本次远征：箭雨技能伤害提高。",
+      "stat": "arrow_rain_damage",
+      "op": "mul",
+      "value": 1.25,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_lifesteal",
+      "name": "生命偷取",
+      "description": "本次远征：造成伤害时回复少量生命。",
+      "stat": "lifesteal",
+      "op": "add",
+      "value": 0.08,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_burning_shot",
+      "name": "攻击附燃",
+      "description": "本次远征：攻击附带持续燃烧。",
+      "stat": "burn_damage",
+      "op": "add",
+      "value": 3,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_blast_on_kill",
+      "name": "击杀爆炸",
+      "description": "本次远征：击杀敌人时引发小范围爆炸。",
+      "stat": "on_kill_blast",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_thorns",
+      "name": "盾兵反伤",
+      "description": "本次远征：盾兵受到近战攻击时反伤。",
+      "stat": "thorns",
+      "op": "add",
+      "value": 0.15,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_attack_speed",
+      "name": "攻击加速",
+      "description": "本次远征：攻击速度提高。",
+      "stat": "attack_speed",
+      "op": "mul",
+      "value": 1.15,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_death_summon",
+      "name": "阵亡召唤",
+      "description": "本次远征：单位阵亡时召唤一名仆从。",
+      "stat": "death_summon",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_heal_boost",
+      "name": "治疗强化",
+      "description": "本次远征：治疗效果提高。",
+      "stat": "heal_power",
+      "op": "mul",
+      "value": 1.25,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_shield_echo",
+      "name": "护盾回响",
+      "description": "本次远征：护盾破碎时对周围敌人造成伤害。",
+      "stat": "shield_echo",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_curse_cleanse",
+      "name": "净化祝福",
+      "description": "本次远征：周期清除自身负面状态。",
+      "stat": "periodic_cleanse",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    },
+    {
+      "modifier_id": "rogue_supply_route",
+      "name": "补给路线",
+      "description": "本次远征：奇遇补给效果提高。",
+      "stat": "supply_bonus",
+      "op": "add",
+      "value": 1,
+      "scope": "this_expedition",
+      "source": "event"
+    }
+  ]
+}

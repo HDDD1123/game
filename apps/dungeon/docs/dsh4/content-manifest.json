@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "module": "DSH4",
+  "title": "地下城、副本与探索流程 Phase 1",
+  "base_branch": "dsh/dungeon-integration",
+  "base_snapshot_commit": "2a3812a68cee02407276bb5aa0842f4709257e17",
+  "working_branch_intent": "dsh/dsh4-dungeon",
+  "note": "本机无 git，未创建提交；用逐文件 SHA-256 核对内容。",
+  "generated_at_utc": "2026-12-29T11:14:59Z",
+  "file_count": 36,
+  "files": [
+    {
+      "path": "apps/dungeon/core/dungeon/README.md",
+      "bytes": 4298,
+      "sha256": "784208e188076681389ab4b5c07d4221dfc351d717f573e1cde4fd5faddbabc8"
+    },
+    {
+      "path": "apps/dungeon/core/dungeon/dungeon_catalog.gd",
+      "bytes": 14158,
+      "sha256": "5b7e808d346c71a0934863d566e0dc56d7b757003afe896c80a497d0fe3a90dc"
+    },
+    {
+      "path": "apps/dungeon/core/dungeon/dungeon_catalog.gd.uid",
+      "bytes": 20,
+      "sha256": "62656d6794e6566e2ce20b22847bc1b8db06902b081a223015861285f78743b3"
+    },
+    {
+      "path": "apps/dungeon/core/dungeon/exploration_service.gd",
+      "bytes": 45559,
+      "sha256": "3ad6c752f8686034ab1939f01b652772bd2846ace9db1f0a233bef063611f650"
+    },
+    {
+      "path": "apps/dungeon/core/dungeon/exploration_service.gd.uid",
+      "bytes": 20,
+      "sha256": "2ebb382210c798512a70f4d04399add3932eb7dbedf1b6eaca4832c801d7190f"
+    },
+    {
+      "path": "apps/dungeon/data/dungeons/README.md",
+      "bytes": 2685,
+      "sha256": "dd6b23777ee9896f6706f971f4e0ff7c362ff28fb0060cdb5b088e1f04efef83"
+    },
+    {
+      "path": "apps/dungeon/data/dungeons/dungeon_abandoned_mine.json",
+      "bytes": 13548,
+      "sha256": "c9383966f3830e50563d003059d51fa2e308eec2aaf90663fef70a419142b5c4"
+    },
+    {
+      "path": "apps/dungeon/data/dungeons/dungeon_forest_ruins.json",
+      "bytes": 13655,
+      "sha256": "f3d17a820de8365ee2b2568f87fb9f12334bf1cb8e351d31e54a967e79287de2"
+    },
+    {
+      "path": "apps/dungeon/data/dungeons/dungeon_necropolis.json",
+      "bytes": 13837,
+      "sha256": "41e996a8da78fc7ccb7b2ec39d6cfd8f7e6bf8a51268b76dd0fd08e58919481e"
+    },
+    {
+      "path": "apps/dungeon/data/dungeons/index.json",
+      "bytes": 1160,
+      "sha256": "2bf6ccb29c3e2c3538ce7d4072e0ff8a4a8aadb5d9996e19ffc0206be0bf8d79"
+    },
+    {
+      "path": "apps/dungeon/data/dungeons/upgrades.json",
+      "bytes": 3905,
+      "sha256": "760526b981ed59d9aeab87e88b2efa74b27cf74095882d4af500245e9993073e"
+    },
+    {
+      "path": "apps/dungeon/data/encounters/README.md",
+      "bytes": 1886,
+      "sha256": "d9b10bb85eb2707388bbfc6c7698f6687da2eb73acd9d0c864f752db74c573a6"
+    },
+    {
+      "path": "apps/dungeon/data/encounters/encounters.json",
+      "bytes": 7762,
+      "sha256": "4e1ada66eee9e8a6cd9aa62acfa1800b204899db01a15409515fcad0ba24eb35"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/import.log",
+      "bytes": 4636,
+      "sha256": "bd9b216ea41429c5d91bb46e897e58bcddb55e88e0b6b45d2e3ad2b1c71b25bd"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/summary.log",
+      "bytes": 892,
+      "sha256": "6bf54ed242cb716aa427aba2445199066f32eec15bca24ec0574bc6239fa54ff"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_contracts.log",
+      "bytes": 247,
+      "sha256": "92561830c21faf4fd4e67a8b1178cea6c27aead7f561d6b9e0a59b130a02a0ef"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_dsh3_flow.log",
+      "bytes": 247,
+      "sha256": "a600a75af5d0cb80813b2f0e09569c0bf0853a4925bed17d423d6271487b0e06"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_dsh4_catalog.log",
+      "bytes": 251,
+      "sha256": "eafda038f2c825f7b98b6c0e1ee7d6059cbbf7d5d363a36184f4537518f2f684"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_dsh4_exploration.log",
+      "bytes": 247,
+      "sha256": "10f260ede7ba746fbc42f10eefe7401fb59aaf2b5889574ac82bc8ff07f3faf0"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_dsh4_threat.log",
+      "bytes": 247,
+      "sha256": "6fd43859f06569460675ad9907d883a626dc65343bd41803ec8de106810388c8"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_expedition.log",
+      "bytes": 248,
+      "sha256": "bbe72925aff227ea44b9e012320c8f458847af8c366a7b6ccf3318069706e47b"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_progression.log",
+      "bytes": 249,
+      "sha256": "55179c6e762403f94c87253ee92dbccbef9988c6b13b6afdc44d94ed1874e462"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_rewards.log",
+      "bytes": 245,
+      "sha256": "56bfbeca4d4866d1df8d8cdac304b382a6fcf72fd35ecd49dbded523c396583b"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_save.log",
+      "bytes": 242,
+      "sha256": "c34dbcb323d1f590b227b6162f3d8909266aba57bdde1c1ad7b9b21a53817b45"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/test_ui_smoke.log",
+      "bytes": 246,
+      "sha256": "2b6a77c767971dabe7aa34bf5951cc9f99355d8115c47fde62cb7d2419a05590"
+    },
+    {
+      "path": "apps/dungeon/docs/dsh4/交付说明.md",
+      "bytes": 9750,
+      "sha256": "df980d7b2e558450806a2ca20ccf5bd0e3d469dee16fcb36323b23ba74880857"
+    },
+    {
+      "path": "apps/dungeon/tests/dsh4_mock_battle.gd",
+      "bytes": 4191,
+      "sha256": "d6299be30118982d9406caba917d38271c82e257639ee6a36caa1fd66348d94c"
+    },
+    {
+      "path": "apps/dungeon/tests/dsh4_mock_battle.gd.uid",
+      "bytes": 20,
+      "sha256": "22a02e7c67dd324bcd71231064bd32011691968de54eac2777eac9bcd211dedf"
+    },
+    {
+      "path": "apps/dungeon/tests/dsh4_scripted_resolver.gd",
+      "bytes": 898,
+      "sha256": "fc99fb2ad0500d048bd7e3f35c286d44e4d1143eef4f52b0105b6f63937c537a"
+    },
+    {
+      "path": "apps/dungeon/tests/dsh4_scripted_resolver.gd.uid",
+      "bytes": 19,
+      "sha256": "e5c2aef9ed8f0d8e9fd27b8cb00ea1a8a48350d135c55ae9e693d0c00efdba48"
+    },
+    {
+      "path": "apps/dungeon/tests/test_dsh4_catalog.gd",
+      "bytes": 7096,
+      "sha256": "21f91036f3aab2ce9f6053875b2c65d9510391474d16d01487e5174eea60b8f2"
+    },
+    {
+      "path": "apps/dungeon/tests/test_dsh4_catalog.gd.uid",
+      "bytes": 19,
+      "sha256": "be2b7826cddb76cf95a5b3015fa2be73d4a3c2fcd3c36289cc4208eb5ba01e9e"
+    },
+    {
+      "path": "apps/dungeon/tests/test_dsh4_exploration.gd",
+      "bytes": 24386,
+      "sha256": "2ec8b2b7f6b37c780f6f4f4c34d2932c0394725e0fb88974a65c1307abd3fc36"
+    },
+    {
+      "path": "apps/dungeon/tests/test_dsh4_exploration.gd.uid",
+      "bytes": 20,
+      "sha256": "5916e78fb54ad52628156ed54184853d4c9ffe6d85fd84b51a16d9f7e8d83f61"
+    },
+    {
+      "path": "apps/dungeon/tests/test_dsh4_threat.gd",
+      "bytes": 4371,
+      "sha256": "84602e7f9ded0f1503cafc5855b0ce199139888cb77a479b9ad621354c5aa697"
+    },
+    {
+      "path": "apps/dungeon/tests/test_dsh4_threat.gd.uid",
+      "bytes": 20,
+      "sha256": "d7146f3d181f2d3b705fea3e745534c57a38348f29a935f30de507f29da29e8a"
+    }
+  ]
+}

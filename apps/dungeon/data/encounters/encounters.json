@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "status": "phase1_test_values",
+  "module": "DSH4",
+  "encounters": [
+    {
+      "encounter_id": "enc_old_granary",
+      "name": "旧粮窖",
+      "tone": "reward",
+      "text": "墙角有一口被灰盖住的旧粮窖，封泥还完整。里面的粮食也许还能吃。",
+      "choices": [
+        {
+          "choice_id": "take_food",
+          "label": "搬空粮窖",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "food",
+              "amount": 8
+            }
+          ],
+          "result_text": "搬出几袋还能吃的旧粮，粮 +8。"
+        },
+        {
+          "choice_id": "mark_route",
+          "label": "只做标记",
+          "effects": [
+            {
+              "kind": "temporary_modifier",
+              "target_id": "rogue_supply_route",
+              "amount": 1
+            },
+            {
+              "kind": "resource",
+              "target_id": "ore",
+              "amount": 3
+            }
+          ],
+          "result_text": "记下位置并加固封泥，留下补给线标记，矿 +3。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_wandering_merchant",
+      "name": "行脚商人",
+      "tone": "trade",
+      "text": "一个背着大包的行脚商人在路口歇脚，他说可以用木材换一点应急的粮食。",
+      "choices": [
+        {
+          "choice_id": "barter",
+          "label": "木换粮",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "food",
+              "amount": 5
+            }
+          ],
+          "result_text": "商人收下木料，留下粮食，粮 +5。"
+        },
+        {
+          "choice_id": "decline",
+          "label": "摇头离开",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "wood",
+              "amount": 4
+            }
+          ],
+          "result_text": "没做交易，顺手捡了些散落的木料，木 +4。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_ancient_altar",
+      "name": "古祭坛",
+      "tone": "boon",
+      "text": "藤蔓缠着一座小祭坛，石槽里似乎还能感应到某种微弱的力量。",
+      "choices": [
+        {
+          "choice_id": "pray",
+          "label": "献上祭品",
+          "effects": [
+            {
+              "kind": "temporary_modifier",
+              "target_id": "rogue_heal_boost",
+              "amount": 1
+            }
+          ],
+          "result_text": "香火亮起，获得本次远征的临时祝福。"
+        },
+        {
+          "choice_id": "loot",
+          "label": "拆下石饰",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "ore",
+              "amount": 5
+            }
+          ],
+          "result_text": "把能搬的金属饰件拆下，矿 +5。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_collapsed_tunnel",
+      "name": "塌方矿道",
+      "tone": "choice",
+      "text": "前方矿道塌了一半，勉强能钻过去；墙壁深处传来滴答的水声。",
+      "choices": [
+        {
+          "choice_id": "squeeze",
+          "label": "钻过去",
+          "effects": [
+            {
+              "kind": "temporary_modifier",
+              "target_id": "rogue_attack_speed",
+              "amount": 1
+            }
+          ],
+          "result_text": "冒险穿过塌方，获得临时强化。"
+        },
+        {
+          "choice_id": "dig",
+          "label": "清理矿道",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "ore",
+              "amount": 6
+            }
+          ],
+          "result_text": "清理碎石时挖出几块矿石，矿 +6。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_trapped_miners",
+      "name": "被困矿工",
+      "tone": "rescue",
+      "text": "两名瘦弱的矿工被困在木梁下面，他们把最后一块干粮捏在手里。",
+      "choices": [
+        {
+          "choice_id": "rescue",
+          "label": "帮忙脱困",
+          "effects": [
+            {
+              "kind": "temporary_modifier",
+              "target_id": "rogue_shield_echo",
+              "amount": 1
+            },
+            {
+              "kind": "cost",
+              "target_id": "food",
+              "amount": 3
+            }
+          ],
+          "result_text": "分出三份口粮帮他们脱困，获得临时护盾祝福。"
+        },
+        {
+          "choice_id": "take_gear",
+          "label": "只拿走工具",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "ore",
+              "amount": 5
+            }
+          ],
+          "result_text": "没时间多管，只带走几件结实的矿具，矿 +5。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_lost_blueprint",
+      "name": "遗失的图纸",
+      "tone": "clue",
+      "text": "墙角压着一张发黄的图纸，画的像是这座矿井原本的通风结构。",
+      "choices": [
+        {
+          "choice_id": "study",
+          "label": "研究图纸",
+          "effects": [
+            {
+              "kind": "temporary_modifier",
+              "target_id": "rogue_burning_shot",
+              "amount": 1
+            }
+          ],
+          "result_text": "看懂通风结构，获得临时火系强化。"
+        },
+        {
+          "choice_id": "sell_scrap",
+          "label": "当废纸卖掉",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "wood",
+              "amount": 4
+            }
+          ],
+          "result_text": "把附带木框拆下，木 +4。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_ghost_scribe",
+      "name": "亡灵史官",
+      "tone": "lore",
+      "text": "一个半透明的史官伏在石案前，仍在批注旧王朝的名册；它没有抬头。",
+      "choices": [
+        {
+          "choice_id": "listen",
+          "label": "听他讲完",
+          "effects": [
+            {
+              "kind": "fragment",
+              "target_id": "fragment_survivor_bias",
+              "amount": 1
+            }
+          ],
+          "result_text": "史官讲完一段往事，留下碎片。"
+        },
+        {
+          "choice_id": "take_scroll",
+          "label": "取走卷轴",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "ore",
+              "amount": 4
+            }
+          ],
+          "result_text": "卷轴里的金属轴被拆下，矿 +4。"
+        }
+      ]
+    },
+    {
+      "encounter_id": "enc_inheritance_letter",
+      "name": "王陵遗书",
+      "tone": "lore",
+      "text": "石棺缝里夹着一封没寄出的信，落款是某位旧君主。",
+      "choices": [
+        {
+          "choice_id": "read",
+          "label": "读信",
+          "effects": [
+            {
+              "kind": "temporary_modifier",
+              "target_id": "rogue_lifesteal",
+              "amount": 1
+            }
+          ],
+          "result_text": "信中写着旧日誓言，获得临时吸血祝福。"
+        },
+        {
+          "choice_id": "kneel",
+          "label": "行礼离开",
+          "effects": [
+            {
+              "kind": "resource",
+              "target_id": "food",
+              "amount": 4
+            }
+          ],
+          "result_text": "守墓的供品还新鲜，粮 +4。"
+        }
+      ]
+    }
+  ],
+  "note": "8 个奇遇节点（林间废墟 3 / 荒废矿井 3 / 亡灵墓园 3 复用 1 个）；效果为资源、碎片或本次远征临时强化。"
+}

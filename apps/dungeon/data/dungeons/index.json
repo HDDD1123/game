@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "phase1_test_values",
+  "module": "DSH4",
+  "dungeons": [
+    {
+      "dungeon_id": "dungeon_forest_ruins",
+      "name": "林间废墟",
+      "description": "古木与藤蔓覆盖的旧王国遗迹，残存的守林造物仍在游荡。",
+      "stage_count": 20,
+      "backgrounds": [
+        "bg_forest_gate",
+        "bg_forest_hall",
+        "bg_forest_grove",
+        "bg_forest_heart"
+      ]
+    },
+    {
+      "dungeon_id": "dungeon_abandoned_mine",
+      "name": "荒废矿井",
+      "description": "炉火早已熄灭的旧矿井，矿道里只剩下熔炉造物与游荡的矿工亡魂。",
+      "stage_count": 20,
+      "backgrounds": [
+        "bg_mine_shaft",
+        "bg_mine_tunnel",
+        "bg_mine_foundry",
+        "bg_mine_core"
+      ]
+    },
+    {
+      "dungeon_id": "dungeon_necropolis",
+      "name": "亡灵墓园",
+      "description": "埋葬旧王朝诸位君主的墓园，石棺下的低语从未停息。",
+      "stage_count": 20,
+      "backgrounds": [
+        "bg_necro_entrance",
+        "bg_necro_crypt",
+        "bg_necro_bonehall",
+        "bg_necro_throne"
+      ]
+    }
+  ]
+}

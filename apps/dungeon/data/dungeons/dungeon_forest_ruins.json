@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "status": "phase1_test_values",
+  "module": "DSH4",
+  "dungeon_id": "dungeon_forest_ruins",
+  "name": "林间废墟",
+  "description": "古木与藤蔓覆盖的旧王国遗迹，残存的守林造物仍在游荡。",
+  "mode": "dungeon",
+  "stage_count": 20,
+  "backgrounds": [
+    "bg_forest_gate",
+    "bg_forest_hall",
+    "bg_forest_grove",
+    "bg_forest_heart"
+  ],
+  "stages": [
+    {
+      "stage_id": "stage_forest_01",
+      "name": "藤蔓入口",
+      "kind": "normal",
+      "depth": 1,
+      "background": "bg_forest_gate",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_treant_sapling",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_02",
+      "name": "苔石小径",
+      "kind": "normal",
+      "depth": 2,
+      "background": "bg_forest_gate",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_archer",
+          "count": 4
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_03",
+      "name": "守林哨卫",
+      "kind": "elite",
+      "depth": 3,
+      "background": "bg_forest_gate",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_treant_sapling",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_04",
+      "name": "倒塌碑亭",
+      "kind": "event",
+      "depth": 4,
+      "background": "bg_forest_gate",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_old_granary"
+    },
+    {
+      "stage_id": "stage_forest_05",
+      "name": "藤桥（哨站）",
+      "kind": "elite",
+      "depth": 5,
+      "background": "bg_forest_gate",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_cultist_healer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_06",
+      "name": "盘根大厅",
+      "kind": "normal",
+      "depth": 6,
+      "background": "bg_forest_hall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_archer",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_07",
+      "name": "枯湖浅滩",
+      "kind": "normal",
+      "depth": 7,
+      "background": "bg_forest_hall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_treant_sapling",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_08",
+      "name": "遗落的供桌",
+      "kind": "reward",
+      "depth": 8,
+      "background": "bg_forest_hall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "stage_reward": {
+        "kind": "resource",
+        "target_id": "ore",
+        "amount": 4
+      }
+    },
+    {
+      "stage_id": "stage_forest_09",
+      "name": "古木祭司",
+      "kind": "elite",
+      "depth": 9,
+      "background": "bg_forest_hall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_archer",
+          "count": 2,
+          "elite": true,
+          "paradox_ids": [
+            "paradox_zeno"
+          ]
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_10",
+      "name": "林中石阵（哨站）",
+      "kind": "elite",
+      "depth": 10,
+      "background": "bg_forest_hall",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_cultist_healer",
+          "count": 1,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_11",
+      "name": "迷雾深径",
+      "kind": "normal",
+      "depth": 11,
+      "background": "bg_forest_grove",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 4
+        },
+        {
+          "enemy_id": "enemy_treant_sapling",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_12",
+      "name": "树心回廊",
+      "kind": "normal",
+      "depth": 12,
+      "background": "bg_forest_grove",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_13",
+      "name": "学者遗稿",
+      "kind": "event",
+      "depth": 13,
+      "background": "bg_forest_grove",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_wandering_merchant"
+    },
+    {
+      "stage_id": "stage_forest_14",
+      "name": "古树馈赠",
+      "kind": "upgrade",
+      "depth": 14,
+      "background": "bg_forest_grove",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "upgrade_pool": [
+        "rogue_extra_arrow",
+        "rogue_pierce",
+        "rogue_arrow_rain",
+        "rogue_lifesteal"
+      ]
+    },
+    {
+      "stage_id": "stage_forest_15",
+      "name": "守林者之庭（哨站）",
+      "kind": "elite",
+      "depth": 15,
+      "background": "bg_forest_grove",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_cultist_healer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_treant_sapling",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_16",
+      "name": "断塔底层",
+      "kind": "normal",
+      "depth": 16,
+      "background": "bg_forest_heart",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_17",
+      "name": "林间火光",
+      "kind": "event",
+      "depth": 17,
+      "background": "bg_forest_heart",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_ancient_altar"
+    },
+    {
+      "stage_id": "stage_forest_18",
+      "name": "旧王行囊",
+      "kind": "reward",
+      "depth": 18,
+      "background": "bg_forest_heart",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "stage_reward": {
+        "kind": "resource",
+        "target_id": "food",
+        "amount": 8
+      }
+    },
+    {
+      "stage_id": "stage_forest_19",
+      "name": "影木幻形",
+      "kind": "elite",
+      "depth": 19,
+      "background": "bg_forest_heart",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_archer",
+          "count": 2,
+          "elite": true,
+          "paradox_ids": [
+            "paradox_schrodinger"
+          ]
+        },
+        {
+          "enemy_id": "enemy_goblin",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_treant_sapling",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_forest_20",
+      "name": "栎心·守林古木",
+      "kind": "boss",
+      "depth": 20,
+      "background": "bg_forest_heart",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 2
+      },
+      "fragment_chance": {
+        "manual": 0.45,
+        "auto": 0.12
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_boss_treant",
+          "count": 1
+        },
+        {
+          "enemy_id": "enemy_cultist_healer",
+          "count": 2,
+          "elite": false
+        }
+      ],
+      "reward_table": "tbl_forest_boss",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 8
+        }
+      ]
+    }
+  ],
+  "infinite": {
+    "enabled": true,
+    "stage_id_prefix": "stage_forest_inf_",
+    "cycle_length": 20,
+    "checkpoints_enabled": false,
+    "enemy_scaling_source": "core/enemies/enemy_catalog.gd to_battle_unit(depth=stage_number)",
+    "note": "无限模式：每 20 层循环阶段模板（精英/首领照常出现），敌人成长委托 DSH3 的 depth 缩放；不触发通关，只能主动结束。"
+  },
+  "note": "Phase 1 由 DSH4 生成，数值为可配置测试值；reward_table 暂复用 DSH6 现有三张资源表（tbl_forest_*），DSH6 补专用表后替换。"
+}

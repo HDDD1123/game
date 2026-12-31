@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "status": "phase1_test_values",
+  "module": "DSH4",
+  "dungeon_id": "dungeon_necropolis",
+  "name": "亡灵墓园",
+  "description": "埋葬旧王朝诸位君主的墓园，石棺下的低语从未停息。",
+  "mode": "dungeon",
+  "stage_count": 20,
+  "backgrounds": [
+    "bg_necro_entrance",
+    "bg_necro_crypt",
+    "bg_necro_bonehall",
+    "bg_necro_throne"
+  ],
+  "stages": [
+    {
+      "stage_id": "stage_necropolis_01",
+      "name": "墓园门廊",
+      "kind": "normal",
+      "depth": 1,
+      "background": "bg_necro_entrance",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_gravebound",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_02",
+      "name": "无名碑林",
+      "kind": "normal",
+      "depth": 2,
+      "background": "bg_necro_entrance",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_archer",
+          "count": 4
+        },
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_03",
+      "name": "骸骨卫兵",
+      "kind": "elite",
+      "depth": 3,
+      "background": "bg_necro_entrance",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_gravebound",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_04",
+      "name": "守墓人小屋",
+      "kind": "event",
+      "depth": 4,
+      "background": "bg_necro_entrance",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_ghost_scribe"
+    },
+    {
+      "stage_id": "stage_necropolis_05",
+      "name": "地底祭坛（哨站）",
+      "kind": "elite",
+      "depth": 5,
+      "background": "bg_necro_entrance",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_necromancer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_06",
+      "name": "石棺长廊",
+      "kind": "normal",
+      "depth": 6,
+      "background": "bg_necro_crypt",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_archer",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_07",
+      "name": "低语墓室",
+      "kind": "normal",
+      "depth": 7,
+      "background": "bg_necro_crypt",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_gravebound",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_08",
+      "name": "供品石台",
+      "kind": "reward",
+      "depth": 8,
+      "background": "bg_necro_crypt",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "stage_reward": {
+        "kind": "resource",
+        "target_id": "ore",
+        "amount": 4
+      }
+    },
+    {
+      "stage_id": "stage_necropolis_09",
+      "name": "唤骨术士",
+      "kind": "elite",
+      "depth": 9,
+      "background": "bg_necro_crypt",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_shieldbearer",
+          "count": 2,
+          "elite": true,
+          "paradox_ids": [
+            "paradox_grandfather"
+          ]
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_10",
+      "name": "骨厅中庭（哨站）",
+      "kind": "elite",
+      "depth": 10,
+      "background": "bg_necro_crypt",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_necromancer",
+          "count": 1,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_11",
+      "name": "沉眠偏殿",
+      "kind": "normal",
+      "depth": 11,
+      "background": "bg_necro_bonehall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_venom_spitter",
+          "count": 4
+        },
+        {
+          "enemy_id": "enemy_gravebound",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_12",
+      "name": "寒焰烛台",
+      "kind": "normal",
+      "depth": 12,
+      "background": "bg_necro_bonehall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 2
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_13",
+      "name": "陪葬名册",
+      "kind": "event",
+      "depth": 13,
+      "background": "bg_necro_bonehall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_inheritance_letter"
+    },
+    {
+      "stage_id": "stage_necropolis_14",
+      "name": "冥火试炼",
+      "kind": "upgrade",
+      "depth": 14,
+      "background": "bg_necro_bonehall",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "upgrade_pool": [
+        "rogue_death_summon",
+        "rogue_heal_boost",
+        "rogue_shield_echo",
+        "rogue_curse_cleanse"
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_15",
+      "name": "王陵前阶（哨站）",
+      "kind": "elite",
+      "depth": 15,
+      "background": "bg_necro_bonehall",
+      "checkpoint": true,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_necromancer",
+          "count": 2,
+          "elite": true
+        },
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_gravebound",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_16",
+      "name": "失落棺椁",
+      "kind": "normal",
+      "depth": 16,
+      "background": "bg_necro_throne",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.1,
+        "auto": 0.03
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 3
+        },
+        {
+          "enemy_id": "enemy_archer",
+          "count": 3
+        }
+      ],
+      "reward_table": "tbl_forest_normal",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_17",
+      "name": "老史官之魂",
+      "kind": "event",
+      "depth": 17,
+      "background": "bg_necro_throne",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "encounter_id": "enc_old_granary"
+    },
+    {
+      "stage_id": "stage_necropolis_18",
+      "name": "封存宝匣",
+      "kind": "reward",
+      "depth": 18,
+      "background": "bg_necro_throne",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.0,
+        "auto": 0.0
+      },
+      "stage_reward": {
+        "kind": "resource",
+        "target_id": "food",
+        "amount": 8
+      }
+    },
+    {
+      "stage_id": "stage_necropolis_19",
+      "name": "墓冠亲卫",
+      "kind": "elite",
+      "depth": 19,
+      "background": "bg_necro_throne",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 1
+      },
+      "fragment_chance": {
+        "manual": 0.22,
+        "auto": 0.06
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_shieldbearer",
+          "count": 2,
+          "elite": true,
+          "paradox_ids": [
+            "paradox_red_queen"
+          ]
+        },
+        {
+          "enemy_id": "enemy_skeleton_familiar",
+          "count": 2
+        },
+        {
+          "enemy_id": "enemy_gravebound",
+          "count": 1
+        }
+      ],
+      "reward_table": "tbl_forest_elite",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "stage_id": "stage_necropolis_20",
+      "name": "莫尔·墓冠之主",
+      "kind": "boss",
+      "depth": 20,
+      "background": "bg_necro_throne",
+      "checkpoint": false,
+      "supply_cost": {
+        "food": 2
+      },
+      "fragment_chance": {
+        "manual": 0.45,
+        "auto": 0.12
+      },
+      "enemies": [
+        {
+          "enemy_id": "enemy_boss_necrolord",
+          "count": 1
+        },
+        {
+          "enemy_id": "enemy_necromancer",
+          "count": 2,
+          "elite": false
+        }
+      ],
+      "reward_table": "tbl_forest_boss",
+      "first_clear_rewards": [
+        {
+          "kind": "resource",
+          "target_id": "ore",
+          "amount": 8
+        }
+      ]
+    }
+  ],
+  "infinite": {
+    "enabled": true,
+    "stage_id_prefix": "stage_necropolis_inf_",
+    "cycle_length": 20,
+    "checkpoints_enabled": false,
+    "enemy_scaling_source": "core/enemies/enemy_catalog.gd to_battle_unit(depth=stage_number)",
+    "note": "无限模式：每 20 层循环阶段模板（精英/首领照常出现），敌人成长委托 DSH3 的 depth 缩放；不触发通关，只能主动结束。"
+  },
+  "note": "Phase 1 由 DSH4 生成，数值为可配置测试值；reward_table 暂复用 DSH6 现有三张资源表（tbl_forest_*），DSH6 补专用表后替换。"
+}

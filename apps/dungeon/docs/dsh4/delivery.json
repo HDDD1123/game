@@ -1,0 +1,94 @@
+{
+  "task_id": "DUNGEON-DSH4-P1",
+  "role": "DSH4 地下城、副本与探索流程（Phase 1）",
+  "schema_version": 1,
+  "base_snapshot_commit": "2a3812a68cee02407276bb5aa0842f4709257e17",
+  "source_commit": null,
+  "source_commit_note": "本机无 git；工作分支意图 dsh/dsh4-dungeon；交付为内容快照 + 逐文件 SHA-256。",
+  "scope_paths": [
+    "apps/dungeon/core/dungeon/",
+    "apps/dungeon/data/dungeons/",
+    "apps/dungeon/data/encounters/",
+    "apps/dungeon/tests/dsh4_*",
+    "apps/dungeon/tests/test_dsh4_*.gd",
+    "apps/dungeon/docs/dsh4/"
+  ],
+  "touched_public_files": [],
+  "test_results": [
+    {
+      "suite": "test_dsh4_catalog",
+      "checks": 179,
+      "failures": 0,
+      "exit": 0,
+      "log": "apps/dungeon/docs/dsh4/test_dsh4_catalog.log"
+    },
+    {
+      "suite": "test_dsh4_exploration",
+      "checks": 149,
+      "failures": 0,
+      "exit": 0,
+      "log": "apps/dungeon/docs/dsh4/test_dsh4_exploration.log"
+    },
+    {
+      "suite": "test_dsh4_threat",
+      "checks": 48,
+      "failures": 0,
+      "exit": 0,
+      "log": "apps/dungeon/docs/dsh4/test_dsh4_threat.log"
+    },
+    {
+      "suite": "existing 7 public suites",
+      "checks": 255,
+      "failures": 0,
+      "exit": 0,
+      "log": "apps/dungeon/docs/dsh4/summary.log"
+    }
+  ],
+  "total_checks": 631,
+  "known_gaps": [
+    "战斗为模拟/脚本化（tests/dsh4_mock_battle.gd SIMULATION=true），Phase 2 接真实 DSH1",
+    "真实威胁时钟/预警/入侵战斗未实现，只有预留入口",
+    "数据为 phase1_test_values；reward_table 暂复用 DSH6 tbl_forest_*",
+    "未接 DSH5 界面；未接 DSH6 公共 expedition_service（Data.dungeon 仍读 provisional）",
+    "无 git 提交；DSH6 合并时需切换公共关卡来源并补 .uid（已随包提供）"
+  ],
+  "files": [
+    "apps/dungeon/core/dungeon/README.md",
+    "apps/dungeon/core/dungeon/dungeon_catalog.gd",
+    "apps/dungeon/core/dungeon/dungeon_catalog.gd.uid",
+    "apps/dungeon/core/dungeon/exploration_service.gd",
+    "apps/dungeon/core/dungeon/exploration_service.gd.uid",
+    "apps/dungeon/data/dungeons/README.md",
+    "apps/dungeon/data/dungeons/dungeon_abandoned_mine.json",
+    "apps/dungeon/data/dungeons/dungeon_forest_ruins.json",
+    "apps/dungeon/data/dungeons/dungeon_necropolis.json",
+    "apps/dungeon/data/dungeons/index.json",
+    "apps/dungeon/data/dungeons/upgrades.json",
+    "apps/dungeon/data/encounters/README.md",
+    "apps/dungeon/data/encounters/encounters.json",
+    "apps/dungeon/docs/dsh4/import.log",
+    "apps/dungeon/docs/dsh4/summary.log",
+    "apps/dungeon/docs/dsh4/test_contracts.log",
+    "apps/dungeon/docs/dsh4/test_dsh3_flow.log",
+    "apps/dungeon/docs/dsh4/test_dsh4_catalog.log",
+    "apps/dungeon/docs/dsh4/test_dsh4_exploration.log",
+    "apps/dungeon/docs/dsh4/test_dsh4_threat.log",
+    "apps/dungeon/docs/dsh4/test_expedition.log",
+    "apps/dungeon/docs/dsh4/test_progression.log",
+    "apps/dungeon/docs/dsh4/test_rewards.log",
+    "apps/dungeon/docs/dsh4/test_save.log",
+    "apps/dungeon/docs/dsh4/test_ui_smoke.log",
+    "apps/dungeon/docs/dsh4/交付说明.md",
+    "apps/dungeon/tests/dsh4_mock_battle.gd",
+    "apps/dungeon/tests/dsh4_mock_battle.gd.uid",
+    "apps/dungeon/tests/dsh4_scripted_resolver.gd",
+    "apps/dungeon/tests/dsh4_scripted_resolver.gd.uid",
+    "apps/dungeon/tests/test_dsh4_catalog.gd",
+    "apps/dungeon/tests/test_dsh4_catalog.gd.uid",
+    "apps/dungeon/tests/test_dsh4_exploration.gd",
+    "apps/dungeon/tests/test_dsh4_exploration.gd.uid",
+    "apps/dungeon/tests/test_dsh4_threat.gd",
+    "apps/dungeon/tests/test_dsh4_threat.gd.uid",
+    "apps/dungeon/docs/dsh4/content-manifest.json"
+  ]
+}
